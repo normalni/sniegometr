@@ -286,7 +286,7 @@ svg.call(zoom).on('wheel.zoom',null).on('dblclick.zoom',null);
 svg.node().addEventListener('wheel',e=>{e.preventDefault();glide(Math.exp(-e.deltaY*(e.deltaMode?16:1)*(e.ctrlKey?.01:.0018)),d3.pointer(e,svg.node()))},{passive:false});
 svg.on('dblclick',e=>glide(2,d3.pointer(e)));
 document.querySelectorAll('#zoom button').forEach(b=>b.onclick=()=>+b.dataset.z?glide(+b.dataset.z):home(600));
-const KIND={measured:'pomiar',modelled:'model',estimated:'szacunek'};
+const KIND={om:'model Open-Meteo',slf:'model SLF',est:'szacunek ze stacji',modelled:'model SLF',estimated:'szacunek GeoSphere'},KS={om:'Open-Meteo',slf:'SLF',est:'stacja'};
 function openStation(t){sel=null;dots.selectAll('circle').classed('on',false);const c=$('#card');c.hidden=false;
  c.innerHTML=`<button style="float:right;font-size:22px" aria-label="Zamknij">×</button>${flag(t.country)} Stacja ${t.source==='slf'?'SLF':'GeoSphere'}<h2 style="margin:6px 0"></h2><b class="n" style="font-size:36px;color:var(--blue)">${fmt(t.s)} cm</b><br>świeżego śniegu w 24 h (${KIND[t.new24_kind]})<dl><dt>Pokrywa (pomiar)</dt><dd>${t.depth_cm==null?'–':Math.round(t.depth_cm)+' cm'}</dd><dt>Wysokość</dt><dd>${t.elevation==null?'–':Math.round(t.elevation)+' m'}</dd></dl>`;
  c.querySelector('h2').textContent=t.name;c.querySelector('button').onclick=()=>c.hidden=true}
@@ -298,9 +298,9 @@ function row(list,el,html,o){const max=Math.max(...list.map(d=>d.s),1);el.innerH
 function render(){const K=R.filter(r=>r.s!=null),s=[...K].sort((a,b)=>b.s-a.s),n=K.filter(r=>r.s>=.1).length,p=K.length?Math.round(n/K.length*100):0;
  $('#date').textContent=new Date().toLocaleDateString('pl-PL',{day:'numeric',month:'long',year:'numeric'});
  $('#donut').innerHTML=`<svg viewBox="0 0 192 192" fill="none" stroke-width="3"><circle cx="96" cy="96" r="94" stroke="#a9c8f5"/><circle cx="96" cy="96" r="94" stroke="#1f6bf0" stroke-width="4" stroke-linecap="round" pathLength="100" stroke-dasharray="${p} 100" transform="rotate(-90 96 96)"/></svg><div><b class="n">${p}%</b>z opadem</div>`;
- $('#sum').innerHTML=`<b>${n}</b> z ${K.length} ośrodków z świeżym śniegiem. Najgrubsza pokrywa to <b>${Math.round(Math.max(0,...K.map(r=>r.depth||0)))} cm</b>.`;
+ $('#sum').innerHTML=`<b>${n}</b> z ${K.length} ośrodków z świeżym śniegiem. ${ALL.length?'Najgrubsza zmierzona pokrywa na stacji to <b>'+Math.round(Math.max(...ALL.map(t=>t.depth_cm||0)))+' cm</b>.':''}`;
 const sl='<span class="sep">/</span>';
- row(s.slice(0,10).filter(r=>r.s>=.1),$('#top'),r=>`${flag(r.cc)}<span class="k" style="color:var(--blue)">${r.cc}</span>${sl}<b>${r.name}</b>${r.region?sl+r.region:''}<span class="meta">${KIND[r.kind]}</span>`,{min:14,click:r=>open(r,true),bg:i=>{const a=Math.max(1-i*.11,.12);return `linear-gradient(90deg,rgba(195,217,250,.35),#c3d9fa 55%,rgba(31,99,220,${a}) 89%)`}});
+ row(s.slice(0,10).filter(r=>r.s>=.1),$('#top'),r=>`${flag(r.cc)}<span class="k" style="color:var(--blue)">${r.cc}</span>${sl}<b>${r.name}</b>${r.region?sl+'<span>'+r.region+'</span>':''}<span class="meta">${KS[r.kind]}</span>`,{min:14,click:r=>open(r,true),bg:i=>{const a=Math.max(1-i*.11,.12);return `linear-gradient(90deg,rgba(195,217,250,.35),#c3d9fa 55%,rgba(31,99,220,${a}) 89%)`}});
  if(!n)$('#top').textContent=K.length?'W ostatnich 24 h nigdzie nie spadł śnieg.':'Brak danych. Spróbuj za chwilę.';
  if(!K.length){$('#donut').innerHTML='';$('#sum').textContent=''}
  row(Object.keys(C).map(c=>{const a=K.filter(r=>r.cc===c);return{c,s:d3.mean(a,r=>r.s),n:a.filter(r=>r.s>=.1).length,of:a.length}}).filter(d=>d.of).sort((a,b)=>b.s-a.s),$('#byc'),d=>`${flag(d.c)}<b>${C[d.c][0]}</b><span class="meta">opad w ${d.n} z ${d.of}</span>`,{min:30,bg:()=>'linear-gradient(90deg,#fff,rgba(255,255,255,0))'});
@@ -308,7 +308,7 @@ const sl='<span class="sep">/</span>';
  stg.selectAll('circle').data(S,t=>t.id).join('circle').attr('class','dot').attr('cx',t=>t.x).attr('cy',t=>t.y).attr('fill','#fff').attr('fill-opacity',t=>.08+.25*Math.min(t.s/max,1)).on('click',(e,t)=>openStation(t));
  dots.selectAll('circle').data([...s].reverse(),r=>r.name).join('circle').attr('cx',r=>r.x).attr('cy',r=>r.y).attr('class',r=>'dot'+(r===sel?' on':'')).attr('fill','#fff').attr('fill-opacity',r=>.1+.32*r.s/max).attr('tabindex',0).attr('aria-label',r=>`${r.name}: ${fmt(r.s)} cm`).on('click',(e,r)=>open(r)).on('keydown',(e,r)=>{if(e.key==='Enter')open(r)});
  size();if(sel)open(sel)}
-let S=[],OM=null,busy=false;
+let S=[],ALL=[],OM=null,busy=false;
 const hhmm=d=>d.toLocaleString('pl-PL',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'});
 const num=(v,max)=>typeof v==='number'&&v>=0&&v<=max?v:null;
 async function openMeteo(){
@@ -324,16 +324,16 @@ async function stations(){
  return{at,list:d.stations.filter(t=>!t.stale&&Number.isFinite(t.lat)&&Number.isFinite(t.lon)).map(t=>({...t,s:num(t.new24_cm,200),depth_cm:num(t.depth_cm,1000),x:(t.lon-4.5)*130,y:(M(48.5)-M(t.lat))*130}))}}
 function merge(all){
  R.forEach((r,i)=>{const m=OM&&Date.now()-OM.at<=3*36e5?OM.v[i]:{};
-  Object.assign(r,{s:m.s??null,depth:m.depth??null,temp:m.temp??null,next:m.next??null,kind:'modelled',st:null});
+  Object.assign(r,{s:m.s??null,depth:m.depth??null,temp:m.temp??null,next:m.next??null,kind:'om',st:null});
   // nearest station within 12 km and 700 m of the summit height
   let best;for(const t of all){if(t.country!==r.cc||t.elevation==null||Math.abs(t.elevation-r.top)>700)continue;
    const km=Math.hypot((t.lat-r.lat)*111,(t.lon-r.lon)*111*Math.cos(r.lat*Math.PI/180));
    if(km<=12&&t.depth_cm!=null&&(!best||km<best.km))best={...t,km}}
-  if(best){r.st=best;r.depth=best.depth_cm;if(best.s!=null){r.s=best.s;r.kind=best.new24_kind}}})}
+  if(best){r.st=best;r.depth=best.depth_cm;if(best.s!=null){r.s=best.s;r.kind=best.new24_kind==='modelled'?'slf':'est'}}})}
 async function load(){if(busy)return;busy=true;
  try{const[om,st]=await Promise.allSettled([openMeteo(),stations()]);
   if(om.status==='fulfilled')OM=om.value;
-  const all=st.status==='fulfilled'?st.value.list:[];S=all.filter(t=>t.s!=null);merge(all);
+  const all=st.status==='fulfilled'?st.value.list:[];S=all.filter(t=>t.s!=null);ALL=all;merge(all);
   const msg=[];
   msg.push(all.length?'Stacje: '+hhmm(st.value.at):st.status==='fulfilled'?'<b>Dane ze stacji są nieaktualne ('+hhmm(st.value.at)+') i zostały pominięte.</b>':'<b>Brak danych ze stacji.</b>');
   msg.push(om.status==='fulfilled'?'Model: '+hhmm(OM.at):OM?'<b>Model nie odświeżył się, ostatni odczyt '+hhmm(OM.at)+'.</b>':'<b>Brak danych z modelu.</b>');
