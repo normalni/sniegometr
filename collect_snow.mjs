@@ -16,15 +16,31 @@ const GEO = 'https://dataset.api.hub.geosphere.at/v1/station/';
 const HOUR = 36e5, MAX_CM = 1000, STALE_HOURS = 12;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
-async function fetchJson(url, tries = 3) {
-  for (let attempt = 1; ; attempt++) {
+// "Too many requests" (429): wait as long as the server asks (Retry-After), or a minute, then try again.
+// Other errors: short pauses (5 s, 10 s).
+const RATE_LIMIT_WAIT = 60000, RATE_LIMIT_TRIES = 3;
+
+async function fetchJson(url, tries = 3, wait = sleep) {
+  for (let attempt = 1, limited = 0; ; attempt++) {
+    let retryAfter = null;
     try {
       const res = await fetch(url, { headers: { 'User-Agent': 'sniegometr-collector/1.0', Accept: 'application/json' }, signal: AbortSignal.timeout(60000) });
+      if (res.status === 429) {
+        const s = Number(res.headers.get('retry-after'));
+        retryAfter = Number.isFinite(s) && s > 0 ? Math.min(s * 1000, 3 * RATE_LIMIT_WAIT) : RATE_LIMIT_WAIT;
+      }
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       return await res.json();
     } catch (error) {
+      if (retryAfter != null) {
+        if (++limited >= RATE_LIMIT_TRIES) throw error;
+        console.log(`${new URL(url).host}: HTTP 429, waiting ${Math.round(retryAfter / 1000)} s`);
+        await wait(retryAfter);
+        attempt--;                                       // a rate-limit pause doesn't use up a normal retry
+        continue;
+      }
       if (attempt >= tries) throw error;
-      await sleep(5000 * attempt);
+      await wait(5000 * attempt);
     }
   }
 }
