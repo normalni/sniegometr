@@ -7,6 +7,8 @@
    (tends to read low because snow settles; wind drift can move it either way).
    Both sources are CC BY 4.0: the site must show the credits listed under "sources". */
 import { readFile, writeFile, rename } from 'node:fs/promises';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { pathToFileURL } from 'node:url';
 
 const SLF = 'https://measurement-api.slf.ch/public/api/imis/';
@@ -78,12 +80,91 @@ async function collectGeosphere(now, get) {
   return out;
 }
 
+// ---- resort forecast model: Open-Meteo first, MET Norway as a forecast-only backup ----
+const OM_URL = 'https://api.open-meteo.com/v1/forecast';
+const MET_URL = 'https://api.met.no/weatherapi/locationforecast/2.0/complete';
+const MODEL_STALE_HOURS = 4;
+const num = (v, max) => typeof v === 'number' && Number.isFinite(v) && v >= 0 && v <= max ? v : null;
+const sum = a => a.reduce((x, y) => x + y, 0);
+
+async function modelOpenMeteo(now, get, resorts) {
+  const v = [];
+  for (let i = 0; i < resorts.length; i += 100) {
+    const part = resorts.slice(i, i + 100), j = k => part.map(r => r[k]).join(',');
+    const url = `${OM_URL}?latitude=${j('lat')}&longitude=${j('lon')}&elevation=${j('top')}&hourly=snowfall&past_hours=24&forecast_hours=1&daily=snowfall_sum,weather_code,temperature_2m_max,temperature_2m_min&forecast_days=7&current=temperature_2m,snow_depth&timezone=GMT`;
+    const body = [].concat(await get(url));
+    if (body.length !== part.length) throw new Error('Open-Meteo: incomplete answer');
+    for (const d of body) {
+      const hourly = d.hourly.time.map((t, h) => (Date.parse(t + 'Z') <= now ? d.hourly.snowfall[h] : 0));
+      const daily = d.daily.snowfall_sum;
+      v.push({
+        s: num(Math.round(sum(hourly.map(x => x ?? 0)) * 10) / 10, 300),
+        depth: d.current.snow_depth == null ? null : num(Math.round(d.current.snow_depth * 1000) / 10, 1000),
+        temp: typeof d.current.temperature_2m === 'number' ? d.current.temperature_2m : null,
+        next: round(sum(daily.slice(1, 4).map(x => x ?? 0))),
+        fc: { time: d.daily.time, code: d.daily.weather_code, tmax: d.daily.temperature_2m_max, tmin: d.daily.temperature_2m_min, snow: daily },
+      });
+    }
+    await sleep(1000);
+  }
+  if (!v.some(x => x.s != null)) throw new Error('Open-Meteo: no usable values');
+  return v;
+}
+
+// MET Norway has no past data and no snowfall field: precipitation + temperature give an estimate of the forecast only.
+const snowRatio = t => (t <= 0 ? 1 : t < 2 ? 0.5 : 0);
+const symbolCode = s => !s ? 3 : /snow/.test(s) ? 73 : /sleet/.test(s) ? 68 : /rain|shower/.test(s) ? 61 : /fog/.test(s) ? 45 : /clearsky|fair/.test(s) ? 0 : 3;
+async function metOne(get, r, now) {
+  const body = await get(`${MET_URL}?lat=${r.lat}&lon=${r.lon}&altitude=${r.top}`);
+  const days = new Map();
+  for (const e of body.properties.timeseries) {
+    const t = new Date(e.time), key = e.time.slice(0, 10), d = e.data, temp = d.instant?.details?.air_temperature;
+    if (typeof temp !== 'number') continue;
+    const step = d.next_1_hours ?? d.next_6_hours, mm = step?.details?.precipitation_amount;
+    const day = days.get(key) ?? { tmax: -99, tmin: 99, snow: 0, sym: null, symDist: 99 };
+    day.tmax = Math.max(day.tmax, temp); day.tmin = Math.min(day.tmin, temp);
+    if (typeof mm === 'number' && mm >= 0) day.snow += mm * snowRatio(temp);
+    const sym = (d.next_6_hours ?? d.next_12_hours ?? d.next_1_hours)?.summary?.symbol_code, dist = Math.abs(t.getUTCHours() - 12);
+    if (sym && dist < day.symDist) { day.sym = sym; day.symDist = dist; }
+    days.set(key, day);
+  }
+  const keys = [...days.keys()].sort().filter(k => k >= now.toISOString().slice(0, 10)).slice(0, 7);
+  if (keys.length < 7) throw new Error('MET Norway: short forecast');
+  const first = body.properties.timeseries[0].data.instant.details.air_temperature;
+  return {
+    s: null, depth: null, temp: round(first),
+    next: round(sum(keys.slice(1, 4).map(k => days.get(k).snow))),
+    fc: { time: keys, code: keys.map(k => symbolCode(days.get(k).sym)), tmax: keys.map(k => round(days.get(k).tmax)), tmin: keys.map(k => round(days.get(k).tmin)), snow: keys.map(k => round(days.get(k).snow)) },
+  };
+}
+async function modelMet(now, get, resorts) {
+  const v = [];
+  for (let i = 0; i < resorts.length; i += 5) {          // MET Norway allows 20 requests/s; stay far below
+    v.push(...await Promise.all(resorts.slice(i, i + 5).map(r => metOne(get, r, now))));
+    await sleep(300);
+  }
+  return v;
+}
+
+async function collectModel(now, get, resorts, old) {
+  const names = resorts.map(r => r.name), entry = { names };
+  const same = old?.names?.length === names.length && old.names.every((n, i) => n === names[i]);
+  const errors = [];
+  try { return { ...entry, generated: now.toISOString(), source: 'open-meteo', kind: 'fresh', v: await modelOpenMeteo(now, get, resorts) }; }
+  catch (e) { errors.push(String(e.message ?? e)); }
+  if (same && old.v && now - when(old.generated) <= MODEL_STALE_HOURS * HOUR && old.kind !== 'forecast-only')
+    return { ...entry, generated: old.generated, source: old.source, kind: 'stale', v: old.v, errors };   // last good snow readings, still recent
+  try { return { ...entry, generated: now.toISOString(), source: 'met-no', kind: 'forecast-only', v: await modelMet(now, get, resorts), errors }; }
+  catch (e) { errors.push(String(e.message ?? e)); }
+  return { ...entry, generated: null, source: null, kind: 'failed', v: [], errors };
+}
+
 const SOURCES = [
   ['slf', collectSlf, 'WSL Institute for Snow and Avalanche Research SLF', 'https://www.slf.ch'],
   ['geosphere', collectGeosphere, 'GeoSphere Austria', 'https://data.hub.geosphere.at'],
 ];
 
-export async function run(outPath, now = new Date(), get = fetchJson) {
+export async function run(outPath, now = new Date(), get = fetchJson, resorts = []) {
   let old = { sources: [], stations: [] };
   try { old = JSON.parse(await readFile(outPath, 'utf8')); } catch {}
   const sources = [], stations = [];
@@ -105,7 +186,12 @@ export async function run(outPath, now = new Date(), get = fetchJson) {
     sources.push(entry);
     stations.push(...found);
   }
-  return { generated: now.toISOString(), sources, stations };
+  let om = null;
+  if (resorts.length) {
+    om = await collectModel(now, get, resorts, old.om);
+    console.log(`${now.toISOString()} model: ${om.kind} (${om.source ?? 'none'}), ${om.v.length} resorts${om.errors ? ', ' + om.errors.join('; ') : ''}`);
+  }
+  return { generated: now.toISOString(), sources, stations, ...(om ? { om } : {}) };
 }
 
 export async function write(path, data) {
@@ -116,8 +202,10 @@ export async function write(path, data) {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const args = process.argv.slice(2), i = args.indexOf('--out');
   const out = i >= 0 ? args[i + 1] : 'data.json';
-  const data = await run(out);
+  let resorts = [];
+  try { resorts = JSON.parse(await readFile(join(dirname(fileURLToPath(import.meta.url)), 'resorts.json'), 'utf8')); } catch (e) { console.log('resorts.json not read: ' + e.message); }
+  const data = await run(out, new Date(), fetchJson, resorts);
   if (args.includes('--check')) console.log([...data.stations.slice(0, 3), ...data.stations.slice(-3)]);
-  else if (data.sources.some(s => s.ok)) await write(out, data);
-  process.exitCode = data.sources.every(s => s.ok) ? 0 : 1;
+  else if (data.sources.some(s => s.ok) || data.om?.v.length) await write(out, data);
+  process.exitCode = data.sources.every(s => s.ok) && (!data.om || data.om.kind === 'fresh') ? 0 : 1;
 }
