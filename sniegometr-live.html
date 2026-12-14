@@ -568,9 +568,9 @@ controls.touches={ONE:THREE.TOUCH.ROTATE,TWO:THREE.TOUCH.DOLLY_PAN};
 const HOME={t:new THREE.Vector3(),p:new THREE.Vector3()};
 function fitHome(){const w=box.clientWidth,h=box.clientHeight,a=w/h,vf=camera.fov*Math.PI/180,hf=2*Math.atan(Math.tan(vf/2)*a);
  // oblique view from the south-west: the Alps run diagonally, Switzerland in front, Austria towards the top right
- const span=(a<1?10:14.5),dist=Math.min(controls.maxDistance,Math.max(6,(span/2)/Math.tan(hf/2))),tilt=.98,az=.55;
- const c=toW((10.3-4.5)*130,(MX(48.5)-MX(46.95))*130);HOME.t.set(c.x,0,c.z);
- HOME.p.set(c.x-Math.sin(az)*Math.sin(tilt)*dist,Math.cos(tilt)*dist,c.z+Math.cos(az)*Math.sin(tilt)*dist)}
+ const span=(a<1?10:13),dist=Math.min(controls.maxDistance,Math.max(6,(span/2)/Math.tan(hf/2))),tilt=1.0,az=2.28; // camera east of the Alps, looking west
+ const c=toW((11.2-4.5)*130,(MX(48.5)-MX(47.05))*130);HOME.t.set(c.x,0,c.z);
+ HOME.p.set(c.x+Math.sin(az)*Math.sin(tilt)*dist,Math.cos(tilt)*dist,c.z+Math.cos(az)*Math.sin(tilt)*dist)}
 
 let hData=null,hw=0,hh=0;
 const toW=(x,y)=>new THREE.Vector3(x/U-CX,0,y/U-CZ);
