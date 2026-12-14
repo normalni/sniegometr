@@ -142,7 +142,8 @@ body.ready #map{animation:mapin .9s cubic-bezier(.2,.7,.2,1) backwards}
 #terrain:active{cursor:grabbing}
 body.m3d #map{visibility:hidden;pointer-events:none}
 #dots3{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;-webkit-mask-image:linear-gradient(to bottom,transparent var(--fa,0px),#000 var(--fb,0px));mask-image:linear-gradient(to bottom,transparent var(--fa,0px),#000 var(--fb,0px))}
-.p3{position:absolute;left:0;top:0;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,var(--o));box-shadow:0 0 0 1px rgba(30,56,150,.35);pointer-events:auto;cursor:pointer}
+.p3{position:absolute;left:0;top:0;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,var(--o));box-shadow:0 0 0 1px rgba(30,56,150,.35);pointer-events:none}
+.cn3{position:absolute;left:0;top:0;z-index:2000;white-space:nowrap;transform-origin:50% 50%;font:700 20px/20px 'Barlow Semi Condensed',sans-serif;letter-spacing:.12em;color:rgba(255,255,255,.82);text-shadow:0 1px 2px rgba(18,36,110,.8),0 0 12px rgba(18,36,110,.75);pointer-events:none}
 .p3::after{content:"";position:absolute;inset:-70%;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,0) 38%,rgba(255,255,255,.45) 62%,rgba(255,255,255,0) 72%);opacity:0;transform:scale(.55);transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .25s;pointer-events:none}
 .p3.on::after{opacity:1;transform:none}.p3:focus-visible{outline:2px solid #fff;outline-offset:2px}
 body.loading #terrain,body.loading #dots3{opacity:0}
@@ -567,7 +568,7 @@ controls.touches={ONE:THREE.TOUCH.ROTATE,TWO:THREE.TOUCH.DOLLY_PAN};
 const HOME={t:new THREE.Vector3(),p:new THREE.Vector3()};
 function fitHome(){const w=box.clientWidth,h=box.clientHeight,a=w/h,vf=camera.fov*Math.PI/180,hf=2*Math.atan(Math.tan(vf/2)*a);
  const span=(a<1?(14.2-6.4):(15.8-5.6))*1.3,dist=Math.min(controls.maxDistance,Math.max(6,(span/2)/Math.tan(hf/2)*1.02)),tilt=.86;
- const c=toW((10.1-4.5)*130,(MX(48.5)-MX(46.0))*130);HOME.t.set(c.x,0,c.z);HOME.p.set(c.x,Math.cos(tilt)*dist,c.z+Math.sin(tilt)*dist)}
+ const c=toW((10.1-4.5)*130,(MX(48.5)-MX(46.75))*130);HOME.t.set(c.x,0,c.z);HOME.p.set(c.x,Math.cos(tilt)*dist,c.z+Math.sin(tilt)*dist)}
 
 let hData=null,hw=0,hh=0;
 const toW=(x,y)=>new THREE.Vector3(x/U-CX,0,y/U-CZ);
@@ -584,7 +585,7 @@ const bc=document.createElement('canvas');bc.width=2048;bc.height=Math.round(204
  g.strokeStyle='#fff';g.lineWidth=2.2/sx;g.lineJoin='round';document.querySelectorAll('#world > path').forEach(p=>g.stroke(new Path2D(p.getAttribute('d'))));
  g.setTransform(1,0,0,1,0,0);g.fillStyle='rgba(255,255,255,.75)';g.font="700 30px 'Barlow Semi Condensed',sans-serif";g.textAlign='center';
  try{g.letterSpacing='4px'}catch(e){}
- document.querySelectorAll('#map text').forEach(t=>{const x=(+t.getAttribute('x')-PX0)*sx,y=(+t.getAttribute('y')-PY0)*sy;g.fillText(t.textContent,x,y)})}
+}
 const borderTex=new THREE.CanvasTexture(bc);borderTex.flipY=false;borderTex.anisotropy=renderer.capabilities.getMaxAnisotropy();
 
 const mat=new THREE.ShaderMaterial({uniforms:{snow:{value:snowTex},border:{value:borderTex},bg:{value:BG},grow:{value:reduce?1:0},fogColor:{value:BG},fogNear:{value:18},fogFar:{value:40}},
@@ -612,12 +613,14 @@ const img=new Image();img.onload=()=>{const c=document.createElement('canvas');h
  sync()};img.src=HB;
 
 // dots: HTML overlay (same look as the 2D map), positioned from 3D each frame
-let items=[],byD=new Map();const v3=new THREE.Vector3(),CLOUD=`<svg viewBox="0 0 24 24" aria-hidden="true">${ICON.snow}</svg>`;
+let items=[],byD=new Map();
+const names=[...document.querySelectorAll('#map text')].map(t=>{const el=document.createElement('div');el.className='cn3';el.textContent=t.textContent;layer.append(el);let x=+t.getAttribute('x'),y=+t.getAttribute('y');if(/SZWAJC/i.test(t.textContent)){x=(7.75-4.5)*130;y=(MX(48.5)-MX(47.2))*130} // Swiss Plateau, clear of the resort cluster
+ return{el,x,y,w:null}});const v3=new THREE.Vector3(),CLOUD=`<svg viewBox="0 0 24 24" aria-hidden="true">${ICON.snow}</svg>`;
 function sync(){if(typeof R==='undefined')return;const K=R.filter(r=>r.s!=null),ST=(typeof S!=='undefined'?S:[]),max=Math.max(...K.map(r=>r.s),1);
- layer.innerHTML='';items=[];
+ layer.querySelectorAll('.p3').forEach(e=>e.remove());items=[];
  const add=(d,st)=>{const el=document.createElement('button');el.className='p3'+(st?' st':'');el.setAttribute('aria-label',`${d.name}: ${fmt(d.s)} cm`);
   el.style.setProperty('--o',(st?.08+.25*Math.min(d.s/max,1):.12+.4*d.s/max).toFixed(2));
-  el.onpointerenter=e=>{if(!pinned&&e.pointerType!=='touch')show(d)};el.onpointerleave=()=>{if(!pinned)hide()};el.onfocus=()=>{if(!pinned)show(d)};el.onblur=()=>{if(!pinned)hide()};
+  el.onfocus=()=>{if(!pinned)show(d)};el.onblur=()=>{if(!pinned)hide()};
   el.onclick=e=>{e.stopPropagation();show(d,true)};layer.append(el);
   const g=hAt(d.x,d.y)*VS,top=d.top?d.top*VS:g;const w=toW(d.x,d.y);w.y=Math.max(g,Math.min(top,g+.08))+.02;
   items.push({d,el,w,st,base:st?3+Math.sqrt(d.s)*2.4:5+Math.sqrt(d.s)*3.2})};
@@ -639,8 +642,22 @@ document.querySelectorAll('#zoom button[data-z]').forEach(b=>b.onclick=e=>{e.sto
  const off=camera.position.clone().sub(controls.target);go(controls.target.clone(),off.length()/z)});
 const hint=document.querySelector('#hint .hm');if(hint)hint.textContent='Przeciągnij, by obracać · przewiń, by przybliżyć · kliknij ośrodek, by zobaczyć więcej';
 const hintT=document.querySelector('#hint .ht');if(hintT)hintT.textContent='Przesuń palcem, by obracać · rozsuń palce, by przybliżyć · dotknij ośrodka';
-let down=null;canvas.addEventListener('pointerdown',e=>down=[e.clientX,e.clientY]);
-canvas.addEventListener('click',e=>{if(down&&Math.hypot(e.clientX-down[0],e.clientY-down[1])<5&&pinned)hide()});
+let down=null,hov=null;canvas.addEventListener('pointerdown',e=>down=[e.clientX,e.clientY]);
+function hit(e){const b=box.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;let best=null;
+ for(const it of items){if(it.hid||!it.p||it.el.style.display==='none')continue;const d=Math.hypot(x-it.p.x,y-it.p.y);if(d<=Math.max(it.r,6)+3&&(!best||it.p.dist<best.p.dist))best=it}return best}
+canvas.addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='touch')return;const h=hit(e);canvas.style.cursor=h?'pointer':'';
+ if(h!==hov){hov=h;if(!pinned){if(h)show(h.d);else hide()}}});
+canvas.addEventListener('pointerleave',()=>{hov=null;canvas.style.cursor='';if(!pinned&&cur)hide()});
+canvas.addEventListener('click',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>=5)return;const h=hit(e);if(h)show(h.d,true);else if(pinned)hide()});
+// 4) smooth zoom towards the cursor (wheel); pinch still uses the built-in controls
+const ray=new THREE.Raycaster(),ground=new THREE.Plane(new THREE.Vector3(0,1,0),0),ndc=new THREE.Vector2();let zGoal=0,zP=null;
+canvas.addEventListener('wheel',e=>{e.preventDefault();e.stopImmediatePropagation();anim=null;
+ const b=box.getBoundingClientRect();ndc.set((e.clientX-b.left)/b.width*2-1,-(e.clientY-b.top)/b.height*2+1);ray.setFromCamera(ndc,camera);
+ const p=ray.ray.intersectPlane(ground,new THREE.Vector3());zP=p||controls.target.clone();
+ zGoal+=Math.max(-.6,Math.min(.6,e.deltaY*(e.deltaMode?16:1)*(e.ctrlKey?.01:.0016)));inval()},{passive:false,capture:true});
+function zoomStep(){if(Math.abs(zGoal)<.0005){zGoal=0;return false}const st=zGoal*.16;zGoal-=st;
+ const d=camera.position.distanceTo(controls.target),f=Math.min(controls.maxDistance/d,Math.max(controls.minDistance/d,Math.exp(st)));if(Math.abs(f-1)<1e-5){zGoal=0;return false}
+ controls.target.sub(zP).multiplyScalar(f).add(zP);controls.target.y=0;camera.position.sub(zP).multiplyScalar(f).add(zP);return true}
 
 // camera glide
 let anim=null;const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
@@ -662,7 +679,7 @@ resize();fitHome();camera.position.copy(HOME.p);controls.target.copy(HOME.t);
 const nm=document.getElementById('nm');
 // draw only when something changed (camera move, data, hover, resize)
 function inval(){if(!raf)raf=requestAnimationFrame(frame)}
-function frame(){raf=0;const a=!!anim;if(anim)anim();const moved=controls.update();renderer.render(scene,camera);place3();if(a||moved)inval()}
+function frame(){raf=0;const a=!!anim||zoomStep();if(anim)anim();const moved=controls.update();renderer.render(scene,camera);place3();if(a||moved)inval()}
 controls.addEventListener('change',inval);inval();
 const _show=show,_hide=hide;show=function(d,p){_show(d,p);inval()};hide=function(){_hide();inval()};
 
@@ -671,14 +688,16 @@ function place3(){const Wd=box.clientWidth,Hd=box.clientHeight,base=Math.max(.55
  const lab=document.getElementById('lab');lab.classList.toggle('on',LB.length>0);
  for(const it of items){const p=proj(it.w),vis=!it.hid&&p.z<1&&p.x>-40&&p.x<Wd+40&&p.y>-40&&p.y<Hd+40;it.p=p;
   if(!vis){it.el.style.display='none';continue}it.el.style.display='';
-  const sc=Math.max(.5,Math.min(3,Math.pow(HOME.p.distanceTo(HOME.t)/p.dist,.8))),r=it.base*base*sc;it.r=r;
+  const sc=Math.max(.5,Math.min(2.2,Math.pow(HOME.p.distanceTo(HOME.t)/p.dist,.8))),r=it.base*base*sc;it.r=r;
   it.el.style.transform=`translate(${(p.x-r).toFixed(1)}px,${(p.y-r).toFixed(1)}px)`;it.el.style.width=it.el.style.height=(2*r).toFixed(1)+'px';
   it.el.style.zIndex=1000-Math.round(p.dist*40);it.el.classList.toggle('on',cur===it.d)}
+ for(const n of names){const w=toW(n.x,n.y);w.y=hAt(n.x,n.y)*VS*mat.uniforms.grow.value+.05;const p=proj(w);const vis=p.z<1&&p.x>-200&&p.x<Wd+200&&p.y>-50&&p.y<Hd+50;
+  n.el.style.display=vis?'':'none';if(vis){n.w??=n.el.offsetWidth;const sc=Math.max(.8,Math.min(1.5,Math.pow(HOME.p.distanceTo(HOME.t)/p.dist,.5)));n.el.style.transform=`translate(${(p.x-n.w/2).toFixed(1)}px,${(p.y-10).toFixed(1)}px) scale(${sc.toFixed(2)})`}}
  // top 10 orbs with labels
  const placed=[];
  for(const b of LB){const it=byD.get(b.r);const ok=it&&!it.hid&&it.el.style.display!=='none';
   if(!ok){b.o.style.display='none';b.l.classList.add('off');continue}
-  const R2=it.r*1.15,d2=(2*R2).toFixed(1)+'px';b.o.style.display='';b.o.style.width=d2;b.o.style.height=d2;b.o.style.zIndex=it.el.style.zIndex;
+  const R2=Math.min(30,it.r*1.15),d2=(2*R2).toFixed(1)+'px';b.o.style.display='';b.o.style.width=d2;b.o.style.height=d2;b.o.style.zIndex=it.el.style.zIndex;
   b.o.style.transform=`translate(${(it.p.x-R2).toFixed(1)}px,${(it.p.y-R2).toFixed(1)}px)`;
   let rect=null;const w=b.w??=b.l.offsetWidth;if(b.r!==cur)for(const side of[1,-1]){const q={x:side>0?it.p.x+R2+8:it.p.x-R2-8-w,y:it.p.y-12,w,h:24};
    if(q.x<4||q.x+q.w>Wd-4||placed.some(o=>q.x<o.x+o.w+6&&q.x+q.w+6>o.x&&q.y<o.y+o.h+2&&q.y+q.h+2>o.y))continue;rect=q;break}
