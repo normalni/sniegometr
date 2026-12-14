@@ -96,9 +96,9 @@ body.loading #hint{opacity:0}@media(hover:none){#hint .hm{display:none}#hint .ht
 .card .x{position:absolute;right:60px;top:150px;width:36px;height:36px;color:#fff;font-size:34px;line-height:30px;font-weight:300}
 /* zoomed-in labels and snowing dots for today's top 10 */
 #lab{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;-webkit-mask-image:linear-gradient(to bottom,transparent var(--fa,0px),#000 var(--fb,0px));mask-image:linear-gradient(to bottom,transparent var(--fa,0px),#000 var(--fb,0px))}
-.orb{position:absolute;left:0;top:0;width:100px;height:100px;border-radius:50%;overflow:hidden;transform-origin:0 0;opacity:0;transition:opacity .45s;will-change:transform;background:linear-gradient(180deg,#5e7fee 0%,#7592f1 52%,#dde6fc 100%)}
-.orb i{position:absolute;top:-6px;width:calc(var(--z)*var(--u,1)*1px);height:calc(var(--z)*var(--u,1)*1px);border-radius:50%;background:#fff;opacity:.95;box-shadow:0 0 calc(var(--u,1)*2px) rgba(255,255,255,.6);animation:snowfall linear infinite}
-@keyframes snowfall{to{transform:translate(var(--dx),116px)}}
+.orb{position:absolute;left:0;top:0;width:100px;height:100px;border-radius:50%;overflow:hidden;-webkit-mask-image:radial-gradient(circle closest-side,#000 98%,transparent 100%);mask-image:radial-gradient(circle closest-side,#000 98%,transparent 100%);opacity:0;transition:opacity .45s;background:linear-gradient(180deg,#5e7fee 0%,#7592f1 52%,#dde6fc 100%)}
+.orb i{position:absolute;top:-8px;border-radius:50%;background:#fff;opacity:.95;box-shadow:0 0 2px rgba(255,255,255,.6);animation:snowL linear infinite}.orb i.r{animation-name:snowR}
+@keyframes snowL{from{top:-8px;margin-left:0}to{top:100%;margin-left:-7px}}@keyframes snowR{from{top:-8px;margin-left:0}to{top:100%;margin-left:7px}}
 .tl{position:absolute;left:0;top:0;white-space:nowrap;font:400 18px/24px 'Barlow Semi Condensed',sans-serif;color:#fff;opacity:0;transition:opacity .45s;text-shadow:0 1px 8px rgba(18,36,110,.6)}
 .tl b{font-weight:700}.tl .sl{margin:0 2px;color:rgba(255,255,255,.6)}.tl .nm{color:#b7c7f8;font-weight:500}
 #lab.on .orb,#lab.on .tl{opacity:1}
@@ -420,12 +420,12 @@ function hide(){cur=null;pinned=false;card.hidden=true;$('#nm').hidden=true;$('#
 const lbl=r=>`<b>${fmt(r.s)}</b> cm <span class="sl">/</span> <span class="nm">${esc(r.name).toUpperCase()}</span>`;
 function buildLabels(){const box=$('#lab');box.innerHTML='';
  LB=TOP.map(r=>{const o=document.createElement('div'),l=document.createElement('div');o.className='orb';l.className='tl';
-  let sn='';for(let i=0;i<16;i++){const z=(2.6+Math.random()*2.6).toFixed(1);sn+=`<i style="left:${(Math.random()*96).toFixed(0)}%;--z:${z};--dx:${(Math.random()*16-8).toFixed(0)}px;animation-duration:${(3+Math.random()*3.5).toFixed(1)}s;animation-delay:${(-Math.random()*6).toFixed(1)}s"></i>`}
+  let sn='';for(let i=0;i<16;i++){const z=(2.4+Math.random()*2.6).toFixed(1);sn+=`<i${Math.random()<.5?' class="r"':''} style="left:${(4+Math.random()*88).toFixed(0)}%;width:${z}px;height:${z}px;animation-duration:${(3+Math.random()*3.5).toFixed(1)}s;animation-delay:${(-Math.random()*6).toFixed(1)}s"></i>`}
   o.innerHTML=sn;l.innerHTML=lbl(r);box.append(o,l);return{r,o,l}});labels()}
 function labels(){const box=$('#lab'),t=d3.zoomTransform(svg.node()),on=LB.length&&t.k/base>=ZL;box.classList.toggle('on',!!on);if(!on)return;
  const W=box.clientWidth,H=box.clientHeight,items=LB.map(b=>{const[x,y]=t.apply([b.r.x,b.r.y]);return{b,x,y,R:rad(b.r)*t.k,w:b.l.offsetWidth}}),placed=[];
  for(const it of items){const vis=!HID.has(it.b.r.cc)&&it.x>-it.R&&it.x<W+it.R&&it.y>-it.R&&it.y<H+it.R;
-  it.b.o.style.transform=`translate(${(it.x-it.R).toFixed(1)}px,${(it.y-it.R).toFixed(1)}px) scale(${(it.R/50).toFixed(3)})`;it.b.o.style.setProperty('--u',Math.min(8,50/Math.max(it.R,1)).toFixed(2));it.b.o.style.display=vis?'':'none';
+  const d=(2*it.R).toFixed(1)+'px';it.b.o.style.width=d;it.b.o.style.height=d;it.b.o.style.transform=`translate(${(it.x-it.R).toFixed(1)}px,${(it.y-it.R).toFixed(1)}px)`;it.b.o.style.display=vis?'':'none';
   let rect=null;if(vis&&it.b.r!==cur)for(const side of[1,-1]){const r={x:side>0?it.x+it.R+8:it.x-it.R-8-it.w,y:it.y-12,w:it.w,h:24};
    if(r.x<4||r.x+r.w>W-4||placed.some(q=>r.x<q.x+q.w+6&&r.x+r.w+6>q.x&&r.y<q.y+q.h+2&&r.y+r.h+2>q.y))continue;rect=r;break}
   if(rect){placed.push(rect);it.b.l.style.transform=`translate(${rect.x.toFixed(1)}px,${rect.y.toFixed(1)}px)`}
