@@ -2,8 +2,8 @@ name: Update snow data
 
 on:
   schedule:
-    - cron: '17 * * * *'
-  workflow_dispatch:
+    - cron: '17 */2 * * *'   # every 2 hours, UTC
+  workflow_dispatch:       # "Run workflow" button
   push:
     branches: [main]
 
@@ -28,11 +28,9 @@ jobs:
       - id: pages
         uses: actions/configure-pages@v6
 
-      - name: Prepare site
-        run: |
-          mkdir -p site
-          cp sniegometr-live.html site/index.html
-          curl -fsS "${{ steps.pages.outputs.base_url }}/data.json" -o site/data.json || echo "No previous data"
+      # keeps the last readings available if a source is down
+      - name: Get previous data
+        run: curl -fsS "${{ steps.pages.outputs.base_url }}/data.json" -o site/data.json || echo "No previous data"
 
       - name: Collect station data
         run: node collect_snow.mjs --out site/data.json
