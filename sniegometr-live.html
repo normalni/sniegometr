@@ -142,7 +142,7 @@ body.ready #map{animation:mapin .9s cubic-bezier(.2,.7,.2,1) backwards}
 #terrain:active{cursor:grabbing}
 body.m3d #map{visibility:hidden;pointer-events:none}
 #dots3{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;-webkit-mask-image:linear-gradient(to bottom,transparent var(--fa,0px),#000 var(--fb,0px));mask-image:linear-gradient(to bottom,transparent var(--fa,0px),#000 var(--fb,0px))}
-.p3{position:absolute;left:0;top:0;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,var(--o));box-shadow:0 0 0 1px rgba(30,56,150,.35);pointer-events:none}
+.p3{position:absolute;left:0;top:0;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,var(--o));pointer-events:none}
 .cn3{position:absolute;left:0;top:0;z-index:2000;white-space:nowrap;transform-origin:50% 50%;font:700 20px/20px 'Barlow Semi Condensed',sans-serif;letter-spacing:.12em;color:rgba(255,255,255,.82);text-shadow:0 1px 2px rgba(18,36,110,.8),0 0 12px rgba(18,36,110,.75);pointer-events:none}
 .p3::after{content:"";position:absolute;inset:-70%;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,0) 38%,rgba(255,255,255,.45) 62%,rgba(255,255,255,0) 72%);opacity:0;transform:scale(.55);transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .25s;pointer-events:none}
 .p3.on::after{opacity:1;transform:none}.p3:focus-visible{outline:2px solid #fff;outline-offset:2px}
@@ -594,9 +594,9 @@ const mat=new THREE.ShaderMaterial({uniforms:{snow:{value:snowTex},border:{value
  fragmentShader:`uniform sampler2D snow;uniform sampler2D border;uniform vec3 bg;uniform vec3 fogColor;uniform float fogNear,fogFar;varying float vH;varying vec2 vUv;varying vec3 vN;varying float vD;
  void main(){vec3 n=normalize(vN);vec3 L=normalize((viewMatrix*vec4(-.55,.75,-.35,0.)).xyz);float l=max(dot(n,L),0.);
   vec3 high=vec3(.16,.27,.78);vec3 base=mix(bg,high,smoothstep(.25,.85,vH));
-  float sh=smoothstep(.12,.42,vH);vec3 col=mix(bg,base*(.42+1.*l),sh);
+  float sh=smoothstep(.12,.42,vH);vec3 col=mix(bg,base*(.55+.7*l),sh);
   float s=texture2D(snow,vUv).r;float cover=clamp(s*smoothstep(.36,.62,vH)*1.3,0.,1.)+smoothstep(.74,.95,vH)*.12;
-  vec3 snowCol=vec3(.90,.94,1.)*(.62+.42*l);col=mix(col,snowCol,clamp(cover,0.,.85));
+  vec3 snowCol=vec3(.42,.52,.92)*(.55+.55*l);col=mix(col,snowCol,clamp(cover,0.,1.)*.6);
   float b=texture2D(border,vUv).a;col=mix(col,vec3(.42,.55,.93),b*.55);
   float e=smoothstep(.0,.16,min(min(vUv.x,1.-vUv.x),min(vUv.y,1.-vUv.y)));col=mix(bg,col,e);
   col=mix(col,fogColor,smoothstep(fogNear,fogFar,vD));gl_FragColor=linearToOutputTexel(vec4(col,1.));}`});
@@ -619,7 +619,7 @@ const names=[...document.querySelectorAll('#map text')].map(t=>{const el=documen
 function sync(){if(typeof R==='undefined')return;const K=R.filter(r=>r.s!=null),ST=(typeof S!=='undefined'?S:[]),max=Math.max(...K.map(r=>r.s),1);
  layer.querySelectorAll('.p3').forEach(e=>e.remove());items=[];
  const add=(d,st)=>{const el=document.createElement('button');el.className='p3'+(st?' st':'');el.setAttribute('aria-label',`${d.name}: ${fmt(d.s)} cm`);
-  el.style.setProperty('--o',(st?.08+.25*Math.min(d.s/max,1):.12+.4*d.s/max).toFixed(2));
+  el.style.setProperty('--o',(st?.14+.3*Math.min(d.s/max,1):.2+.5*d.s/max).toFixed(2));
   el.onfocus=()=>{if(!pinned)show(d)};el.onblur=()=>{if(!pinned)hide()};
   el.onclick=e=>{e.stopPropagation();show(d,true)};layer.append(el);
   const g=hAt(d.x,d.y)*VS,top=d.top?d.top*VS:g;const w=toW(d.x,d.y);w.y=Math.max(g,Math.min(top,g+.08))+.02;
