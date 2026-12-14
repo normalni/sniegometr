@@ -483,3 +483,4 @@ async function load(){if(busy)return;busy=true;
  finally{busy=false;document.body.classList.remove('loading')}}
 home(0);load();setInterval(load,36e5);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-lastTry>3e5&&(!OM||Date.now()-OM.at>36e5))load()});let w=innerWidth;onresize=()=>{if(innerWidth!==w){w=innerWidth;home(0)}};
 </script></body></html>
+ 
