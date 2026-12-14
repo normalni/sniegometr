@@ -1,0 +1,14 @@
+1. Unzip this package.
+2. On GitHub, create a repository named "sniegometr" (Public, tick "Add a README").
+3. Click "Add file" > "Upload files", drag in the unzipped files, click "Commit changes".
+4. Go to claude.ai/code, connect GitHub, choose "sniegometr" and paste the message below.
+
+----- MESSAGE TO PASTE -----
+
+I'm not a programmer, so explain each step I need to do in plain words. This is Śniegometr, an Alpine snow report. Set it up to run from this repository on GitHub Pages, using the uploaded files and keeping the design. sniegometr-live.html is the site, collect_snow.mjs collects station data, update-snow.yml is the GitHub workflow. Make it reliable and accurate:
+1. Test the SLF and GeoSphere data collection against the real services and fix what fails.
+2. Show that station data on the site, and label every number as measured, modelled or estimated.
+3. Reject impossible values, show when data was last updated, and warn visitors when it is old. Never show sample data as real.
+4. Check every resort's location and summit height against a public source, and list any you can't confirm.
+5. Add automated tests, and alert me by email if an update fails or data goes stale.
+6. Credit the data sources, then tell me what is still unverified.
