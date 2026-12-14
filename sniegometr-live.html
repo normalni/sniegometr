@@ -447,13 +447,21 @@ async function openMeteo(){
  if(data.length!==R.length)throw Error('incomplete');
  return{at:new Date(),v:data.map(d=>({s:d3.sum(d.hourly.time,(t,h)=>Date.parse(t+'Z')<=now?d.hourly.snowfall[h]:0),depth:d.current.snow_depth==null?null:d.current.snow_depth*100,temp:d.current.temperature_2m,next:d3.sum(d.daily.snowfall_sum.slice(1,4)),fc:{time:d.daily.time,code:d.daily.weather_code,tmax:d.daily.temperature_2m_max,tmin:d.daily.temperature_2m_min,snow:d.daily.snowfall_sum}}))}}
 async function openMeteoSafe(){const r=await openMeteo();omCache(r.v);return r}
-async function stations(){
+async function dataJson(){
  const res=await fetch('data.json?t='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(30000)});
- if(!res.ok)throw Error(res.status);const d=await res.json(),at=new Date(d.generated);
+ if(!res.ok)throw Error('data.json '+res.status);return res.json()}
+// model data: the file prepared by the collector (shared by all visitors) first; the browser asks Open-Meteo itself only when the file is missing or old
+async function modelData(dj){
+ let f=null;try{const m=(await dj).om;if(m&&m.generated&&m.v&&m.v.length===R.length&&m.names&&m.names.every((n,i)=>n===R[i].name))f={at:new Date(m.generated),v:m.v,kind:m.kind,source:m.source}}catch(e){}
+ const age=f?Date.now()-f.at:Infinity;
+ if(f&&f.kind!=='forecast-only'&&age<=3*36e5)return f;
+ try{return{...await openMeteoSafe(),kind:'fresh',source:'open-meteo'}}catch(e){if(f&&age<=5*36e5)return f.kind==='forecast-only'?f:{...f,kind:'stale'};throw e}}
+async function stations(dj){
+ const d=await dj,at=new Date(d.generated);
  if(!(Date.now()-at<=5*36e5))return{at,list:[]};
  return{at,list:d.stations.filter(t=>!t.stale&&Number.isFinite(t.lat)&&Number.isFinite(t.lon)).map(t=>({...t,s:num(t.new24_cm,200),depth_cm:num(t.depth_cm,1000),x:(t.lon-4.5)*130,y:(M(48.5)-M(t.lat))*130}))}}
 function merge(all){
- R.forEach((r,i)=>{const m=OM&&Date.now()-OM.at<=3*36e5?OM.v[i]:{};
+ R.forEach((r,i)=>{const m=OM&&Date.now()-OM.at<=5*36e5?OM.v[i]:{};
   Object.assign(r,{s:m.s??null,depth:m.depth??null,temp:m.temp??null,next:m.next??null,fc:m.fc??null,kind:'om',st:null});
   // nearest station within 12 km and 700 m of the summit height
   let best;for(const t of all){if(t.country!==r.cc||t.elevation==null||Math.abs(t.elevation-r.top)>700)continue;
@@ -461,12 +469,13 @@ function merge(all){
    if(km<=12&&t.depth_cm!=null&&(!best||km<best.km))best={...t,km}}
   if(best){r.st=best;r.depth=best.depth_cm;if(best.s!=null){r.s=best.s;r.kind=best.new24_kind==='modelled'?'slf':'est'}}})}
 async function load(){if(busy)return;busy=true;
- try{const[om,st]=await Promise.allSettled([openMeteoSafe(),stations()]);lastTry=Date.now();
+ const dj=dataJson();dj.catch(()=>{});
+ try{const[om,st]=await Promise.allSettled([modelData(dj),stations(dj)]);lastTry=Date.now();
   let omErr='';if(om.status==='fulfilled')OM=om.value;else{omErr=String(om.reason&&om.reason.message||om.reason);if(!OM||Date.now()-OM.at>3*36e5){const c=omCache();if(c)OM=c}}
   const all=st.status==='fulfilled'?st.value.list:[];S=all.filter(t=>t.s!=null);ALL=all;merge(all);
   const msg=[];
   msg.push(all.length?'Stacje: '+hhmm(st.value.at):st.status==='fulfilled'?'<b>Dane ze stacji są nieaktualne ('+hhmm(st.value.at)+') i zostały pominięte.</b>':'<b>Brak danych ze stacji.</b>');
-  msg.push(om.status==='fulfilled'?'Model: '+hhmm(OM.at):OM?'<b>Model nie odświeżył się, ostatni odczyt '+hhmm(OM.at)+'.</b> ('+esc(omErr)+')':'<b>Brak danych z modelu.</b> ('+esc(omErr)+')');
+  msg.push(om.status==='fulfilled'?(OM.kind==='forecast-only'?'<b>Model zapasowy (MET Norway): tylko prognoza, bez opadu z ostatnich 24 h.</b>':OM.kind==='stale'?'Model: ostatni odczyt '+hhmm(OM.at)+' (źródło chwilowo niedostępne)':'Model: '+hhmm(OM.at)):OM?'<b>Model nie odświeżył się, ostatni odczyt '+hhmm(OM.at)+'.</b> ('+esc(omErr)+')':'<b>Brak danych z modelu.</b> ('+esc(omErr)+')');
   $('#note').innerHTML=msg.join(' · ');render();document.body.classList.add('ready')}
  finally{busy=false;document.body.classList.remove('loading')}}
 home(0);load();setInterval(load,36e5);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-lastTry>3e5&&(!OM||Date.now()-OM.at>36e5))load()});let w=innerWidth;onresize=()=>{if(innerWidth!==w){w=innerWidth;home(0)}};
