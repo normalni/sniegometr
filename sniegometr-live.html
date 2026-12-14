@@ -610,8 +610,8 @@ const img=new Image();img.onload=()=>{const c=document.createElement('canvas');h
  const geo=new THREE.PlaneGeometry(W,D,sx,sy);geo.rotateX(-Math.PI/2);const pos=geo.attributes.position,uv=geo.attributes.uv,ha=new Float32Array(pos.count);
  for(let i=0;i<pos.count;i++){const x=(pos.getX(i)+CX)*U,y=(pos.getZ(i)+CZ)*U,m=hAt(x,y);pos.setY(i,m*VS);ha[i]=Math.sqrt(m/HMAX);uv.setY(i,1-uv.getY(i))}
  geo.setAttribute('h',new THREE.BufferAttribute(ha,1));geo.computeVertexNormals();
- terrain=new THREE.Mesh(geo,mat);scene.add(terrain);
- if(!reduce){const t0=performance.now();const up=()=>{const p=Math.min(1,(performance.now()-t0)/1600);mat.uniforms.grow.value=1-Math.pow(1-p,3);inval();if(p<1)requestAnimationFrame(up)};requestAnimationFrame(up)}
+ terrain=new THREE.Mesh(geo,mat);scene.add(terrain);intro();
+ if(!reduce){const t0=performance.now();const up=()=>{const p=Math.min(1,(performance.now()-t0)/2200);mat.uniforms.grow.value=1-Math.pow(1-p,3);inval();if(p<1)requestAnimationFrame(up)};requestAnimationFrame(up)}
  sync()};img.src=HB;
 
 // dots: HTML overlay (same look as the 2D map), positioned from 3D each frame
@@ -676,7 +676,16 @@ controls.addEventListener('change',()=>{const t=controls.target,c=t.clone();c.x=
 function resize(){const w=box.clientWidth,h=box.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;
  camera.fov=w/h<1?52:38;camera.updateProjectionMatrix();inval()}
 new ResizeObserver(resize).observe(box);
-resize();fitHome();camera.position.copy(HOME.p);controls.target.copy(HOME.t);
+resize();fitHome();controls.target.copy(HOME.t);
+// intro: start close in and steeper, then glide out to the default view while the mountains grow
+const S0=new THREE.Spherical().setFromVector3(HOME.p.clone().sub(HOME.t)),S1=S0.clone();
+const SI=new THREE.Spherical(S0.radius*.32,S0.phi*.55,S0.theta+.55);
+camera.position.copy(reduce?HOME.p:new THREE.Vector3().setFromSpherical(SI).add(HOME.t));
+function intro(){if(reduce)return;const st=performance.now(),ms=3200,sp=new THREE.Spherical();
+ const e=t=>{const a=1-Math.pow(1-t,4),b=t*t*(3-2*t);return a*.75+b*.25};
+ anim=()=>{const p=Math.min(1,(performance.now()-st)/ms),k=e(p);
+  sp.radius=SI.radius*Math.pow(S1.radius/SI.radius,k);sp.phi=SI.phi+(S1.phi-SI.phi)*k;sp.theta=SI.theta+(S1.theta-SI.theta)*k;
+  camera.position.setFromSpherical(sp).add(controls.target);if(p>=1)anim=null};inval()}
 
 const nm=document.getElementById('nm');
 // draw only when something changed (camera move, data, hover, resize)
