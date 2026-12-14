@@ -433,16 +433,24 @@ function render(){const K=R.filter(r=>r.s!=null),s=[...K].sort((a,b)=>b.s-a.s),n
 let S=[],ALL=[],OM=null,busy=false,shown=false;
 const hhmm=d=>d.toLocaleString('pl-PL',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'});
 const num=(v,max)=>typeof v==='number'&&v>=0&&v<=max?v:null;
+async function omFetch(u){let err;
+ for(let n=0;n<3;n++){try{const res=await fetch(u,{signal:AbortSignal.timeout(30000)});if(res.ok)return res;err=Error('HTTP '+res.status);if(res.status!==429&&res.status<500)break}catch(e){err=e}
+  if(n<2)await new Promise(r=>setTimeout(r,1200*(n+1)))}
+ throw err}
+const OMC='sn_om1';
+function omCache(v){try{if(v){localStorage.setItem(OMC,JSON.stringify({at:Date.now(),v}));return}const c=JSON.parse(localStorage.getItem(OMC)||'null');return c&&c.v&&c.v.length===R.length&&Date.now()-c.at<=3*36e5?{at:new Date(c.at),v:c.v}:null}catch(e){return null}}
+let lastTry=0;
 async function openMeteo(){
  const data=(await Promise.all(d3.range(0,R.length,100).map(async i=>{const part=R.slice(i,i+100),j=k=>part.map(r=>r[k]).join(',');
-  const res=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${j('lat')}&longitude=${j('lon')}&elevation=${j('top')}&hourly=snowfall&past_hours=24&forecast_hours=1&daily=snowfall_sum,weather_code,temperature_2m_max,temperature_2m_min&forecast_days=7&current=temperature_2m,snow_depth&timezone=GMT`,{signal:AbortSignal.timeout(30000)});
-  if(!res.ok)throw Error(res.status);return[].concat(await res.json())}))).flat(),now=Date.now();
+  const res=await omFetch(`https://api.open-meteo.com/v1/forecast?latitude=${j('lat')}&longitude=${j('lon')}&elevation=${j('top')}&hourly=snowfall&past_hours=24&forecast_hours=1&daily=snowfall_sum,weather_code,temperature_2m_max,temperature_2m_min&forecast_days=7&current=temperature_2m,snow_depth&timezone=GMT`);
+  return[].concat(await res.json())}))).flat(),now=Date.now();
  if(data.length!==R.length)throw Error('incomplete');
  return{at:new Date(),v:data.map(d=>({s:d3.sum(d.hourly.time,(t,h)=>Date.parse(t+'Z')<=now?d.hourly.snowfall[h]:0),depth:d.current.snow_depth==null?null:d.current.snow_depth*100,temp:d.current.temperature_2m,next:d3.sum(d.daily.snowfall_sum.slice(1,4)),fc:{time:d.daily.time,code:d.daily.weather_code,tmax:d.daily.temperature_2m_max,tmin:d.daily.temperature_2m_min,snow:d.daily.snowfall_sum}}))}}
+async function openMeteoSafe(){const r=await openMeteo();omCache(r.v);return r}
 async function stations(){
  const res=await fetch('data.json?t='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(30000)});
  if(!res.ok)throw Error(res.status);const d=await res.json(),at=new Date(d.generated);
- if(!(Date.now()-at<=3*36e5))return{at,list:[]};
+ if(!(Date.now()-at<=5*36e5))return{at,list:[]};
  return{at,list:d.stations.filter(t=>!t.stale&&Number.isFinite(t.lat)&&Number.isFinite(t.lon)).map(t=>({...t,s:num(t.new24_cm,200),depth_cm:num(t.depth_cm,1000),x:(t.lon-4.5)*130,y:(M(48.5)-M(t.lat))*130}))}}
 function merge(all){
  R.forEach((r,i)=>{const m=OM&&Date.now()-OM.at<=3*36e5?OM.v[i]:{};
@@ -453,13 +461,13 @@ function merge(all){
    if(km<=12&&t.depth_cm!=null&&(!best||km<best.km))best={...t,km}}
   if(best){r.st=best;r.depth=best.depth_cm;if(best.s!=null){r.s=best.s;r.kind=best.new24_kind==='modelled'?'slf':'est'}}})}
 async function load(){if(busy)return;busy=true;
- try{const[om,st]=await Promise.allSettled([openMeteo(),stations()]);
-  if(om.status==='fulfilled')OM=om.value;
+ try{const[om,st]=await Promise.allSettled([openMeteoSafe(),stations()]);lastTry=Date.now();
+  let omErr='';if(om.status==='fulfilled')OM=om.value;else{omErr=String(om.reason&&om.reason.message||om.reason);if(!OM||Date.now()-OM.at>3*36e5){const c=omCache();if(c)OM=c}}
   const all=st.status==='fulfilled'?st.value.list:[];S=all.filter(t=>t.s!=null);ALL=all;merge(all);
   const msg=[];
   msg.push(all.length?'Stacje: '+hhmm(st.value.at):st.status==='fulfilled'?'<b>Dane ze stacji są nieaktualne ('+hhmm(st.value.at)+') i zostały pominięte.</b>':'<b>Brak danych ze stacji.</b>');
-  msg.push(om.status==='fulfilled'?'Model: '+hhmm(OM.at):OM?'<b>Model nie odświeżył się, ostatni odczyt '+hhmm(OM.at)+'.</b>':'<b>Brak danych z modelu.</b>');
+  msg.push(om.status==='fulfilled'?'Model: '+hhmm(OM.at):OM?'<b>Model nie odświeżył się, ostatni odczyt '+hhmm(OM.at)+'.</b> ('+esc(omErr)+')':'<b>Brak danych z modelu.</b> ('+esc(omErr)+')');
   $('#note').innerHTML=msg.join(' · ');render();document.body.classList.add('ready')}
  finally{busy=false;document.body.classList.remove('loading')}}
-home(0);load();setInterval(load,36e5);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(!OM||Date.now()-OM.at>36e5))load()});let w=innerWidth;onresize=()=>{if(innerWidth!==w){w=innerWidth;home(0)}};
+home(0);load();setInterval(load,36e5);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-lastTry>3e5&&(!OM||Date.now()-OM.at>36e5))load()});let w=innerWidth;onresize=()=>{if(innerWidth!==w){w=innerWidth;home(0)}};
 </script></body></html>
