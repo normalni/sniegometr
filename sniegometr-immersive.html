@@ -716,7 +716,7 @@ function zoomStep(){if(Math.abs(zGoal)<.0005){zGoal=0;return false}const st=zGoa
 
 // camera glide
 let anim=null;const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
-function go(target,dist,pos){const t0=controls.target.clone(),p0=camera.position.clone();
+function go(target,dist,pos){stopOrbit();const t0=controls.target.clone(),p0=camera.position.clone();
  if(!pos){const dir=p0.clone().sub(t0).normalize();if(dist==null)dist=p0.distanceTo(t0);dist=Math.max(controls.minDistance,Math.min(controls.maxDistance,dist));pos=target.clone().add(dir.multiplyScalar(dist))}
  const st=performance.now(),ms=reduce?1:1100;anim=()=>{const p=Math.min(1,(performance.now()-st)/ms),k=ease(p);controls.target.lerpVectors(t0,target,k);camera.position.lerpVectors(p0,pos,k);if(p>=1)anim=null};inval()}
 controls.addEventListener('start',()=>anim=null);
@@ -745,7 +745,14 @@ function intro(){if(reduce)return;const st=performance.now(),ms=3200,sp=new THRE
 const nm=document.getElementById('nm');
 // draw only when something changed (camera move, data, hover, resize)
 function inval(){if(!raf)raf=requestAnimationFrame(frame)}
-function frame(){raf=0;const a=!!anim||zoomStep();if(anim)anim();const moved=controls.update();renderer.render(scene,camera);place3();if(a||moved)inval()}
+let orb=!reduce,orbV=0,orbT=0,lastR=0;const ORB=2*Math.PI/420000,UP=new THREE.Vector3(0,1,0); // one turn in 7 minutes
+function stopOrbit(){orb=false}
+['pointerdown','wheel','touchstart'].forEach(ev=>canvas.addEventListener(ev,stopOrbit,{passive:true,capture:true}));addEventListener('keydown',stopOrbit);
+function frame(now){raf=0;let o=false;
+ if(orb&&!anim&&!cur){if(now-lastR<32){inval();return} // idle orbit draws at ~30 fps
+  const dt=orbT?Math.min(now-orbT,100):0;orbT=now;orbV=Math.min(1,orbV+dt/5000);
+  const off=camera.position.clone().sub(controls.target).applyAxisAngle(UP,ORB*dt*orbV);camera.position.copy(controls.target).add(off);o=true}else{orbT=0;if(!anim)orbV=0}
+ lastR=now;const a=!!anim||zoomStep()||o;if(anim)anim();const moved=controls.update();renderer.render(scene,camera);place3();if(a||moved||(orb&&!cur))inval()}
 controls.addEventListener('change',inval);inval();
 const _show=show,_hide=hide;show=function(d,p){_show(d,p);inval()};hide=function(){_hide();inval()};
 
