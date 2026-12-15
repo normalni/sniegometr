@@ -118,7 +118,7 @@ body.loading #map{opacity:0}
 body.ready #map{animation:mapin .9s cubic-bezier(.2,.7,.2,1) backwards}
 #world.in circle.dot{transform-box:fill-box;transform-origin:center;animation:dotin .7s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:var(--d,0s)}
 /* compact card: one column, like the narrow-screen design. Based on the map panel width, not the window. */
-@container mb (max-width:1750px){.card{flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:40px;padding:120px 64px 56px;max-height:100%;overflow:auto;font-size:16px;line-height:30px}.card .cl,.card .fcw{width:100%;max-width:470px}.card .x{right:28px;top:56px}.card .k2{margin-bottom:8px}.card h3{margin-bottom:22px}.card .big{gap:36px;margin-bottom:34px}.card .big b{font-size:48px;line-height:48px}.card .big span{font-size:16px;line-height:22px}.card dl{grid-template-columns:1fr auto;justify-content:stretch;gap:0 24px}.card dt{color:rgba(255,255,255,.9)}.card dd{text-align:right;font-weight:700}.fc{grid-template-columns:repeat(7,1fr);gap:4px;width:100%}.fc div{font-size:15px;line-height:20px}.fcn{text-align:left}}
+@container mb (min-width:0px){.card{flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:40px;padding:120px 64px 56px;max-height:100%;overflow:auto;font-size:16px;line-height:30px}.card .cl,.card .fcw{width:100%;max-width:470px}.card .x{right:28px;top:56px}.card .k2{margin-bottom:8px}.card h3{margin-bottom:22px}.card .big{gap:36px;margin-bottom:34px}.card .big b{font-size:48px;line-height:48px}.card .big span{font-size:16px;line-height:22px}.card dl{grid-template-columns:1fr auto;justify-content:stretch;gap:0 24px}.card dt{color:rgba(255,255,255,.9)}.card dd{text-align:right;font-weight:700}.fc{grid-template-columns:repeat(7,1fr);gap:4px;width:100%}.fc div{font-size:15px;line-height:20px}.fcn{text-align:left}}
 @container mb (max-width:520px){.card .big{flex-wrap:wrap;gap:6px 20px}.card .big b{font-size:44px;line-height:44px}}
 @media(max-height:700px){.card{max-height:100%;overflow:auto}}
 @media(prefers-reduced-motion:reduce){body.ready #map,#world.in circle.dot,.left .rw,.orb i{animation:none}#hot{transition:none}}
@@ -238,6 +238,43 @@ h2 small{font:400 clamp(15px,.82vw,21px)/1.2 'Barlow Semi Condensed',sans-serif;
  h2{margin-bottom:8px}h2.b{margin-top:clamp(22px,4vh,40px)}
  .left{padding-top:16px}
 }
+/* ---------- v3: left column ≤ 1/4 of the width and always inside the viewport; solid sliding card ---------- */
+@container (min-width:330px){.lab .sl.r,.lab .rg{display:inline}}
+@container (min-width:240px){.lab .k,.lab .sl.c{display:inline}}
+h1{text-transform:none;font-family:Inter,sans-serif;font-weight:600;letter-spacing:-.01em}
+h2{letter-spacing:.06em}
+@media(min-width:901px){
+ html,body{height:100%;overflow:hidden}
+ .page{height:100vh;min-height:0}
+ header{padding-top:clamp(20px,5vh,82px)}
+ header img{width:clamp(150px,9.6vw,252px)}
+ header .dt{margin-top:clamp(16px,5vh,90px)}
+ h1{font-size:clamp(24px,min(1.75vw,3.6vh),46px)}
+ .left{padding:clamp(12px,2vh,40px) 0 clamp(36px,6vh,96px) var(--pad)}
+ .left>div{width:calc(25vw - var(--pad))}
+ h2{font-size:clamp(20px,min(1.5vw,3.1vh),40px);margin-bottom:clamp(6px,1.4vh,24px)}
+ h2 small{font-size:clamp(13px,min(.8vw,1.8vh),21px)}
+ h2.b{margin-top:clamp(18px,5.5vh,110px)}
+ .row,.row.c{--fl:58%;height:clamp(20px,3.15vh,48px)}
+ .row.c{--fl:42%}
+ .row .n{font-size:clamp(16px,min(1.12vw,2.5vh),29px);width:clamp(52px,3.4vw,90px);margin-right:clamp(8px,.7vw,16px)}
+ .lab,.cn{font-size:clamp(13px,min(.86vw,1.95vh),22px)}
+ .f{margin-right:5px}.lab .sl{margin:0 4px}
+ .row::after{margin-left:8px}
+ /* card: solid dark blue panel in the bottom-right corner, slides up from the bottom edge */
+ .card{left:auto;right:0;bottom:0;width:clamp(400px,29vw,760px);max-height:calc(100% - 40px);overflow:auto;
+  padding:clamp(48px,7vh,110px) clamp(28px,3.6vw,96px) clamp(32px,5vh,80px);justify-content:flex-start;gap:clamp(24px,4.5vh,64px);
+  background:rgba(22,34,118,.85);font-size:clamp(14px,.82vw,18px);line-height:1.7;
+  animation:cardup .42s cubic-bezier(.16,1,.3,1)}
+ .card::before{display:none}
+ .card .cl,.card .fcw{max-width:none}
+ .card .x{right:clamp(14px,1.6vw,40px);top:clamp(14px,2vh,36px)}
+ .card h3{font-size:clamp(22px,1.4vw,36px);line-height:1.15}
+ .card .big b{font-size:clamp(36px,2.3vw,60px);line-height:1}
+ @keyframes cardup{from{transform:translateY(100%)}to{transform:none}}
+}
+@media(min-width:901px) and (prefers-reduced-motion:reduce){.card{animation:none}}
+.mapbox:has(.card.pin:not([hidden])) :is(#zoom,#hint,#src,#flt){opacity:0;pointer-events:none}
 
 </style></head><body class="loading">
 <div class="page">
@@ -658,8 +695,8 @@ const controls=new OrbitControls(camera,canvas);
 Object.assign(controls,{enableDamping:true,dampingFactor:.08,minDistance:1.4,maxDistance:24,maxPolarAngle:1.22,minPolarAngle:.05,zoomSpeed:.9,rotateSpeed:.55,screenSpacePanning:false});
 controls.touches={ONE:THREE.TOUCH.ROTATE,TWO:THREE.TOUCH.DOLLY_PAN};
 const HOME={t:new THREE.Vector3(),p:new THREE.Vector3()};
-const OFS=.2,OFSY=.09,SPAN=8;
-function fitHome(){const w=box.clientWidth*(innerWidth>900?.6:1),h=box.clientHeight,a=w/h,vf=camera.fov*Math.PI/180,hf=2*Math.atan(Math.tan(vf/2)*a);
+const OFS=.12,OFSY=.09,SPAN=8;
+function fitHome(){const w=box.clientWidth*(innerWidth>900?.74:1),h=box.clientHeight,a=w/h,vf=camera.fov*Math.PI/180,hf=2*Math.atan(Math.tan(vf/2)*a);
  // oblique view from the south-west: the Alps run diagonally, Switzerland in front, Austria towards the top right
  const span=(a<1?10:(innerWidth>900?SPAN:13)),dist=Math.min(controls.maxDistance,Math.max(6,(span/2)/Math.tan(hf/2))),tilt=1.0,az=2.28; // camera east of the Alps, looking west
  const c=toW((11.2-4.5)*130,(MX(48.5)-MX(47.05))*130);HOME.t.set(c.x,0,c.z);
@@ -805,7 +842,7 @@ function place3(){const Wd=box.clientWidth,Hd=box.clientHeight,base=Math.max(.55
   it.el.style.transform=`translate(${(p.x-r).toFixed(1)}px,${(p.y-r).toFixed(1)}px)`;it.el.style.width=it.el.style.height=(2*r).toFixed(1)+'px';
   it.el.style.zIndex=1000-Math.round(p.dist*40);it.el.classList.toggle('on',cur===it.d)}
  for(const n of names){const w=toW(n.x,n.y);w.y=hAt(n.x,n.y)*VS*mat.uniforms.grow.value+.05;const p=proj(w);const vis=p.z<1&&p.x>-200&&p.x<Wd+200&&p.y>-50&&p.y<Hd+50;
-  n.el.style.display=vis&&p.x>LX?'':'none';if(vis){n.w??=n.el.offsetWidth;const sc=Math.max(.8,Math.min(1.5,Math.pow(HOME.p.distanceTo(HOME.t)/p.dist,.5)));n.el.style.transform=`translate(${(p.x-n.w/2).toFixed(1)}px,${(p.y-10).toFixed(1)}px) scale(${sc.toFixed(2)})`}}
+  n.el.style.display=vis&&p.x>LX&&!(IB&&p.y<IB.y&&p.x+60>IB.x)?'':'none';if(vis){n.w??=n.el.offsetWidth;const sc=Math.max(.8,Math.min(1.5,Math.pow(HOME.p.distanceTo(HOME.t)/p.dist,.5)));n.el.style.transform=`translate(${(p.x-n.w/2).toFixed(1)}px,${(p.y-10).toFixed(1)}px) scale(${sc.toFixed(2)})`}}
  // top 10 orbs with labels
  const placed=[];
  for(const b of LB){const it=byD.get(b.r);const ok=it&&!it.hid&&it.el.style.display!=='none';
