@@ -33,6 +33,7 @@ jobs:
         run: |
           mkdir -p site
           cp sniegometr-live.html site/index.html
+          cp sniegometr-immersive.html site/immersive.html
           curl -fsS "${{ steps.pages.outputs.base_url }}/data.json" -o site/data.json || echo "No previous data"
 
       - name: Collect station data

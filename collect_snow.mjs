@@ -107,18 +107,21 @@ async function modelOpenMeteo(now, get, resorts) {
   const v = [];
   for (let i = 0; i < resorts.length; i += 100) {
     const part = resorts.slice(i, i + 100), j = k => part.map(r => r[k]).join(',');
-    const url = `${OM_URL}?latitude=${j('lat')}&longitude=${j('lon')}&elevation=${j('top')}&hourly=snowfall&past_hours=24&forecast_hours=1&daily=snowfall_sum,weather_code,temperature_2m_max,temperature_2m_min&forecast_days=7&current=temperature_2m,snow_depth&timezone=GMT`;
+    const url = `${OM_URL}?latitude=${j('lat')}&longitude=${j('lon')}&elevation=${j('top')}&hourly=snowfall&past_hours=24&forecast_hours=1&daily=snowfall_sum,weather_code,temperature_2m_max,temperature_2m_min&forecast_days=7&past_days=7&current=temperature_2m,snow_depth&timezone=GMT`;
     const body = [].concat(await get(url));
     if (body.length !== part.length) throw new Error('Open-Meteo: incomplete answer');
     for (const d of body) {
-      const hourly = d.hourly.time.map((t, h) => (Date.parse(t + 'Z') <= now ? d.hourly.snowfall[h] : 0));
-      const daily = d.daily.snowfall_sum;
+      const hourly = d.hourly.time.map((t, h) => { const ts = Date.parse(t + 'Z'); return ts <= now && now - ts < 24 * HOUR ? d.hourly.snowfall[h] : 0; });
+      // past_days=7: the first days of the daily arrays are the last week, then today and 6 days ahead
+      const P = Math.max(0, d.daily.time.length - 7), cut = a => a.slice(P);
+      const daily = cut(d.daily.snowfall_sum);
       v.push({
         s: num(Math.round(sum(hourly.map(x => x ?? 0)) * 10) / 10, 300),
         depth: d.current.snow_depth == null ? null : num(Math.round(d.current.snow_depth * 1000) / 10, 1000),
         temp: typeof d.current.temperature_2m === 'number' ? d.current.temperature_2m : null,
         next: round(sum(daily.slice(1, 4).map(x => x ?? 0))),
-        fc: { time: d.daily.time, code: d.daily.weather_code, tmax: d.daily.temperature_2m_max, tmin: d.daily.temperature_2m_min, snow: daily },
+        week: P ? round(sum(d.daily.snowfall_sum.slice(0, P).map(x => x ?? 0))) : null,
+        fc: { time: cut(d.daily.time), code: cut(d.daily.weather_code), tmax: cut(d.daily.temperature_2m_max), tmin: cut(d.daily.temperature_2m_min), snow: daily },
       });
     }
     await sleep(1000);
