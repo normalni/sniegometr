@@ -287,7 +287,7 @@ h2{letter-spacing:.01em}
 /* ---------- v5: station dots, search ---------- */
 .p3.st{background:rgba(133,215,253,.8)}
 .stb{display:inline-block;margin-left:8px;padding:0 7px;border-radius:9px;font:600 11px/18px Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#0f2a6e;background:#85D7FD}
-#nm .stb{vertical-align:2px}
+#nm .stb{vertical-align:2px;text-shadow:none}
 #srch{position:relative;display:flex;align-items:center;margin-right:8px}
 #srch svg{position:absolute;left:10px;width:16px;height:16px;fill:none;stroke:rgba(255,255,255,.75);stroke-width:2;stroke-linecap:round;pointer-events:none}
 #q{width:clamp(170px,14vw,260px);height:36px;padding:0 10px 0 34px;border:0;border-radius:3px;outline:0;font:500 14px Inter,sans-serif;color:#fff;background:rgba(255,255,255,.16);transition:background .2s,width .3s cubic-bezier(.2,.8,.2,1)}
@@ -639,13 +639,13 @@ function render(){const K=R.filter(r=>r.s!=null),s=[...K].sort((a,b)=>b.s-a.s),n
  {const t=new Date().toLocaleDateString('pl-PL',{day:'numeric',month:'long',year:'numeric'}),i=t.lastIndexOf(' ');$('#date').innerHTML=esc(t.slice(0,i))+' <span>'+esc(t.slice(i+1))+'</span>'}
  $('#donut').innerHTML=K.length?`<svg viewBox="0 0 192 192" fill="none"><circle cx="96" cy="96" r="94" stroke="rgba(255,255,255,.38)" stroke-width="2.5"/><circle cx="96" cy="96" r="94" stroke="#fff" stroke-width="4" stroke-linecap="round" pathLength="100" stroke-dasharray="${p} 100" transform="rotate(-90 96 96)"/></svg><div><b class="n">${p}%</b>z opadem</div>`:'';
  $('#sum').innerHTML=K.length?`<b>${n}</b> z ${K.length} ośrodków zanotowało dziś świeży śnieg.${ALL.length?' Najgrubsza zmierzona pokrywa na stacji to <b>'+Math.round(Math.max(...ALL.map(t=>t.depth_cm||0)))+' cm</b>.':''}`:'';
- const top=s.slice(0,10).filter(r=>r.s>=.1);
- row(top,$('#top'),r=>`${flag(r.cc)}<span class="lab"><span class="k">${r.cc}</span><span class="sl c">/</span><b class="nm">${esc(r.name)}</b>${r.region?'<span class="sl r">/</span><span class="rg">'+esc(r.region)+'</span>':''}</span>`,r=>fly(r),'',r=>`${r.name}: ${KIND[r.kind]}`,r=>KS[r.kind]);
+ const top=K.filter(r=>r.ms>=.1).sort((a,b)=>b.ms-a.ms).slice(0,10).map(r=>Object.assign(Object.create(r),{s:r.ms,kind:'om',r}));
+ row(top,$('#top'),r=>`${flag(r.cc)}<span class="lab"><span class="k">${r.cc}</span><span class="sl c">/</span><b class="nm">${esc(r.name)}</b>${r.region?'<span class="sl r">/</span><span class="rg">'+esc(r.region)+'</span>':''}</span>`,d=>fly(d.r),'',r=>`${r.name}: ${KIND[r.kind]}`,r=>KS[r.kind]);
  {const key=top.map(r=>r.name).join();TOP=top;if(key!==lastKey){lastKey=key;buildLabels()}else{LB.forEach((b,i)=>{b.r=top[i];b.l.innerHTML=lbl(top[i])});labels()}}
  if(!top.length)$('#top').innerHTML=`<div class="empty">${K.length?'W ostatnich 24 h nigdzie nie spadł śnieg.':'Brak danych. Spróbuj za chwilę.'}</div>`;
  {const wr=K.filter(r=>r.week!=null&&r.week>=.1).sort((a,b)=>b.week-a.week).slice(0,5).map(r=>({r,s:r.week}));$('#bywb').hidden=!wr.length;
   row(wr,$('#byw'),({r})=>`${flag(r.cc)}<span class="lab"><span class="k">${r.cc}</span><span class="sl c">/</span><b class="nm">${esc(r.name)}</b>${r.region?'<span class="sl r">/</span><span class="rg">'+esc(r.region)+'</span>':''}</span>`,d=>fly(d.r),'',d=>`${d.r.name}: suma opadu z ostatnich 7 dni (model)`)}
- const wk=K.some(r=>r.week!=null),val=r=>wk?r.week:r.s;
+ const wk=K.some(r=>r.week!=null),val=r=>wk?r.week:r.ms;
  $('#bych').innerHTML=wk?'Ostatni tydzień <small>według krajów</small>':'Według kraju <small>średni opad dziś</small>';
  row(Object.keys(C).map(c=>{const a=K.filter(r=>r.cc===c&&val(r)!=null);return{c,s:d3.mean(a,val),n:a.filter(r=>val(r)>=.1).length,of:a.length}}).filter(d=>d.of).sort((a,b)=>b.s-a.s),$('#byc'),d=>`${flag(d.c)}<b class="cn">${C[d.c][0]}</b>`,null,'c',d=>wk?`Średnia suma opadu z ostatnich 7 dni, ${d.of} ośrodków, śnieg w ${d.n} z nich`:`Średnia z ${d.of} ośrodków na liście, opad w ${d.n} z nich`);
  const max=Math.max(...K.map(r=>r.s),1);
@@ -699,7 +699,7 @@ async function stations(dj){
  return{at,list:d.stations.filter(t=>!t.stale&&Number.isFinite(t.lat)&&Number.isFinite(t.lon)).map(t=>({...t,s:num(t.new24_cm,200),depth_cm:num(t.depth_cm,1000),x:(t.lon-4.5)*130,y:(M(48.5)-M(t.lat))*130}))}}
 function merge(all){
  R.forEach((r,i)=>{const m=OM&&Date.now()-OM.at<=5*36e5?OM.v[i]:{};
-  Object.assign(r,{s:m.s??null,depth:m.depth??null,temp:m.temp??null,next:m.next??null,week:m.week??null,fc:m.fc??null,kind:'om',st:null});
+  Object.assign(r,{s:m.s??null,depth:m.depth??null,temp:m.temp??null,next:m.next??null,week:m.week??null,ms:m.s??null,fc:m.fc??null,kind:'om',st:null});
   // nearest station within 12 km and 700 m of the summit height
   let best;for(const t of all){if(t.country!==r.cc||t.elevation==null||Math.abs(t.elevation-r.top)>700)continue;
    const km=Math.hypot((t.lat-r.lat)*111,(t.lon-r.lon)*111*Math.cos(r.lat*Math.PI/180));
