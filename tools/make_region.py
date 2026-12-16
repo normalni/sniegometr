@@ -9,7 +9,7 @@ made to the Alpine page reaches this page on the next deploy. Each swap must mat
 if the Alpine page changes in a way that breaks a swap, the script stops and names the swap.
 
 Region assets in regions/pcs/:
-  resorts.txt    name|country|region|lat|lon|summit m (from OpenSkiMap / OpenStreetMap, ODbL)
+  resorts.txt    name|country|region|lat|lon|summit m|blue|red|black piste km (from OpenSkiMap / OpenStreetMap, ODbL)
   heightmap.png  terrain, lon 12–23 E, lat 51.2–48.3 N (Web Mercator), 8-bit, sqrt-encoded up to 2700 m
                  (AWS Terrain Tiles / Mapzen terrarium, zoom 8)
   world.svg      country outlines (Natural Earth 1:10m) projected like the map, plus country names
