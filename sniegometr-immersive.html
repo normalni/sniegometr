@@ -338,6 +338,9 @@ h2{letter-spacing:.01em}
 #reg .bar::after{content:"";position:absolute;left:0;top:-1px;height:5px;width:var(--w,60%);transform:translateX(var(--x,0));background:#fff;transition:transform .45s cubic-bezier(.16,1,.3,1),width .45s cubic-bezier(.16,1,.3,1)}
 #reg a{grid-row:3;color:rgba(255,255,255,.55);text-decoration:none;transition:color .2s}#reg a:hover,#reg a:focus-visible{color:#fff}#reg a.on{color:#fff;cursor:default}
 @media(max-width:900px){#reg{justify-content:start}}
+.card .hd{display:flex;align-items:baseline;justify-content:space-between;gap:16px}.card .hd h3{min-width:0}
+.pst{display:flex;align-items:center;gap:clamp(10px,.9vw,18px);flex:none;font-size:clamp(15px,1.05vw,22px)}.pst svg{width:clamp(46px,3.4vw,76px);height:clamp(46px,3.4vw,76px);flex:none}
+@media(min-width:901px){.card{padding-left:clamp(20px,2.2vw,56px)!important;padding-right:clamp(20px,2.2vw,56px)!important}.card .big{display:block}.card .big b{display:block;margin-bottom:clamp(10px,1.2vh,20px)}.card .big span{font-size:clamp(14px,.82vw,18px);line-height:1.7}}
 </style></head><body class="loading">
 <div class="page">
 <header><a><img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyBpZD0iTGF5ZXJfMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2ZXJzaW9uPSIxLjEiIHZpZXdCb3g9IjAgMCAyMTAgMzgiPgogIDwhLS0gR2VuZXJhdG9yOiBBZG9iZSBJbGx1c3RyYXRvciAzMC44LjMsIFNWRyBFeHBvcnQgUGx1Zy1JbiAuIFNWRyBWZXJzaW9uOiAyLjEuNCBCdWlsZCA3KSAgLS0+CiAgPGRlZnM+CiAgICA8c3R5bGU+CiAgICAgIC5zdDAgewogICAgICAgIGZpbGw6ICMyMTY1ZGU7CiAgICAgIH0KICAgIDwvc3R5bGU+CiAgPC9kZWZzPgogIDxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik03LjExLDcuNzNMMTEsMWg1LjY1bC0zLjkyLDYuNzNoLTUuNjJaTTkuNTIsMjguNThjLTMuNjQsMC02LjE5LS4yOS04Ljc4LS45NHYtNS4xOGMzLjEzLjc5LDUuNjksMS4xMiw4LjYsMS4xMiwxLjIyLDAsMS42OS0uMjIsMS42OS0uNzIsMC0uNDctLjI1LS42NS0xLjgtLjY1aC0uNzJjLTUuMjksMC03Ljk2LTIuMDUtNy45Ni02LjE5LDAtNC40MywzLjI4LTYuNTksOS40My02LjU5LDMuMjgsMCw2LjE2LjcyLDcuODgsMS40NHY0LjljLTEuODctLjc5LTUuMjItMS4zLTguMDMtMS4zLTEuMTUsMC0xLjY5LjI1LTEuNjkuNzlzLjMyLjc5LDEuNzYuNzloLjcyYzUuNTEsMCw4LjI0LDEuNzMsOC4yNCw1LjksMCw0LjU3LTMuMzgsNi42Mi05LjM2LDYuNjJaTTI4LjI5LDEyLjk1YzEuNjItMi4zOCwzLjY0LTMuNTYsNi40NC0zLjU2LDMuNzQsMCw1Ljk0LDIuNTIsNS45NCw2Ljh2MTEuODFoLTcuMnYtOS45NGMwLTEuNC0uNjgtMi4yMy0xLjg3LTIuMjMtMS42MiwwLTIuODQsMS41NS0yLjg0LDIuODR2OS4zMmgtNy4yVjEwaDYuMjNsLjIyLDIuOTVoLjI5Wk00NC4yNyw3Ljg0VjFoNy4ydjYuODRoLTcuMlpNNDQuMjcsMjhsLS4wNC0xOGg3LjI0djE4aC03LjJaTTY0LjksMjguNThjLTYuODQsMC0xMC43Ni0zLjU2LTEwLjc2LTkuNThzNC4wMy05LjU4LDEwLjUxLTkuNThjNS43NiwwLDkuNTgsMy41Myw5LjU4LDguODYsMCwuODYtLjExLDEuODctLjI5LDIuNTloLTExLjk5Yy42NSwxLjM3LDIuMTYsMi4xMiw0LjY0LDIuMTIsMS45OCwwLDQuMTgtLjQzLDUuNjUtLjk0djUuNTFjLTEuNTEuNjEtNC40MywxLjAxLTcuMzQsMS4wMVpNNjEuNzMsMTcuMzRoNS42OXMuMDQtLjExLjA0LS4yNWMwLTEuMTItMS4xNS0yLjIzLTIuNjYtMi4yM3MtMi42Ni44My0zLjA2LDIuNDhaTTg1LjQ2LDM3Yy0zLjE3LDAtNi4wMS0uNjEtNy43NC0xLjYydi02LjA1YzEuOTgsMS4xNSw0LjYxLDEuODQsNy4wMiwxLjg0LDMuMzgsMCw1LjQtMS44NCw1LjQtNC45di0uMjloLS4yOWMtMS40LDEuMjItMi45NSwxLjg3LTUuMTEsMS44Ny00Ljk3LDAtOC4yOC0zLjY3LTguMjgtOS4yMnMzLjMxLTkuMjIsOC4zMi05LjIyYzIuNjMsMCw0LjU0LDEuMDEsNi4wMSwyLjc3aC4yOWwuMTQtMi4yaDYuMTJ2MTYuMDljMCw2Ljg0LTQuNDMsMTAuOTEtMTEuODgsMTAuOTFaTTg3LjE1LDIxLjU2YzEuOTgsMCwzLjEzLTEuMDgsMy4xMy0yLjkycy0xLjE1LTIuOTItMy4xMy0yLjkyLTMuMTMsMS4wOC0zLjEzLDIuOTIsMS4xNSwyLjkyLDMuMTMsMi45MlpNMTEwLjg4LDI4LjU4Yy02LjczLDAtMTAuNjktMy41Ni0xMC42OS05LjU4czMuOTYtOS41OCwxMC42OS05LjU4LDEwLjY5LDMuNTYsMTAuNjksOS41OC0zLjk2LDkuNTgtMTAuNjksOS41OFpNMTEwLjg4LDIyLjI4YzEuOTgsMCwzLjEzLTEuMjIsMy4xMy0zLjI4cy0xLjE1LTMuMjgtMy4xMy0zLjI4LTMuMTMsMS4yMi0zLjEzLDMuMjgsMS4xNSwzLjI4LDMuMTMsMy4yOFpNMTQyLjY4LDEyLjYzYzEuNTEtMi4xNiwzLjEzLTMuMjQsNS44My0zLjI0LDMuNzQsMCw1LjY5LDIuNTIsNS42OSw2Ljh2MTEuODFoLTcuMnYtOS45NGMwLTEuNC0uNDMtMi4yMy0xLjYyLTIuMjMtMS42MiwwLTIuMzgsMS41NS0yLjM4LDIuODR2OS4zMmgtNy4ydi05Ljk0YzAtMS40LS40My0yLjIzLTEuNjItMi4yMy0xLjYyLDAtMi4zOCwxLjU1LTIuMzgsMi44NHY5LjMyaC03LjJWMTBoNi4yM2wuMTgsMi44OGguMjljMS41MS0yLjMsMy4yLTMuNDksNi4wMS0zLjQ5LDIuNTIsMCw0LjI1LDEuMTUsNS4wOCwzLjI0aC4yOVpNMTY3LjgsMjguNThjLTYuODQsMC0xMC43Ni0zLjU2LTEwLjc2LTkuNThzNC4wMy05LjU4LDEwLjUxLTkuNThjNS43NiwwLDkuNTgsMy41Myw5LjU4LDguODYsMCwuODYtLjExLDEuODctLjI5LDIuNTloLTExLjk5Yy42NSwxLjM3LDIuMTYsMi4xMiw0LjY0LDIuMTIsMS45OCwwLDQuMTgtLjQzLDUuNjUtLjk0djUuNTFjLTEuNTEuNjEtNC40MywxLjAxLTcuMzQsMS4wMVpNMTY0LjYzLDE3LjM0aDUuNjlzLjA0LS4xMS4wNC0uMjVjMC0xLjEyLTEuMTUtMi4yMy0yLjY2LTIuMjNzLTIuNjYuODMtMy4wNiwyLjQ4Wk0xODguMjksMjguNThjLTQuNzIsMC03LjEzLTIuNDEtNy4xMy02Ljd2LTYuMTJoLTIuNTJ2LTUuNzZoMi41MnYtNC44Nmg3LjJ2NC44Nmg0LjV2NS43NmgtNC41djUuMTFjMCwxLjAxLjU4LDEuNTEsMS42NiwxLjUxLDEuMywwLDIuODQtLjQ3LDIuODQtLjQ3djUuODdjLTEuMTIuNTQtMi4zOC43OS00LjU3Ljc5Wk0yMDIuNDYsMTMuMDZjMS42Ni0yLjM4LDMuNzgtMy42NCw2LjI2LTMuNjRoLjcydjcuNDloLS43MmMtMy4wNiwwLTUuOCwxLjE5LTUuOCw0LjQzdjYuNjZoLTcuMlYxMGg2LjIzbC4yMiwzLjA2aC4yOVoiLz4KPC9zdmc+" alt="śniegometr"></a><div class="dt"><h1 id="date"></h1><div class="k">Raport śniegowy</div></div><div id="note" role="status">Pobieram dane…</div></header>
@@ -354,217 +357,217 @@ h2{letter-spacing:.01em}
 </section></div>
 
 <script>
-const R=`Chamonix|FR|Haute-Savoie|45.92|6.87|3842
-Val Thorens|FR|Savoie|45.30|6.58|3200
-Courchevel|FR|Savoie|45.41|6.63|2738
-Val d’Isère|FR|Savoie|45.45|6.98|3456
-Tignes|FR|Savoie|45.47|6.91|3456
-Les Arcs|FR|Savoie|45.57|6.83|3226
-La Plagne|FR|Savoie|45.51|6.68|3250
-Avoriaz|FR|Haute-Savoie|46.19|6.77|2466
-La Clusaz|FR|Haute-Savoie|45.90|6.42|2600
-Alpe d’Huez|FR|Isère|45.09|6.07|3330
-Les Deux Alpes|FR|Isère|45.01|6.12|3568
-Serre Chevalier|FR|Hautes-Alpes|44.95|6.56|2800
-Isola 2000|FR|Alpes-Maritimes|44.19|7.16|2610
-Zermatt|CH|Valais|46.02|7.75|3883
-Verbier|CH|Valais|46.10|7.23|3330
-Saas-Fee|CH|Valais|46.11|7.93|3500
-Crans-Montana|CH|Valais|46.31|7.48|2927
-St. Moritz|CH|Graubünden|46.50|9.84|3057
-Davos|CH|Graubünden|46.80|9.84|2844
-Laax|CH|Graubünden|46.84|9.26|3018
-Arosa|CH|Graubünden|46.78|9.68|2653
-Andermatt|CH|Uri|46.64|8.59|2961
-Engelberg|CH|Obwalden|46.82|8.41|3028
-Jungfrau|CH|Berno|46.59|7.96|2970
-Adelboden|CH|Berno|46.49|7.56|2362
-St. Anton|AT|Tyrol|47.13|10.26|2811
-Ischgl|AT|Tyrol|47.01|10.29|2872
-Sölden|AT|Tyrol|46.97|11.01|3340
-Kitzbühel|AT|Tyrol|47.45|12.39|2000
-Mayrhofen|AT|Tyrol|47.17|11.86|2500
-Hintertux|AT|Tyrol|47.06|11.67|3250
-Obergurgl|AT|Tyrol|46.87|11.03|3080
-Lech|AT|Vorarlberg|47.21|10.14|2811
-Saalbach|AT|Salzburg|47.39|12.64|2096
-Kaprun|AT|Salzburg|47.19|12.69|3029
-Obertauern|AT|Salzburg|47.25|13.56|2313
-Schladming|AT|Styria|47.39|13.69|2015
-Nassfeld|AT|Karyntia|46.56|13.28|2020
-Cervinia|IT|Aosta|45.93|7.63|3480
-Courmayeur|IT|Aosta|45.80|6.97|2755
-Sestriere|IT|Piemont|44.96|6.88|2823
-Alagna|IT|Piemont|45.85|7.94|3275
-Livigno|IT|Lombardia|46.54|10.14|2798
-Bormio|IT|Lombardia|46.47|10.37|3012
-Madonna di Campiglio|IT|Trydent|46.23|10.83|2500
-Val Gardena|IT|Tyrol Płd.|46.56|11.68|2518
-Cortina d’Ampezzo|IT|Wenecja Euganejska|46.54|12.14|2930
-Arabba|IT|Wenecja Euganejska|46.50|11.87|2950
-Garmisch|DE|Bawaria|47.42|10.99|2720
-Oberstdorf|DE|Bawaria|47.41|10.28|2224
-Fellhorn|DE|Bawaria|47.35|10.22|2037
-Brauneck|DE|Bawaria|47.66|11.52|1555
-Kranjska Gora|SI|Górna Kraina|46.48|13.78|1215
-Vogel|SI|Górna Kraina|46.26|13.84|1800
-Krvavec|SI|Górna Kraina|46.30|14.54|1971
-Kanin|SI|Primorska|46.36|13.47|2293
-Flaine|FR||46.00|6.69|2500
-Les Gets|FR||46.16|6.67|2002
-Morzine|FR||46.18|6.71|2000
-Châtel|FR||46.27|6.84|2200
-Les Houches|FR||45.89|6.80|1900
-Megève|FR||45.86|6.62|2350
-Les Contamines|FR||45.82|6.73|2500
-Les Saisies|FR||45.76|6.53|2069
-Le Grand-Bornand|FR||45.94|6.43|2100
-Les Carroz|FR||46.03|6.64|2500
-Samoëns|FR||46.08|6.73|2480
-Praz de Lys|FR||46.14|6.60|1960
-Méribel|FR||45.40|6.57|2950
-Les Menuires|FR||45.32|6.54|2850
-Sainte-Foy|FR||45.59|6.89|2620
-La Rosière|FR||45.63|6.85|2800
-Valmorel|FR||45.46|6.44|2550
-Pralognan|FR||45.38|6.72|2360
-Valloire|FR||45.17|6.43|2600
-Valmeinier|FR||45.18|6.49|2600
-Les Sybelles|FR||45.24|6.26|2620
-Aussois|FR||45.23|6.74|2750
-Val Cenis|FR||45.28|6.90|2800
-Bonneval|FR||45.37|7.05|3000
-Valfréjus|FR||45.18|6.65|2737
-Chamrousse|FR||45.12|5.88|2250
-Les Sept Laux|FR||45.26|6.04|2400
-Vaujany|FR||45.16|6.08|3330
-Villard-de-Lans|FR||45.07|5.55|2170
-Orcières|FR||44.69|6.33|2725
-Risoul|FR||44.62|6.64|2750
-Vars|FR||44.57|6.69|2750
-Montgenèvre|FR||44.93|6.72|2580
-Puy-St-Vincent|FR||44.82|6.49|2700
-Les Orres|FR||44.51|6.55|2720
-Pra Loup|FR||44.37|6.60|2500
-Val d’Allos|FR||44.30|6.57|2600
-Auron|FR||44.23|6.93|2450
-Valberg|FR||44.10|6.93|2066
-SuperDévoluy|FR||44.69|5.93|2500
-La Norma|FR||45.20|6.70|2750
-Nendaz|CH||46.18|7.30|3300
-Veysonnaz|CH||46.19|7.34|3300
-Champéry|CH||46.18|6.87|2277
-Grimentz|CH||46.18|7.58|2900
-Zinal|CH||46.14|7.63|2900
-Arolla|CH||46.02|7.48|2980
-Evolène|CH||46.11|7.50|2680
-Anzère|CH||46.30|7.40|2420
-Leukerbad|CH||46.38|7.63|2700
-Lauchernalp|CH||46.42|7.77|3111
-Bettmeralp|CH||46.39|8.06|2869
-Bellwald|CH||46.43|8.16|2560
-Grächen|CH||46.20|7.84|2868
-Gstaad|CH||46.47|7.29|3000
-Villars|CH||46.30|7.06|2120
-Les Diablerets|CH||46.35|7.16|3000
-Leysin|CH||46.34|7.01|2200
-Lenk|CH||46.46|7.44|2200
-Wengen|CH||46.61|7.92|2320
-Mürren|CH||46.56|7.89|2970
-Grindelwald|CH||46.62|8.04|2486
-Meiringen|CH||46.73|8.19|2433
-Titlis|CH||46.77|8.43|3028
-Sedrun|CH||46.68|8.77|2350
-Disentis|CH||46.70|8.85|2833
-Obersaxen|CH||46.74|9.09|2310
-Lenzerheide|CH||46.73|9.56|2865
-Savognin|CH||46.60|9.60|2713
-Klosters|CH||46.87|9.88|2844
-Samnaun|CH||46.94|10.36|2872
-Scuol|CH||46.80|10.30|2783
-Zuoz|CH||46.60|9.96|2465
-Corvatsch|CH||46.42|9.82|3303
-Flumserberg|CH||47.09|9.28|2222
-Toggenburg|CH||47.19|9.31|2260
-Stoos|CH||46.98|8.66|1935
-Hoch-Ybrig|CH||47.03|8.80|1856
-Airolo|CH||46.53|8.60|2250
-Sörenberg|CH||46.82|8.03|2350
-Moléson|CH||46.55|7.02|2002
-Serfaus|AT||47.04|10.61|2820
-Nauders|AT||46.89|10.50|2850
-Kaunertal|AT||46.86|10.71|3108
-Pitztal|AT||46.92|10.88|3440
-Kühtai|AT||47.21|11.02|2520
-Stubai|AT||46.99|11.12|3210
-Axamer Lizum|AT||47.19|11.30|2340
-Seefeld|AT||47.33|11.19|2100
-Galtür|AT||46.97|10.19|2297
-Hochzillertal|AT||47.30|11.84|2500
-Alpbach|AT||47.39|11.94|2025
-Söll|AT||47.50|12.19|1829
-Ellmau|AT||47.51|12.30|1829
-Fieberbrunn|AT||47.48|12.54|2020
-St. Johann|AT||47.52|12.43|1700
-Gerlos|AT||47.23|12.03|2500
-Ehrwald|AT||47.40|10.92|2000
-Damüls|AT||47.28|9.89|2050
-Mellau|AT||47.35|9.88|2010
-Warth|AT||47.26|10.18|2060
-Silvretta Montafon|AT||47.02|9.95|2430
-Brandnertal|AT||47.10|9.74|2000
-Zell am See|AT||47.32|12.77|2000
-Wagrain|AT||47.33|13.30|2014
-Flachau|AT||47.34|13.39|1980
-Bad Gastein|AT||47.11|13.13|2686
-Großarl|AT||47.24|13.20|2033
-Zauchensee|AT||47.29|13.43|2188
-Katschberg|AT||47.06|13.62|2220
-Turracher Höhe|AT||46.92|13.88|2205
-Bad Kleinkirchheim|AT||46.81|13.79|2055
-Heiligenblut|AT||47.04|12.84|2900
-Sillian|AT||46.75|12.42|2407
-Tauplitz|AT||47.56|14.01|1965
-Hinterstoder|AT||47.70|14.15|2000
-La Thuile|IT||45.72|6.95|2800
-Pila|IT||45.69|7.31|2750
-Champoluc|IT||45.83|7.73|2971
-Gressoney|IT||45.78|7.83|2861
-Bardonecchia|IT||45.08|6.70|2694
-Sauze d’Oulx|IT||45.03|6.86|2507
-Limone|IT||44.20|7.58|2050
-Prato Nevoso|IT||44.25|7.78|1886
-Macugnaga|IT||45.97|7.97|2900
-Domobianca|IT||46.11|8.22|1800
-Madesimo|IT||46.44|9.36|2948
-Chiesa Valmalenco|IT||46.27|9.85|2336
-Aprica|IT||46.15|10.15|2300
-Santa Caterina|IT||46.41|10.49|2730
-Ponte di Legno|IT||46.26|10.51|3000
-Folgarida|IT||46.30|10.87|2180
-Pejo|IT||46.36|10.68|3000
-Solda|IT||46.52|10.59|3250
-Val Senales|IT||46.76|10.77|3212
-Kronplatz|IT||46.74|11.96|2275
-Alta Badia|IT||46.55|11.87|2550
-Val di Fassa|IT||46.46|11.76|2630
-San Martino|IT||46.26|11.80|2357
-Obereggen|IT||46.38|11.53|2500
-Civetta|IT||46.38|12.04|2100
-Falcade|IT||46.36|11.87|2513
-Sappada|IT||46.57|12.69|2050
-Tarvisio|IT||46.50|13.58|1760
-Piancavallo|IT||46.11|12.52|1830
-Zugspitze|DE||47.42|10.98|2720
-Nebelhorn|DE||47.42|10.34|2224
-Kanzelwand|DE||47.33|10.20|1990
-Ofterschwang|DE||47.49|10.23|1400
-Nesselwang|DE||47.60|10.49|1500
-Spitzingsee|DE||47.66|11.89|1580
-Sudelfeld|DE||47.68|12.03|1563
-Winklmoosalm|DE||47.65|12.57|1900
-Jenner|DE||47.58|13.02|1800
-`.trim().split('\n').map(l=>{const[name,cc,region,lat,lon,top]=l.split('|');return{name,cc,region,lat:+lat,lon:+lon,top:+top}});
+const R=`Chamonix|FR|Haute-Savoie|45.92|6.87|3842|14.7|12.5|13.1
+Val Thorens|FR|Savoie|45.30|6.58|3200|85.0|48.7|5.9
+Courchevel|FR|Savoie|45.41|6.63|2738|88.1|45.7|15.6
+Val d’Isère|FR|Savoie|45.45|6.98|3456|113.0|65.0|19.6
+Tignes|FR|Savoie|45.47|6.91|3456|113.0|65.0|19.6
+Les Arcs|FR|Savoie|45.57|6.83|3226|95.8|50.1|11.3
+La Plagne|FR|Savoie|45.51|6.68|3250|119.3|40.6|12.3
+Avoriaz|FR|Haute-Savoie|46.19|6.77|2466|63.8|12.4|3.0
+La Clusaz|FR|Haute-Savoie|45.90|6.42|2600|55.6|33.1|9.2
+Alpe d’Huez|FR|Isère|45.09|6.07|3330|88.2|44.6|27.6
+Les Deux Alpes|FR|Isère|45.01|6.12|3568|80.3|18.1|5.3
+Serre Chevalier|FR|Hautes-Alpes|44.95|6.56|2800|90.7|46.1|12.3
+Isola 2000|FR|Alpes-Maritimes|44.19|7.16|2610|34.9|13.7|3.8
+Zermatt|CH|Valais|46.02|7.75|3883|44.5|148.0|16.6
+Verbier|CH|Valais|46.10|7.23|3330|63.0|81.6|16.2
+Saas-Fee|CH|Valais|46.11|7.93|3500|21.7|22.2|2.4
+Crans-Montana|CH|Valais|46.31|7.48|2927|14.5|43.5|12.2
+St. Moritz|CH|Graubünden|46.50|9.84|3057|24.6|32.0|10.1
+Davos|CH|Graubünden|46.80|9.84|2844|16.9|51.8|11.6
+Laax|CH|Graubünden|46.84|9.26|3018|58.1|51.7|12.4
+Arosa|CH|Graubünden|46.78|9.68|2653|95.3|50.7|15.0
+Andermatt|CH|Uri|46.64|8.59|2961|24.3|17.8|2.3
+Engelberg|CH|Obwalden|46.82|8.41|3028|17.0|21.0|3.9
+Jungfrau|CH|Berno|46.59|7.96|2970|35.1|39.8|12.3
+Adelboden|CH|Berno|46.49|7.56|2362|44.3|33.4|7.0
+St. Anton|AT|Tyrol|47.13|10.26|2811|127.7|90.6|22.8
+Ischgl|AT|Tyrol|47.01|10.29|2872|43.0|86.1|28.3
+Sölden|AT|Tyrol|46.97|11.01|3340|59.6|28.4|13.2
+Kitzbühel|AT|Tyrol|47.45|12.39|2000|93.5|64.0|31.7
+Mayrhofen|AT|Tyrol|47.17|11.86|2500|53.3|48.2|13.2
+Hintertux|AT|Tyrol|47.06|11.67|3250|18.2|26.0|4.4
+Obergurgl|AT|Tyrol|46.87|11.03|3080|39.8|17.1|9.0
+Lech|AT|Vorarlberg|47.21|10.14|2811|127.7|90.6|22.8
+Saalbach|AT|Salzburg|47.39|12.64|2096|151.9|72.2|7.9
+Kaprun|AT|Salzburg|47.19|12.69|3029|18.0|13.7|6.5
+Obertauern|AT|Salzburg|47.25|13.56|2313|40.2|26.3|4.2
+Schladming|AT|Styria|47.39|13.69|2015|90.5|77.8|9.2
+Nassfeld|AT|Karyntia|46.56|13.28|2020|20.3|51.2|2.7
+Cervinia|IT|Aosta|45.93|7.63|3480|44.5|148.0|16.6
+Courmayeur|IT|Aosta|45.80|6.97|2755|16.3|21.8|5.1
+Sestriere|IT|Piemont|44.96|6.88|2823|26.7|22.4|8.8
+Alagna|IT|Piemont|45.85|7.94|3275|11.4|45.5|15.8
+Livigno|IT|Lombardia|46.54|10.14|2798|24.8|48.1|9.4
+Bormio|IT|Lombardia|46.47|10.37|3012|6.6|21.7|2.6
+Madonna di Campiglio|IT|Trydent|46.23|10.83|2500|28.2|20.9|7.8
+Val Gardena|IT|Tyrol Płd.|46.56|11.68|2518|33.9|54.0|15.9
+Cortina d’Ampezzo|IT|Wenecja Euganejska|46.54|12.14|2930|18.7|43.4|7.0
+Arabba|IT|Wenecja Euganejska|46.50|11.87|2950|13.3|14.0|6.2
+Garmisch|DE|Bawaria|47.42|10.99|2720|12.2|19.1|7.2
+Oberstdorf|DE|Bawaria|47.41|10.28|2224|49.4|44.4|13.3
+Fellhorn|DE|Bawaria|47.35|10.22|2037|13.0|16.1|2.3
+Brauneck|DE|Bawaria|47.66|11.52|1555|4.2|15.0|4.8
+Kranjska Gora|SI|Górna Kraina|46.48|13.78|1215|9.0|10.2|2.4
+Vogel|SI|Górna Kraina|46.26|13.84|1800|6.2|8.6|0.0
+Krvavec|SI|Górna Kraina|46.30|14.54|1971|4.9|7.4|2.1
+Kanin|SI|Primorska|46.36|13.47|2293|2.8|5.8|1.7
+Flaine|FR||46.00|6.69|2500|100.8|58.8|11.0
+Les Gets|FR||46.16|6.67|2002|244.2|138.9|23.0
+Morzine|FR||46.18|6.71|2000|244.2|138.9|23.0
+Châtel|FR||46.27|6.84|2200|244.2|138.9|23.0
+Les Houches|FR||45.89|6.80|1900|18.0|14.0|4.7
+Megève|FR||45.86|6.62|2350|140.1|117.8|36.0
+Les Contamines|FR||45.82|6.73|2500|140.1|117.8|36.0
+Les Saisies|FR||45.76|6.53|2069|135.1|48.7|10.6
+Le Grand-Bornand|FR||45.94|6.43|2100|38.7|15.4|2.1
+Les Carroz|FR||46.03|6.64|2500|100.8|58.8|11.0
+Samoëns|FR||46.08|6.73|2480|100.8|58.8|11.0
+Praz de Lys|FR||46.14|6.60|1960|28.4|13.2|6.0
+Méribel|FR||45.40|6.57|2950|78.6|47.1|11.5
+Les Menuires|FR||45.32|6.54|2850|83.1|19.6|5.3
+Sainte-Foy|FR||45.59|6.89|2620|12.5|11.2|0.5
+La Rosière|FR||45.63|6.85|2800|32.4|24.1|2.7
+Valmorel|FR||45.46|6.44|2550|93.1|23.4|4.1
+Pralognan|FR||45.38|6.72|2360|15.0|5.9|4.9
+Valloire|FR||45.17|6.43|2600|79.8|40.9|9.4
+Valmeinier|FR||45.18|6.49|2600|79.8|40.9|9.4
+Les Sybelles|FR||45.24|6.26|2620|99.2|41.2|13.2
+Aussois|FR||45.23|6.74|2750|126.2|61.8|14.7
+Val Cenis|FR||45.28|6.90|2800|59.8|26.3|3.6
+Bonneval|FR||45.37|7.05|3000|12.9|4.9|2.1
+Valfréjus|FR||45.18|6.65|2737|20.3|10.4|2.7
+Chamrousse|FR||45.12|5.88|2250|25.6|18.1|6.0
+Les Sept Laux|FR||45.26|6.04|2400|27.7|16.7|11.0
+Vaujany|FR||45.16|6.08|3330|88.2|44.6|27.6
+Villard-de-Lans|FR||45.07|5.55|2170|38.7|12.6|6.1
+Orcières|FR||44.69|6.33|2725|25.7|19.9|4.9
+Risoul|FR||44.62|6.64|2750|87.0|35.2|0.8
+Vars|FR||44.57|6.69|2750|87.0|35.2|0.8
+Montgenèvre|FR||44.93|6.72|2580|39.9|18.0|6.2
+Puy-St-Vincent|FR||44.82|6.49|2700|26.1|13.3|0.0
+Les Orres|FR||44.51|6.55|2720|20.9|26.2|4.3
+Pra Loup|FR||44.37|6.60|2500|25.6|30.4|5.2
+Val d’Allos|FR||44.30|6.57|2600|23.9|19.8|0.0
+Auron|FR||44.23|6.93|2450|34.0|20.7|8.0
+Valberg|FR||44.10|6.93|2066|27.7|22.9|4.5
+SuperDévoluy|FR||44.69|5.93|2500|45.7|17.2|5.6
+La Norma|FR||45.20|6.70|2750|15.3|9.8|1.7
+Nendaz|CH||46.18|7.30|3300|63.0|81.6|16.2
+Veysonnaz|CH||46.19|7.34|3300|63.0|81.6|16.2
+Champéry|CH||46.18|6.87|2277|244.2|138.9|23.0
+Grimentz|CH||46.18|7.58|2900|22.5|25.3|23.0
+Zinal|CH||46.14|7.63|2900|22.5|25.3|23.0
+Arolla|CH||46.02|7.48|2980|12.2|2.2|1.6
+Evolène|CH||46.11|7.50|2680|10.1|11.0|5.4
+Anzère|CH||46.30|7.40|2420|13.5|16.7|7.4
+Leukerbad|CH||46.38|7.63|2700|2.3|13.9|8.0
+Lauchernalp|CH||46.42|7.77|3111|10.6|6.4|3.7
+Bettmeralp|CH||46.39|8.06|2869|42.1|39.0|4.1
+Bellwald|CH||46.43|8.16|2560|9.0|5.5|1.4
+Grächen|CH||46.20|7.84|2868|4.4|11.4|1.0
+Gstaad|CH||46.47|7.29|3000|37.1|17.3|5.6
+Villars|CH||46.30|7.06|2120|40.7|17.6|2.2
+Les Diablerets|CH||46.35|7.16|3000|40.7|17.6|2.2
+Leysin|CH||46.34|7.01|2200|17.6|5.7|1.6
+Lenk|CH||46.46|7.44|2200|44.3|33.4|7.0
+Wengen|CH||46.61|7.92|2320|35.1|39.8|12.3
+Mürren|CH||46.56|7.89|2970|16.7|15.3|8.0
+Grindelwald|CH||46.62|8.04|2486|35.1|39.8|12.3
+Meiringen|CH||46.73|8.19|2433|18.8|27.5|5.5
+Titlis|CH||46.77|8.43|3028|17.0|21.0|3.9
+Sedrun|CH||46.68|8.77|2350|24.3|17.8|2.3
+Disentis|CH||46.70|8.85|2833|17.3|8.4|4.7
+Obersaxen|CH||46.74|9.09|2310|47.4|40.7|4.8
+Lenzerheide|CH||46.73|9.56|2865|95.3|50.7|15.0
+Savognin|CH||46.60|9.60|2713|21.3|21.9|1.9
+Klosters|CH||46.87|9.88|2844|16.9|51.8|11.6
+Samnaun|CH||46.94|10.36|2872|43.0|86.1|28.3
+Scuol|CH||46.80|10.30|2783|18.5|19.7|3.5
+Zuoz|CH||46.60|9.96|2465|6.9|4.2|2.9
+Corvatsch|CH||46.42|9.82|3303|5.7|29.1|5.6
+Flumserberg|CH||47.09|9.28|2222|12.5|31.9|9.2
+Toggenburg|CH||47.19|9.31|2260|7.2|25.0|1.5
+Stoos|CH||46.98|8.66|1935|2.0|12.5|5.2
+Hoch-Ybrig|CH||47.03|8.80|1856|10.7|9.9|4.3
+Airolo|CH||46.53|8.60|2250|0.9|9.1|11.3
+Sörenberg|CH||46.82|8.03|2350|18.7|11.7|5.7
+Moléson|CH||46.55|7.02|2002|5.3|1.4|2.5
+Serfaus|AT||47.04|10.61|2820|38.2|80.8|20.3
+Nauders|AT||46.89|10.50|2850|12.5|24.9|5.5
+Kaunertal|AT||46.86|10.71|3108|14.0|11.8|5.7
+Pitztal|AT||46.92|10.88|3440|8.8|21.7|0.7
+Kühtai|AT||47.21|11.02|2520|14.0|34.0|6.6
+Stubai|AT||46.99|11.12|3210|22.2|22.9|4.6
+Axamer Lizum|AT||47.19|11.30|2340|11.2|19.8|1.2
+Seefeld|AT||47.33|11.19|2100|8.4|4.6|1.0
+Galtür|AT||46.97|10.19|2297|4.3|18.3|5.6
+Hochzillertal|AT||47.30|11.84|2500|30.4|34.5|17.4
+Alpbach|AT||47.39|11.94|2025|19.8|42.1|3.8
+Söll|AT||47.50|12.19|1829|110.2|98.3|8.6
+Ellmau|AT||47.51|12.30|1829|110.2|98.3|8.6
+Fieberbrunn|AT||47.48|12.54|2020|151.9|72.2|7.9
+St. Johann|AT||47.52|12.43|1700|21.0|13.4|0.5
+Gerlos|AT||47.23|12.03|2500|45.1|69.0|10.8
+Ehrwald|AT||47.40|10.92|2000|11.6|4.3|0.9
+Damüls|AT||47.28|9.89|2050|37.7|27.8|24.2
+Mellau|AT||47.35|9.88|2010|37.7|27.8|24.2
+Warth|AT||47.26|10.18|2060|26.8|13.2|7.9
+Silvretta Montafon|AT||47.02|9.95|2430|52.8|32.7|15.4
+Brandnertal|AT||47.10|9.74|2000|23.9|24.6|0.0
+Zell am See|AT||47.32|12.77|2000|27.9|19.4|11.1
+Wagrain|AT||47.33|13.30|2014|22.3|12.4|4.0
+Flachau|AT||47.34|13.39|1980|9.7|33.1|1.7
+Bad Gastein|AT||47.11|13.13|2686|33.9|36.1|3.5
+Großarl|AT||47.24|13.20|2033|23.1|28.3|0.9
+Zauchensee|AT||47.29|13.43|2188|24.1|12.5|1.6
+Katschberg|AT||47.06|13.62|2220|11.1|35.9|6.2
+Turracher Höhe|AT||46.92|13.88|2205|12.8|18.6|0.8
+Bad Kleinkirchheim|AT||46.81|13.79|2055|24.5|41.8|4.2
+Heiligenblut|AT||47.04|12.84|2900|10.3|14.2|0.3
+Sillian|AT||46.75|12.42|2407|7.3|16.6|1.5
+Tauplitz|AT||47.56|14.01|1965|18.7|14.7|1.7
+Hinterstoder|AT||47.70|14.15|2000|15.2|16.2|4.6
+La Thuile|IT||45.72|6.95|2800|24.0|43.0|12.1
+Pila|IT||45.69|7.31|2750|9.7|38.9|8.1
+Champoluc|IT||45.83|7.73|2971|11.4|45.5|15.8
+Gressoney|IT||45.78|7.83|2861|11.4|45.5|15.8
+Bardonecchia|IT||45.08|6.70|2694|16.8|17.3|1.7
+Sauze d’Oulx|IT||45.03|6.86|2507|13.0|40.3|2.8
+Limone|IT||44.20|7.58|2050|8.7|24.7|9.9
+Prato Nevoso|IT||44.25|7.78|1886|10.3|5.0|2.2
+Macugnaga|IT||45.97|7.97|2900|0.8|7.5|2.0
+Domobianca|IT||46.11|8.22|1800|0.9|9.4|1.4
+Madesimo|IT||46.44|9.36|2948|14.9|15.0|2.8
+Chiesa Valmalenco|IT||46.27|9.85|2336|11.1|8.3|3.6
+Aprica|IT||46.15|10.15|2300|18.4|13.3|6.3
+Santa Caterina|IT||46.41|10.49|2730|2.5|19.6|3.9
+Ponte di Legno|IT||46.26|10.51|3000|14.5|32.0|10.9
+Folgarida|IT||46.30|10.87|2180|22.9|12.9|5.5
+Pejo|IT||46.36|10.68|3000|3.1|11.8|2.2
+Solda|IT||46.52|10.59|3250|14.1|11.3|5.1
+Val Senales|IT||46.76|10.77|3212|9.4|16.5|7.5
+Kronplatz|IT||46.74|11.96|2275|39.2|29.2|16.2
+Alta Badia|IT||46.55|11.87|2550|72.6|32.1|4.7
+Val di Fassa|IT||46.46|11.76|2630|13.4|49.0|10.2
+San Martino|IT||46.26|11.80|2357|20.8|19.7|3.1
+Obereggen|IT||46.38|11.53|2500|10.7|27.3|4.6
+Civetta|IT||46.38|12.04|2100|22.9|26.8|4.4
+Falcade|IT||46.36|11.87|2513|20.9|25.7|6.7
+Sappada|IT||46.57|12.69|2050|4.2|9.7|1.2
+Tarvisio|IT||46.50|13.58|1760|9.1|9.0|8.9
+Piancavallo|IT||46.11|12.52|1830|2.2|12.0|1.0
+Zugspitze|DE||47.42|10.98|2720|3.9|12.1|0.0
+Nebelhorn|DE||47.42|10.34|2224|2.5|4.9|3.8
+Kanzelwand|DE||47.33|10.20|1990|13.0|16.1|2.3
+Ofterschwang|DE||47.49|10.23|1400|4.4|8.4|2.1
+Nesselwang|DE||47.60|10.49|1500|5.5|1.8|0.2
+Spitzingsee|DE||47.66|11.89|1580|2.6|8.9|2.9
+Sudelfeld|DE||47.68|12.03|1563|11.8|10.2|4.2
+Winklmoosalm|DE||47.65|12.57|1900|20.5|12.8|1.8
+Jenner|DE||47.58|13.02|1800|0.0|1.1|0.0
+`.trim().split('\n').map(l=>{const[name,cc,region,lat,lon,top,pb,pr,pk]=l.split('|');return{name,cc,region,lat:+lat,lon:+lon,top:+top,pist:pb==null?null:[+pb,+pr,+pk]}});
 const C={FR:['Francja','90deg,#24408e 33%,#fff 0 66%,#e1323d 0'],CH:['Szwajcaria','#d52b1e,#d52b1e'],AT:['Austria','#c8102e 33%,#fff 0 66%,#c8102e 0'],IT:['Włochy','90deg,#009246 33%,#fff 0 66%,#ce2b37 0'],DE:['Niemcy','#000 33%,#d00 0 66%,#fc0 0'],SI:['Słowenia','#fff 33%,#0b4ea2 0 66%,#d50000 0']};
 const $=s=>document.querySelector(s),fmt=v=>v==null?'–':v.toFixed(1).replace('.',','),flag=c=>`<span class="f${c==='CH'?' ch':''}" style="background:linear-gradient(${C[c][1]})"></span>`,esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const M=a=>Math.log(Math.tan(Math.PI/4+a*Math.PI/360))*180/Math.PI;
@@ -610,7 +613,10 @@ function forecast(f){if(!f||!f.time||f.time.length<7)return'';
  return '<div class="fcw"><div class="fc">'+f.time.slice(0,7).map((t,i)=>{const sn=f.snow[i];
   return `<div><b>${i?DAY[new Date(t+'T12:00:00Z').getUTCDay()]:'dziś'}</b><svg viewBox="0 0 44 44">${ICON[wx(f.code[i])]}</svg><span class="sn">${sn>=.1?fmt(sn):'·'}</span><span>${deg(f.tmax[i])}</span><span class="lo">${deg(f.tmin[i])}</span></div>`}).join('')+'</div><div class="fcn">Prognoza na 7 dni dla wysokości szczytu: opad śniegu (cm), temperatura max i min.</div></div>'}
 const X_='<button class="x" aria-label="Zamknij">×</button>';
-function resortHtml(r){return `${X_}<div class="cl"><div class="k2">${flag(r.cc)}${C[r.cc][0]}${r.region?' / '+esc(r.region):''}</div><h3>${esc(r.name)}</h3><div class="big"><b>${fmt(r.s)} cm</b><span><em>świeżego śniegu w 24 h</em><small>${KIND[r.kind]}</small></span></div>
+function pistes(p){const t=p?p[0]+p[1]+p[2]:0;if(!(t>=1))return'';let a=0;const C2=['#1a8cff','#ff3b30','#222'],L=['niebieskie','czerwone','czarne'];
+ const seg=p.map((v,i)=>{const d=v/t*100,o=`<circle r="13.6" cx="18" cy="18" fill="none" stroke="${C2[i]}" stroke-width="8" pathLength="100" stroke-dasharray="${d} ${100-d}" stroke-dashoffset="${25-a}"/>`;a+=d;return v>0?o:''}).join('');
+ return `<div class="pst" title="Trasy zjazdowe: ${p.map((v,i)=>L[i]+' '+fmt(v)+' km').join(', ')}"><span>${fmt(t)} km</span><svg viewBox="0 0 36 36" role="img" aria-label="Trasy zjazdowe ${fmt(t)} km">${seg}</svg></div>`}
+function resortHtml(r){return `${X_}<div class="cl"><div class="k2">${flag(r.cc)}${C[r.cc][0]}${r.region?' / '+esc(r.region):''}</div><div class="hd"><h3>${esc(r.name)}</h3>${pistes(r.pist)}</div><div class="big"><b>${fmt(r.s)} cm</b><span><em>świeżego śniegu w 24 h</em><small>${KIND[r.kind]}</small></span></div>
 <dl><dt>${r.st?'Pokrywa na stacji <i>(pomiar)</i>':'Pokrywa na szczycie <i>(model)</i>'}</dt><dd>${r.depth==null?'–':Math.round(r.depth)+' cm'}</dd><dt>Temperatura <i>(model)</i></dt><dd>${r.temp==null?'–':fmt(r.temp)+' °C'}</dd><dt>Wysokość szczytu</dt><dd>${r.top} m</dd>${r.st?`<dt>Stacja ${Math.round(r.st.km)} km stąd</dt><dd>${Math.round(r.st.elevation)} m</dd>`:''}</dl></div>${forecast(r.fc)}`}
 function stationHtml(t){return `${X_}<div class="cl"><div class="k2">${flag(t.country)}${C[t.country]?C[t.country][0]:''}<span class="stb">stacja pomiarowa</span></div><h3>${esc(t.name)}</h3><div class="big"><b>${fmt(t.s)} cm</b><span><em>świeżego śniegu w 24 h</em><small>${KIND[t.new24_kind]}</small></span></div>
 <dl><dt>Pokrywa <i>(pomiar)</i></dt><dd>${t.depth_cm==null?'–':Math.round(t.depth_cm)+' cm'}</dd><dt>Wysokość</dt><dd>${t.elevation==null?'–':Math.round(t.elevation)+' m'}</dd><dt>Źródło</dt><dd>Stacja ${({slf:'SLF',geosphere:'GeoSphere',chmi:'ČHMÚ',shmu:'SHMÚ'})[t.source]||t.source}</dd></dl></div>`}
