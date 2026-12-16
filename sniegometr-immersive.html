@@ -308,6 +308,11 @@ h2{letter-spacing:.01em}
 .p3.pin::after{animation:halo 1.9s ease-in-out infinite}
 @keyframes halo{0%,100%{transform:scale(.94);opacity:.8}50%{transform:scale(1.12);opacity:1}}
 @media(prefers-reduced-motion:reduce){.p3.pin::after{animation:none}}
+/* v7: station markers are triangles (the halo stays round, so it is drawn on ::after outside the clip) */
+.p3.st{background:none;border-radius:0}
+.p3.st::before{content:"";position:absolute;inset:0;background:rgba(133,215,253,.8);clip-path:polygon(50% 4%,100% 92%,0 92%)}
+#qres{width:max(100%,380px)}#qres li b{flex:0 1 auto;min-width:0}#qres li .stb{flex:none}
+#lg i.s{width:9px;height:8px;border-radius:0;clip-path:polygon(50% 0,100% 100%,0 100%)}
 </style></head><body class="loading">
 <div class="page">
 <header><a><img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyBpZD0iTGF5ZXJfMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2ZXJzaW9uPSIxLjEiIHZpZXdCb3g9IjAgMCAyMTAgMzgiPgogIDwhLS0gR2VuZXJhdG9yOiBBZG9iZSBJbGx1c3RyYXRvciAzMC44LjMsIFNWRyBFeHBvcnQgUGx1Zy1JbiAuIFNWRyBWZXJzaW9uOiAyLjEuNCBCdWlsZCA3KSAgLS0+CiAgPGRlZnM+CiAgICA8c3R5bGU+CiAgICAgIC5zdDAgewogICAgICAgIGZpbGw6ICMyMTY1ZGU7CiAgICAgIH0KICAgIDwvc3R5bGU+CiAgPC9kZWZzPgogIDxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik03LjExLDcuNzNMMTEsMWg1LjY1bC0zLjkyLDYuNzNoLTUuNjJaTTkuNTIsMjguNThjLTMuNjQsMC02LjE5LS4yOS04Ljc4LS45NHYtNS4xOGMzLjEzLjc5LDUuNjksMS4xMiw4LjYsMS4xMiwxLjIyLDAsMS42OS0uMjIsMS42OS0uNzIsMC0uNDctLjI1LS42NS0xLjgtLjY1aC0uNzJjLTUuMjksMC03Ljk2LTIuMDUtNy45Ni02LjE5LDAtNC40MywzLjI4LTYuNTksOS40My02LjU5LDMuMjgsMCw2LjE2LjcyLDcuODgsMS40NHY0LjljLTEuODctLjc5LTUuMjItMS4zLTguMDMtMS4zLTEuMTUsMC0xLjY5LjI1LTEuNjkuNzlzLjMyLjc5LDEuNzYuNzloLjcyYzUuNTEsMCw4LjI0LDEuNzMsOC4yNCw1LjksMCw0LjU3LTMuMzgsNi42Mi05LjM2LDYuNjJaTTI4LjI5LDEyLjk1YzEuNjItMi4zOCwzLjY0LTMuNTYsNi40NC0zLjU2LDMuNzQsMCw1Ljk0LDIuNTIsNS45NCw2Ljh2MTEuODFoLTcuMnYtOS45NGMwLTEuNC0uNjgtMi4yMy0xLjg3LTIuMjMtMS42MiwwLTIuODQsMS41NS0yLjg0LDIuODR2OS4zMmgtNy4yVjEwaDYuMjNsLjIyLDIuOTVoLjI5Wk00NC4yNyw3Ljg0VjFoNy4ydjYuODRoLTcuMlpNNDQuMjcsMjhsLS4wNC0xOGg3LjI0djE4aC03LjJaTTY0LjksMjguNThjLTYuODQsMC0xMC43Ni0zLjU2LTEwLjc2LTkuNThzNC4wMy05LjU4LDEwLjUxLTkuNThjNS43NiwwLDkuNTgsMy41Myw5LjU4LDguODYsMCwuODYtLjExLDEuODctLjI5LDIuNTloLTExLjk5Yy42NSwxLjM3LDIuMTYsMi4xMiw0LjY0LDIuMTIsMS45OCwwLDQuMTgtLjQzLDUuNjUtLjk0djUuNTFjLTEuNTEuNjEtNC40MywxLjAxLTcuMzQsMS4wMVpNNjEuNzMsMTcuMzRoNS42OXMuMDQtLjExLjA0LS4yNWMwLTEuMTItMS4xNS0yLjIzLTIuNjYtMi4yM3MtMi42Ni44My0zLjA2LDIuNDhaTTg1LjQ2LDM3Yy0zLjE3LDAtNi4wMS0uNjEtNy43NC0xLjYydi02LjA1YzEuOTgsMS4xNSw0LjYxLDEuODQsNy4wMiwxLjg0LDMuMzgsMCw1LjQtMS44NCw1LjQtNC45di0uMjloLS4yOWMtMS40LDEuMjItMi45NSwxLjg3LTUuMTEsMS44Ny00Ljk3LDAtOC4yOC0zLjY3LTguMjgtOS4yMnMzLjMxLTkuMjIsOC4zMi05LjIyYzIuNjMsMCw0LjU0LDEuMDEsNi4wMSwyLjc3aC4yOWwuMTQtMi4yaDYuMTJ2MTYuMDljMCw2Ljg0LTQuNDMsMTAuOTEtMTEuODgsMTAuOTFaTTg3LjE1LDIxLjU2YzEuOTgsMCwzLjEzLTEuMDgsMy4xMy0yLjkycy0xLjE1LTIuOTItMy4xMy0yLjkyLTMuMTMsMS4wOC0zLjEzLDIuOTIsMS4xNSwyLjkyLDMuMTMsMi45MlpNMTEwLjg4LDI4LjU4Yy02LjczLDAtMTAuNjktMy41Ni0xMC42OS05LjU4czMuOTYtOS41OCwxMC42OS05LjU4LDEwLjY5LDMuNTYsMTAuNjksOS41OC0zLjk2LDkuNTgtMTAuNjksOS41OFpNMTEwLjg4LDIyLjI4YzEuOTgsMCwzLjEzLTEuMjIsMy4xMy0zLjI4cy0xLjE1LTMuMjgtMy4xMy0zLjI4LTMuMTMsMS4yMi0zLjEzLDMuMjgsMS4xNSwzLjI4LDMuMTMsMy4yOFpNMTQyLjY4LDEyLjYzYzEuNTEtMi4xNiwzLjEzLTMuMjQsNS44My0zLjI0LDMuNzQsMCw1LjY5LDIuNTIsNS42OSw2Ljh2MTEuODFoLTcuMnYtOS45NGMwLTEuNC0uNDMtMi4yMy0xLjYyLTIuMjMtMS42MiwwLTIuMzgsMS41NS0yLjM4LDIuODR2OS4zMmgtNy4ydi05Ljk0YzAtMS40LS40My0yLjIzLTEuNjItMi4yMy0xLjYyLDAtMi4zOCwxLjU1LTIuMzgsMi44NHY5LjMyaC03LjJWMTBoNi4yM2wuMTgsMi44OGguMjljMS41MS0yLjMsMy4yLTMuNDksNi4wMS0zLjQ5LDIuNTIsMCw0LjI1LDEuMTUsNS4wOCwzLjI0aC4yOVpNMTY3LjgsMjguNThjLTYuODQsMC0xMC43Ni0zLjU2LTEwLjc2LTkuNThzNC4wMy05LjU4LDEwLjUxLTkuNThjNS43NiwwLDkuNTgsMy41Myw5LjU4LDguODYsMCwuODYtLjExLDEuODctLjI5LDIuNTloLTExLjk5Yy42NSwxLjM3LDIuMTYsMi4xMiw0LjY0LDIuMTIsMS45OCwwLDQuMTgtLjQzLDUuNjUtLjk0djUuNTFjLTEuNTEuNjEtNC40MywxLjAxLTcuMzQsMS4wMVpNMTY0LjYzLDE3LjM0aDUuNjlzLjA0LS4xMS4wNC0uMjVjMC0xLjEyLTEuMTUtMi4yMy0yLjY2LTIuMjNzLTIuNjYuODMtMy4wNiwyLjQ4Wk0xODguMjksMjguNThjLTQuNzIsMC03LjEzLTIuNDEtNy4xMy02Ljd2LTYuMTJoLTIuNTJ2LTUuNzZoMi41MnYtNC44Nmg3LjJ2NC44Nmg0LjV2NS43NmgtNC41djUuMTFjMCwxLjAxLjU4LDEuNTEsMS42NiwxLjUxLDEuMywwLDIuODQtLjQ3LDIuODQtLjQ3djUuODdjLTEuMTIuNTQtMi4zOC43OS00LjU3Ljc5Wk0yMDIuNDYsMTMuMDZjMS42Ni0yLjM4LDMuNzgtMy42NCw2LjI2LTMuNjRoLjcydjcuNDloLS43MmMtMy4wNiwwLTUuOCwxLjE5LTUuOCw0LjQzdjYuNjZoLTcuMlYxMGg2LjIzbC4yMiwzLjA2aC4yOVoiLz4KPC9zdmc+" alt="śniegometr"></a><div class="dt"><h1 id="date"></h1><div class="k">Raport śniegowy</div></div><div id="note" role="status">Pobieram dane…</div></header>
@@ -581,7 +586,7 @@ function forecast(f){if(!f||!f.time||f.time.length<7)return'';
 const X_='<button class="x" aria-label="Zamknij">×</button>';
 function resortHtml(r){return `${X_}<div class="cl"><div class="k2">${flag(r.cc)}${C[r.cc][0]}${r.region?' / '+esc(r.region):''}</div><h3>${esc(r.name)}</h3><div class="big"><b>${fmt(r.s)} cm</b><span><em>świeżego śniegu w 24 h</em><small>${KIND[r.kind]}</small></span></div>
 <dl><dt>${r.st?'Pokrywa na stacji <i>(pomiar)</i>':'Pokrywa na szczycie <i>(model)</i>'}</dt><dd>${r.depth==null?'–':Math.round(r.depth)+' cm'}</dd><dt>Temperatura <i>(model)</i></dt><dd>${r.temp==null?'–':fmt(r.temp)+' °C'}</dd><dt>Wysokość szczytu</dt><dd>${r.top} m</dd>${r.st?`<dt>Stacja ${Math.round(r.st.km)} km stąd</dt><dd>${Math.round(r.st.elevation)} m</dd>`:''}</dl></div>${forecast(r.fc)}`}
-function stationHtml(t){return `${X_}<div class="cl"><div class="k2">${flag(t.country)}${C[t.country]?C[t.country][0]:''}<span class="stb">stacja</span></div><h3>${esc(t.name)}</h3><div class="big"><b>${fmt(t.s)} cm</b><span><em>świeżego śniegu w 24 h</em><small>${KIND[t.new24_kind]}</small></span></div>
+function stationHtml(t){return `${X_}<div class="cl"><div class="k2">${flag(t.country)}${C[t.country]?C[t.country][0]:''}<span class="stb">stacja pomiarowa</span></div><h3>${esc(t.name)}</h3><div class="big"><b>${fmt(t.s)} cm</b><span><em>świeżego śniegu w 24 h</em><small>${KIND[t.new24_kind]}</small></span></div>
 <dl><dt>Pokrywa <i>(pomiar)</i></dt><dd>${t.depth_cm==null?'–':Math.round(t.depth_cm)+' cm'}</dd><dt>Wysokość</dt><dd>${t.elevation==null?'–':Math.round(t.elevation)+' m'}</dd><dt>Źródło</dt><dd>Stacja ${t.source==='slf'?'SLF':'GeoSphere'}</dd></dl></div>`}
 function place(){const tg=$('#nm');if(!cur||pinned){tg.hidden=true;return}
  const t=d3.zoomTransform(svg.node()),[sx,sy]=t.apply([cur.x,cur.y]),W=tg.parentNode.clientWidth,off=rad(cur)*t.k*1.7+16;tg.textContent=cur.name;tg.hidden=false;
@@ -698,14 +703,14 @@ async function load(){if(busy)return;busy=true;
 home(0);load();setInterval(load,36e5);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-lastTry>3e5&&(!OM||Date.now()-OM.at>36e5))load()});let w=innerWidth;onresize=()=>{if(innerWidth!==w){w=innerWidth;home(0)}};
 </script><script>
 // search: resorts and stations by name; picking one flies to it and opens its card
-(()=>{const hint=$('#hint');if(hint)hint.insertAdjacentHTML('beforeend','<span id="lg"><i></i>ośrodek<i class="s"></i>stacja</span>');
+(()=>{const hint=$('#hint');if(hint)hint.insertAdjacentHTML('beforeend','<span id="lg"><i></i>ośrodek<i class="s"></i>stacja pomiarowa</span>');
  const box=$('#qres'),q=$('#q');let hits=[],sel=-1;
  const norm=s=>String(s||'').toLowerCase().replace(/ł/g,'l').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[’'`.-]/g,' ').replace(/\s+/g,' ').trim();
  const pool=()=>[...R.filter(r=>r.s!=null).map(r=>({d:r,st:false,cc:r.cc,n:norm(r.name)})),...S.map(t=>({d:t,st:true,cc:t.country,n:norm(t.name)}))];
  const mark=(name,qq)=>{const n=norm(name),i=n.indexOf(qq);return i<0||n.length!==name.length?esc(name):esc(name.slice(0,i))+'<mark>'+esc(name.slice(i,i+qq.length))+'</mark>'+esc(name.slice(i+qq.length))};
  function run(){const qq=norm(q.value);sel=-1;if(!qq){box.hidden=true;hits=[];return}
   hits=pool().filter(h=>h.n.includes(qq)).sort((a,b)=>(b.n.startsWith(qq)-a.n.startsWith(qq))||(a.st-b.st)||(b.d.s-a.d.s)).slice(0,8);
-  box.innerHTML=hits.length?hits.map((h,i)=>`<li role="option" id="qo${i}" data-i="${i}">${flag(h.cc)}<b>${mark(h.d.name,qq)}</b>${h.st?'<span class="stb">stacja</span>':''}<span class="m">${fmt(h.d.s)} cm</span></li>`).join(''):'<li class="none">Brak wyników</li>';
+  box.innerHTML=hits.length?hits.map((h,i)=>`<li role="option" id="qo${i}" data-i="${i}">${flag(h.cc)}<b>${mark(h.d.name,qq)}</b>${h.st?'<span class="stb">stacja pomiarowa</span>':''}<span class="m">${fmt(h.d.s)} cm</span></li>`).join(''):'<li class="none">Brak wyników</li>';
   box.hidden=false}
  function pick(i){const h=hits[i];if(!h)return;box.hidden=true;q.blur();if(HID.has(h.cc)){HID.delete(h.cc);applyFilter();buildFilter()}fly(h.d)}
  function hl(i){sel=(i+hits.length)%hits.length;box.querySelectorAll('li').forEach((l,k)=>l.classList.toggle('on',k===sel));q.setAttribute('aria-activedescendant','qo'+sel);const l=box.children[sel];if(l)l.scrollIntoView({block:'nearest'})}
@@ -807,7 +812,7 @@ function sync(){if(typeof R==='undefined')return;const K=R.filter(r=>r.s!=null),
   el.onfocus=()=>{if(!pinned)show(d)};el.onblur=()=>{if(!pinned)hide()};
   el.onclick=e=>{e.stopPropagation();show(d,true)};layer.append(el);
   const g=hAt(d.x,d.y)*VS,top=d.top?d.top*VS:g;const w=toW(d.x,d.y);w.y=Math.max(g,Math.min(top,g+.08))+.02;
-  items.push({d,el,w,st,base:st?3+Math.sqrt(d.s)*2.4:5+Math.sqrt(d.s)*3.2})};
+  items.push({d,el,w,st,base:st?5.5:5+Math.sqrt(d.s)*3.2})};
  ST.forEach(t=>add(t,true));[...K].sort((a,b)=>a.s-b.s).forEach(r=>add(r,false));
  // snow cover texture: gaussian splats of 24 h snowfall
  const acc=new Float32Array(SW*SH),sig=2.3;
@@ -919,7 +924,7 @@ function place3(){const Wd=box.clientWidth,Hd=box.clientHeight,base=Math.max(.55
   if(rect){placed.push(rect);b.l.style.transform=`translate(${rect.x.toFixed(1)}px,${rect.y.toFixed(1)}px)`}b.l.classList.toggle('off',!rect)}
  // hover name
  const ci=cur&&!pinned&&byD.get(cur);
- if(ci&&ci.p){nm.innerHTML=esc(cur.name)+(cur.id?'<span class="stb">stacja</span>':'');nm.hidden=false;const w=nm.offsetWidth;let x=ci.p.x+ci.r*1.7+16;if(x+w>Wd-8)x=ci.p.x-ci.r*1.7-16-w;nm.style.transform=`translate(${Math.max(6,x).toFixed(1)}px,${(ci.p.y-12).toFixed(1)}px)`}else nm.hidden=true}
+ if(ci&&ci.p){nm.innerHTML=esc(cur.name)+(cur.id?'<span class="stb">stacja pomiarowa</span>':'');nm.hidden=false;const w=nm.offsetWidth;let x=ci.p.x+ci.r*1.7+16;if(x+w>Wd-8)x=ci.p.x-ci.r*1.7-16-w;nm.style.transform=`translate(${Math.max(6,x).toFixed(1)}px,${(ci.p.y-12).toFixed(1)}px)`}else nm.hidden=true}
 
 if(R.some(r=>r.s!=null))sync();
 }
