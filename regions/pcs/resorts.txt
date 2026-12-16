@@ -1,0 +1,153 @@
+Jasná – Chopok|SK|Bańska Bystrzyca|48.95|19.59|2003
+Klínovec|CZ|Karlowe Wary|50.4|12.95|1240
+Špindlerův Mlýn|CZ|Hradec Králové|50.73|15.58|1233
+Zieleniec|PL|Dolny Śląsk|50.33|16.39|1015
+Szczyrk SMR|PL|Śląsk|49.69|19.0|1207
+Janské Lázně|CZ|Hradec Králové|50.64|15.76|1264
+Białka Tatrzańska – Kotelnica|PL|Małopolska|49.38|20.09|942
+Tatranská Lomnica|SK|Preszów|49.18|20.25|2182
+Pec pod Sněžkou|CZ|Hradec Králové|50.68|15.73|1210
+Vrátna|SK|Żylina|49.21|19.04|1529
+Veľká Rača|SK|Żylina|49.41|18.94|1044
+Pilsko – Korbielów|PL|Śląsk|49.55|19.33|1433
+Lysá (Ski Lysá)|SK|Preszów|49.16|21.13|1068
+Plešivec|CZ|Karlowe Wary|50.35|12.83|1012
+Svatý Petr|CZ|Hradec Králové|50.72|15.61|1196
+Czarna Góra|PL|Dolny Śląsk|50.25|16.82|1160
+Herlíkovice|CZ|Hradec Králové|50.66|15.6|1005
+Kasprowy Wierch|PL|Małopolska|49.24|19.98|1958
+Szrenica|PL|Dolny Śląsk|50.81|15.51|1306
+Szczyrk COS|PL|Śląsk|49.7|19.02|1244
+Jizerky|CZ|Liberec|50.76|15.27|807
+Dwie Doliny Wierchomla|PL|Małopolska|49.42|20.84|987
+Malinô Brdo|SK|Żylina|49.05|19.26|1206
+Kubínská hola|SK|Żylina|49.26|19.26|1390
+Rokytnice nad Jizerou|CZ|Liberec|50.75|15.49|1308
+Ještěd|CZ|Liberec|50.73|15.0|924
+Donovaly|SK|Bańska Bystrzyca|48.88|19.23|1356
+Dolní Morava|CZ|Pardubice|50.14|16.82|1232
+Martinské hole|SK|Żylina|49.09|18.83|1452
+Jaworzyna Krynicka|PL|Małopolska|49.42|20.91|1108
+Šachtičky|SK|Bańska Bystrzyca|48.8|19.15|1102
+Králičák|CZ|Ołomuniec|50.17|16.9|863
+Buková hora|CZ|Ołomuniec|50.01|16.71|955
+Orava Snow|SK|Żylina|49.38|19.18|945
+Zadní Telnice|CZ|Ujście|50.73|13.92|795
+Słotwiny Arena|PL|Małopolska|49.43|20.93|861
+Štrbské Pleso|SK|Preszów|49.13|20.05|1822
+Karpacz|PL|Dolny Śląsk|50.76|15.72|1350
+Telgárt|SK|Bańska Bystrzyca|48.85|20.21|1308
+Bachledova dolina|SK|Preszów|49.28|20.31|1151
+Paseky nad Jizerou|CZ|Liberec|50.72|15.39|859
+Špičák|CZ|Pilzno|49.17|13.22|1200
+Lipno|CZ|Czechy Płd.|48.65|14.24|899
+Bouřňák|CZ|Ujście|50.69|13.72|870
+Ramzová|CZ|Ołomuniec|50.18|17.08|1328
+Deštné v Orlických horách|CZ|Hradec Králové|50.3|16.36|872
+Kohútka|CZ|Zlin|49.3|18.23|939
+Tanvaldský Špičák|CZ|Liberec|50.76|15.28|807
+Karlov|CZ|Morawy|50.02|17.29|849
+Kouty|CZ|Ołomuniec|50.08|17.14|1093
+Harrachov|CZ|Liberec|50.76|15.44|1021
+Zuberec|SK|Żylina|49.26|19.6|976
+Malá Úpa|CZ|Hradec Králové|50.74|15.82|1241
+Valčianska dolina|SK|Żylina|49.01|18.8|825
+Makov|SK|Żylina|49.34|18.48|945
+Erika|SK|Koszyce|48.78|20.98|1204
+Černý Důl|CZ|Hradec Králové|50.64|15.7|892
+Zwardoń|PL|Śląsk|49.51|19.0|953
+Liptovská Teplička|SK|Preszów|48.96|20.07|1255
+Bílá|CZ|Morawy|49.44|18.46|767
+Czantoria|PL|Śląsk|49.69|18.83|851
+Kozinec|SK|Żylina|49.29|19.19|995
+Říčky|CZ|Hradec Králové|50.23|16.46|986
+Cieńków|PL|Śląsk|49.63|18.93|720
+Tylicz|PL|Małopolska|49.38|21.0|711
+Podkonice|SK|Bańska Bystrzyca|48.81|19.24|976
+Tylicz – Master-Ski|PL|Małopolska|49.39|21.03|680
+Čierny Balog|SK|Bańska Bystrzyca|48.74|19.63|808
+Šachty|CZ|Liberec|50.7|15.4|707
+Žacléř|CZ|Hradec Králové|50.65|15.9|810
+Jurgów|PL|Małopolska|49.31|20.16|1023
+Oravice|SK|Żylina|49.3|19.75|1014
+Benecko|CZ|Liberec|50.66|15.55|853
+Severní svahy|CZ|Ołomuniec|50.12|17.16|1159
+Boží Dar|CZ|Karlowe Wary|50.4|12.94|1100
+Jasenská dolina|SK|Żylina|49.01|19.01|746
+Praděd – Figura|CZ|Morawy|50.07|17.24|1441
+Javorinka|SK|Żylina|48.95|18.53|968
+Skalanka|PL|Śląsk|49.49|18.97|854
+Roháče – Spálená|SK|Żylina|49.23|19.71|1496
+Vranča|CZ|Zlin|49.33|18.19|634
+Kamenec|CZ|Liberec|50.7|15.42|680
+Novako (Boží Dar)|CZ|Karlowe Wary|50.36|12.91|932
+Małe Ciche|PL|Małopolska|49.3|20.09|1090
+Grůň|CZ|Morawy|49.49|18.47|845
+Strednica|SK|Preszów|49.27|20.23|1080
+Soszów|PL|Śląsk|49.64|18.81|877
+Čertov|SK|Trenczyn|49.28|18.23|858
+Fačkovské sedlo|SK|Trenczyn|48.96|18.61|1071
+Dubovica|SK|Preszów|49.11|20.94|782
+Kunčice|CZ|Ołomuniec|50.19|16.94|750
+Laskowa-Kamionna|PL|Małopolska|49.78|20.41|761
+Železná Ruda – Belveder|CZ|Pilzno|49.14|13.24|906
+Mojtín|SK|Trenczyn|48.98|18.42|748
+Javorový Vrch|CZ|Morawy|49.63|18.64|945
+Bublava|CZ|Karlowe Wary|50.37|12.51|802
+Kyčerka|CZ|Zlin|49.35|18.29|710
+Stożek|PL|Śląsk|49.6|18.83|934
+Świeradów-Zdrój|PL|Dolny Śląsk|50.91|15.32|1053
+Kluszkowce|PL|Małopolska|49.46|20.32|760
+Jugów|PL|Dolny Śląsk|50.65|16.52|893
+Severka|CZ|Morawy|49.52|18.71|955
+Vítkovice – Aldrov|CZ|Liberec|50.68|15.52|768
+Ždiar|SK|Preszów|49.27|20.32|1134
+U Čápa|CZ|Liberec|50.74|15.35|795
+Oravská Polhora|SK|Żylina|49.52|19.43|840
+Polomka|SK|Bańska Bystrzyca|48.84|19.87|907
+Mladé Buky|CZ|Hradec Králové|50.6|15.85|586
+Stok|PL|Śląsk|49.66|18.82|670
+Kiczera|PL|Podkarpacie|49.5|21.93|631
+Kněžický|CZ|Hradec Králové|50.64|15.6|709
+Szczyrk – Beskid Sport Arena|PL|Śląsk|49.72|19.0|835
+Wańkowa|PL|Podkarpacie|49.5|22.47|617
+Mýto pod Ďumbierom|SK|Bańska Bystrzyca|48.84|19.62|888
+Nowa Osada|PL|Śląsk|49.64|18.89|680
+Gugeľ|SK|Koszyce|48.85|20.4|991
+Opalisko|SK|Żylina|49.04|19.64|957
+Koziniec|PL|Małopolska|49.37|20.13|896
+Harenda|PL|Małopolska|49.32|19.98|963
+Soláň|CZ|Zlin|49.4|18.25|856
+Vitanová|SK|Żylina|49.34|19.73|952
+Racibor|SK|Żylina|49.25|19.33|747
+Větrný vrch|CZ|Pardubice|50.13|16.79|806
+Rusiń-Ski|PL|Małopolska|49.36|20.1|944
+Čertovica|SK|Bańska Bystrzyca|48.9|19.74|1419
+Słotwiny Ski|PL|Małopolska|49.43|20.93|876
+Nové Hutě|CZ|Czechy Płd.|49.03|13.64|1146
+Krahule|SK|Bańska Bystrzyca|48.73|18.95|1056
+Kasina Wielka|PL|Małopolska|49.72|20.16|863
+Krynica – Henryk|PL|Małopolska|49.42|20.95|811
+Polana Szymoszkowa|PL|Małopolska|49.3|19.92|1128
+Chopok juh – Bačova roveň|SK|Żylina|48.93|19.75|1353
+Litmanová|SK|Preszów|49.38|20.62|912
+Kalnica|PL|Podkarpacie|49.2|22.41|703
+Lopušná Dolina|SK|Preszów|49.04|20.16|924
+Ski Tále|SK|Bańska Bystrzyca|48.87|19.59|863
+Dvoračky|CZ|Liberec|50.75|15.51|1124
+Přemyslov|CZ|Ołomuniec|50.1|17.06|939
+Czarny Groń|PL|Małopolska|49.77|19.39|800
+Špindlerův Mlýn – Labská|CZ|Hradec Králové|50.72|15.58|1035
+Strachan|SK|Preszów|49.28|20.23|1128
+Hruštín|SK|Żylina|49.29|19.25|1141
+Góra Żar|PL|Śląsk|49.78|19.22|757
+Skalka|SK|Bańska Bystrzyca|48.74|18.99|1228
+Velká Úpa|CZ|Hradec Králové|50.7|15.77|1071
+Pancíř|CZ|Pilzno|49.17|13.24|1095
+Studničky|SK|Preszów|48.92|20.26|1001
+Orlické Záhoří|CZ|Hradec Králové|50.28|16.44|1022
+Kobyla|CZ|Czechy Płd.|49.06|13.63|1104
+Makov – Kasárne|SK|Żylina|49.33|18.38|1062
+Czarna Góra (Grapa)|PL|Małopolska|49.39|20.12|893
+Suche|PL|Małopolska|49.33|19.98|924
+Tobołów|PL|Małopolska|49.58|20.08|965

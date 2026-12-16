@@ -1,11 +1,14 @@
 #!/usr/bin/env node
-/* Collect Alpine station snow data (SLF Switzerland, GeoSphere Austria) into data.json.
+/* Collect station snow data and the resort model into data.json.
+   Alps (default): SLF Switzerland, GeoSphere Austria, resorts.json.
+   --region pcs: ČHMÚ Czechia, SHMÚ Slovakia, resorts-pcs.json (Poland has no open live snow feed).
    Node.js 18+, no packages.
      node collect_snow.mjs --check                       fetch and report, write nothing
      node collect_snow.mjs --out /var/www/site/data.json
+     node collect_snow.mjs --region pcs --out /var/www/site/data-pcs.json
    new24_kind: "modelled" = SLF SNOWPACK model; "estimated" = rise in measured depth over 24 h
    (tends to read low because snow settles; wind drift can move it either way).
-   Both sources are CC BY 4.0: the site must show the credits listed under "sources". */
+   All station sources are CC BY 4.0 (ČHMÚ: open data under its terms of use): the site must show the credits listed under "sources". */
 import { readFile, writeFile, rename } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -96,6 +99,94 @@ async function collectGeosphere(now, get) {
   return out;
 }
 
+// ---- Czechia: ČHMÚ open data, automatic snow depth (SCEa) every 10 minutes ----
+const CHMI = 'https://opendata.chmi.cz/meteorology/climate/';
+const ymd = d => d.toISOString().slice(0, 10).replace(/-/g, '');
+
+// only mountain stations inside the map: lon 12–19, lat 48.5–51.1, 600 m and up
+async function chmiStations(now, get) {
+  for (let back = 1; back <= 3; back++) {
+    try {
+      const m = await get(`${CHMI}recent/metadata/meta1-${ymd(new Date(now - back * 24 * HOUR))}.json`);
+      const head = m.data.data.header.split(','), col = k => head.indexOf(k);
+      return m.data.data.values.map(v => ({ id: v[col('WSI')], name: v[col('FULL_NAME')], lon: v[col('GEOGR1')], lat: v[col('GEOGR2')], elevation: v[col('ELEVATION')] }))
+        .filter(s => s.elevation >= 600 && s.lon > 12 && s.lon < 19 && s.lat > 48.5 && s.lat < 51.1);
+    } catch (e) { if (back === 3) throw e; }
+  }
+}
+
+async function collectChmi(now, get, old) {
+  const all = await chmiStations(now, get);
+  // a full scan costs ~170 files; between the daily scans (06 UTC run) ask only stations that had a snow sensor last time
+  const known = new Set((old?.stations ?? []).filter(s => s.source === 'chmi').map(s => s.id.slice(5)));
+  const list = known.size >= 20 && now.getUTCHours() !== 6 ? all.filter(s => known.has(s.id)) : all;
+  const out = [], days = [ymd(new Date(now - 24 * HOUR)), ymd(now)];
+  for (let i = 0; i < list.length; i += 4) {
+    await Promise.all(list.slice(i, i + 4).map(async s => {
+      const series = [];
+      for (const day of days) {
+        let body; try { body = await get(`${CHMI}now/data/10m-${s.id}-${day}.json`, 1); } catch { continue; }
+        for (const [, el, t, v] of body.data.data.values) if (el === 'SCEa' && cm(v) != null) series.push({ t: when(t), v });
+      }
+      // the 10-minute files are rewritten about once an hour: take the last hour of readings, if not older than 3 h
+      const lastT = series.length ? Math.max(...series.map(x => +x.t)) : 0;
+      if (now - lastT > 3 * HOUR) return;
+      const recent = series.filter(x => lastT - x.t <= HOUR).map(x => x.v);
+      const before = series.filter(x => lastT - x.t >= 23 * HOUR && lastT - x.t <= 25 * HOUR).map(x => x.v);
+      const d = median(recent);
+      out.push(station('chmi', s.id, s.name, s.lat, s.lon, s.elevation, 'CZ', d, series.at(-1).t,
+        before.length ? Math.max(0, d - median(before)) : null, 'estimated'));
+    }));
+    await sleep(300);
+  }
+  return out;
+}
+
+// ---- Slovakia: SHMÚ open data, automatic stations every minute, a file every 5 minutes ----
+const SHMU = 'https://opendata.shmu.sk/meteorology/climate/now/data/';
+// SHMÚ publishes no station list; mountain stations (600 m+) from the curated table in
+// github.com/vaind/ha-shmu (MIT), itself from shmu.sk and WMO OSCAR. [ind_kli, name, lat, lon, m]
+const SHMU_STATIONS = [
+  [11930, 'Lomnický štít', 49.1953, 20.215, 2635], [11916, 'Chopok', 48.9439, 19.5922, 2005],
+  [11931, 'Skalnaté pleso', 49.189444, 20.234167, 1778], [11933, 'Štrbské Pleso', 49.1217, 20.0603, 1322],
+  [11958, 'Kojšovská hoľa', 48.7833, 20.9833, 1244], [11910, 'Lom nad Rimavicou', 48.643889, 19.649167, 1017],
+  [11894, 'Donovaly', 48.8794, 19.2264, 992], [11876, 'Podbanské', 49.140056, 19.909004, 972],
+  [11938, 'Telgárt', 48.8486, 20.1892, 901], [11935, 'Tatranská Lomnica', 49.166389, 20.285278, 835],
+  [11868, 'Oravská Lesná', 49.367867, 19.182453, 781], [11879, 'Kremnické Bane', 48.734789, 18.908094, 764],
+  [11890, 'Oravské Veselé', 49.471175, 19.383519, 757], [11952, 'Gánovce', 49.0333, 20.3167, 703],
+  [11934, 'Poprad', 49.0689, 20.2456, 694], [11918, 'Liesek', 49.3694, 19.6794, 692],
+  [11869, 'Rabča', 49.478717, 19.483603, 645], [11874, 'Liptovský Hrádok', 49.04033, 19.717285, 638],
+  [11908, 'Liptovská Osada', 48.950556, 19.272222, 618],
+];
+
+async function fetchText(url) {
+  const res = await fetch(url, { headers: { 'User-Agent': 'sniegometr-collector/1.0' }, signal: AbortSignal.timeout(60000) });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return res.text();
+}
+
+async function collectShmu(now, get, old, text = fetchText) {
+  // directory listings: one folder per day, files "aws1min - YYYY-MM-DD HH-MM-SS.json"
+  const files = async day => [...(await text(`${SHMU}${day}/`)).matchAll(/href="(aws1min[^"]+\.json)"/g)].map(m => `${SHMU}${day}/${m[1]}`);
+  const today = await files(ymd(now)).catch(() => []), yday = await files(ymd(new Date(now - 24 * HOUR))).catch(() => []);
+  const all = [...yday, ...today].sort();
+  if (!all.length) throw new Error('no files listed');
+  const stamp = f => { const [, d, h, mi, se] = decodeURIComponent(f).match(/(\d{4}-\d\d-\d\d) (\d\d)-(\d\d)-(\d\d)/); return Date.parse(`${d}T${h}:${mi}:${se}Z`); };
+  const last = all.at(-1), target = stamp(last) - 24 * HOUR;
+  const prev = all.reduce((b, f) => Math.abs(stamp(f) - target) < Math.abs(stamp(b) - target) ? f : b, all[0]);
+  const read = async f => { const m = new Map(); for (const r of (await get(f)).data) if (cm(r.sneh_pokr) != null) (m.get(r.ind_kli) ?? m.set(r.ind_kli, []).get(r.ind_kli)).push({ t: when(r.minuta), v: r.sneh_pokr }); return m; };
+  const cur = await read(last), before = Math.abs(stamp(prev) - target) <= HOUR ? await read(prev) : new Map();
+  const out = [];
+  for (const [id, name, lat, lon, elevation] of SHMU_STATIONS) {
+    const rows = cur.get(id);
+    if (!rows?.length || now - rows.at(-1).t > 1.5 * HOUR) continue;
+    const d = median(rows.map(x => x.v)), b = before.get(id);
+    out.push(station('shmu', id, name, lat, lon, elevation, 'SK', d, rows.at(-1).t,
+      b?.length ? Math.max(0, d - median(b.map(x => x.v))) : null, 'estimated'));
+  }
+  return out;
+}
+
 // ---- resort forecast model: Open-Meteo first, MET Norway as a forecast-only backup ----
 const OM_URL = 'https://api.open-meteo.com/v1/forecast';
 const MET_URL = 'https://api.met.no/weatherapi/locationforecast/2.0/complete';
@@ -182,16 +273,20 @@ const SOURCES = [
   ['slf', collectSlf, 'WSL Institute for Snow and Avalanche Research SLF', 'https://www.slf.ch'],
   ['geosphere', collectGeosphere, 'GeoSphere Austria', 'https://data.hub.geosphere.at'],
 ];
+export const SOURCES_PCS = [
+  ['chmi', collectChmi, 'Czech Hydrometeorological Institute (ČHMÚ)', 'https://opendata.chmi.cz'],
+  ['shmu', collectShmu, 'Slovak Hydrometeorological Institute (SHMÚ)', 'https://opendata.shmu.sk'],
+];
 
-export async function run(outPath, now = new Date(), get = fetchJson, resorts = []) {
+export async function run(outPath, now = new Date(), get = fetchJson, resorts = [], sourceList = SOURCES) {
   let old = { sources: [], stations: [] };
   try { old = JSON.parse(await readFile(outPath, 'utf8')); } catch {}
   const sources = [], stations = [];
-  for (const [id, collect, name, url] of SOURCES) {
+  for (const [id, collect, name, url] of sourceList) {
     const entry = { id, name, url, licence: 'CC BY 4.0', ok: false, updated: old.sources.find(s => s.id === id)?.updated ?? null };
     let found;
     try {
-      found = await collect(now, get);
+      found = await collect(now, get, old);
       if (!found.length) throw new Error('no usable stations returned');
       entry.ok = true;
       entry.updated = now.toISOString();
@@ -219,11 +314,11 @@ export async function write(path, data) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const args = process.argv.slice(2), i = args.indexOf('--out');
-  const out = i >= 0 ? args[i + 1] : 'data.json';
+  const args = process.argv.slice(2), i = args.indexOf('--out'), pcs = args[args.indexOf('--region') + 1] === 'pcs' && args.includes('--region');
+  const out = i >= 0 ? args[i + 1] : pcs ? 'data-pcs.json' : 'data.json', list = pcs ? 'resorts-pcs.json' : 'resorts.json';
   let resorts = [];
-  try { resorts = JSON.parse(await readFile(join(dirname(fileURLToPath(import.meta.url)), 'resorts.json'), 'utf8')); } catch (e) { console.log('resorts.json not read: ' + e.message); }
-  const data = await run(out, new Date(), fetchJson, resorts);
+  try { resorts = JSON.parse(await readFile(join(dirname(fileURLToPath(import.meta.url)), list), 'utf8')); } catch (e) { console.log(list + ' not read: ' + e.message); }
+  const data = await run(out, new Date(), fetchJson, resorts, pcs ? SOURCES_PCS : SOURCES);
   if (args.includes('--check')) console.log([...data.stations.slice(0, 3), ...data.stations.slice(-3)]);
   else if (data.sources.some(s => s.ok) || data.om?.v.length) await write(out, data);
   process.exitCode = data.sources.every(s => s.ok) && (!data.om || data.om.kind === 'fresh') ? 0 : 1;
