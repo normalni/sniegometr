@@ -32,10 +32,16 @@ jobs:
           mkdir -p site
           cp sniegometr-live.html site/index.html
           cp sniegometr-immersive.html site/immersive.html
+          python3 tools/make_region.py sniegometr-immersive.html site/immersive-pcs.html
           curl -fsS "${{ steps.pages.outputs.base_url }}/data.json" -o site/data.json || echo "No previous data"
+          curl -fsS "${{ steps.pages.outputs.base_url }}/data-pcs.json" -o site/data-pcs.json || echo "No previous PL/CZ/SK data"
 
       - name: Collect station data
         run: node collect_snow.mjs --out site/data.json
+        continue-on-error: true
+
+      - name: Collect station data (Poland, Czechia, Slovakia)
+        run: node collect_snow.mjs --region pcs --out site/data-pcs.json
         continue-on-error: true
 
       - uses: actions/upload-pages-artifact@v5
