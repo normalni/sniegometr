@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* Collect station snow data and the resort model into data.json.
-   Alps (default): SLF Switzerland, GeoSphere Austria, resorts.json.
+   Alps (default): SLF Switzerland, GeoSphere Austria, resorts.json; resort model data adds MeteoSwiss ICON-CH1.
    --region pcs: ČHMÚ Czechia, SHMÚ Slovakia, resorts-pcs.json (Poland has no open live snow feed).
    Node.js 18+, no packages.
      node collect_snow.mjs --check                       fetch and report, write nothing
@@ -8,6 +8,8 @@
      node collect_snow.mjs --region pcs --out /var/www/site/data-pcs.json
    new24_kind: "modelled" = SLF SNOWPACK model; "estimated" = rise in measured depth over 24 h
    (tends to read low because snow settles; wind drift can move it either way).
+   Avalanche danger: EAWS daily summary via avalanche.report, mapped by each resort's "ava" micro-region
+   (tools/ava_regions.py, regions CC0 from gitlab.com/eaws/eaws-regions).
    All station sources are CC BY 4.0 (ČHMÚ: open data under its terms of use): the site must show the credits listed under "sources". */
 import { readFile, writeFile, rename } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
@@ -221,6 +223,31 @@ async function modelOpenMeteo(now, get, resorts) {
   return v;
 }
 
+// High-resolution pass (Alps): MeteoSwiss ICON-CH1, 1 km, run every 3 h. Its domain covers the Alps
+// (about 1-16.5°E, 44-50.5°N); outside it Open-Meteo returns nulls and the default blend stays.
+// Only the last 24 h of snowfall and the current snow depth come from it: the model reaches 33 h ahead,
+// so the 7-day forecast stays on the default blend. One extra light request per resort and run.
+export const HIRES_MODEL = 'meteoswiss_icon_ch1';
+async function hiResOpenMeteo(now, get, resorts, v) {
+  let n = 0;
+  for (let i = 0; i < resorts.length; i += 100) {
+    const part = resorts.slice(i, i + 100), j = k => part.map(r => r[k]).join(',');
+    const body = [].concat(await get(`${OM_URL}?latitude=${j('lat')}&longitude=${j('lon')}&elevation=${j('top')}&hourly=snowfall&past_hours=24&forecast_hours=1&current=snow_depth&models=${HIRES_MODEL}&timezone=GMT`));
+    if (body.length !== part.length) throw new Error('ICON-CH1: incomplete answer');
+    body.forEach((d, k) => {
+      const x = v[i + k], vals = d.hourly.time.map((t, h) => { const ts = Date.parse(t + 'Z'); return ts <= now && now - ts < 24 * HOUR ? d.hourly.snowfall[h] : undefined; }).filter(a => a !== undefined);
+      if (!x || !vals.length || vals.some(a => a == null)) return;                 // outside the domain or a gap: keep the blend
+      const s = num(Math.round(sum(vals) * 10) / 10, 300);
+      if (s == null) return;
+      x.s = s; x.m = 'ch1'; n++;
+      const dep = d.current?.snow_depth;
+      if (typeof dep === 'number') x.depth = num(Math.round(dep * 1000) / 10, 1000);
+    });
+    await sleep(1000);
+  }
+  return n;
+}
+
 // MET Norway has no past data and no snowfall field: precipitation + temperature give an estimate of the forecast only.
 const snowRatio = t => (t <= 0 ? 1 : t < 2 ? 0.5 : 0);
 const symbolCode = s => !s ? 3 : /snow/.test(s) ? 73 : /sleet/.test(s) ? 68 : /rain|shower/.test(s) ? 61 : /fog/.test(s) ? 45 : /clearsky|fair/.test(s) ? 0 : 3;
@@ -256,11 +283,18 @@ async function modelMet(now, get, resorts) {
   return v;
 }
 
-async function collectModel(now, get, resorts, old) {
+async function collectModel(now, get, resorts, old, hires = false) {
   const names = resorts.map(r => r.name), entry = { names };
   const same = old?.names?.length === names.length && old.names.every((n, i) => n === names[i]);
   const errors = [];
-  try { return { ...entry, generated: now.toISOString(), source: 'open-meteo', kind: 'fresh', v: await modelOpenMeteo(now, get, resorts) }; }
+  try {
+    const v = await modelOpenMeteo(now, get, resorts), out = { ...entry, generated: now.toISOString(), source: 'open-meteo', kind: 'fresh', v };
+    if (hires) {
+      try { out.hires = await hiResOpenMeteo(now, get, resorts, v); }
+      catch (e) { out.hires = 0; out.errors = ['ICON-CH1: ' + String(e.message ?? e)]; }       // the blend alone is still fine
+    }
+    return out;
+  }
   catch (e) { errors.push(String(e.message ?? e)); }
   if (same && old.v && now - when(old.generated) <= MODEL_STALE_HOURS * HOUR && old.kind !== 'forecast-only')
     return { ...entry, generated: old.generated, source: old.source, kind: 'stale', v: old.v, errors };   // last good snow readings, still recent
@@ -278,7 +312,28 @@ export const SOURCES_PCS = [
   ['shmu', collectShmu, 'Slovak Hydrometeorological Institute (SHMÚ)', 'https://opendata.shmu.sk'],
 ];
 
-export async function run(outPath, now = new Date(), get = fetchJson, resorts = [], sourceList = SOURCES) {
+// ---- avalanche danger: EAWS daily summary (max level per micro-region), aggregated by avalanche.report ----
+// Bulletins for day D are published the afternoon before. Levels 1-5; 0 = region without a rating that day.
+const AVA_URL = 'https://static.avalanche.report/eaws_bulletins';
+const alpsDate = (d, add = 0) => new Date(d.getTime() + add * 864e5).toLocaleDateString('sv-SE', { timeZone: 'Europe/Vienna' });
+export async function collectAvalanche(now, get, resorts, old) {
+  const names = resorts.map(r => r.name), days = [], errors = [];
+  if (!resorts.some(r => r.ava)) return null;
+  for (const date of [alpsDate(now), alpsDate(now, 1)]) {
+    let m = null;
+    try { m = (await get(`${AVA_URL}/${date}/${date}.ratings.json`, 1))?.maxDangerRatings; }
+    catch (e) { errors.push(`${date}: ${e.message ?? e}`); }
+    if (!m) {                                            // keep what we had for that day
+      const prev = old?.days?.find(d => d.date === date);
+      if (prev && old.names?.length === names.length && old.names.every((n, i) => n === names[i])) days.push(prev);
+      continue;
+    }
+    days.push({ date, v: resorts.map(r => r.ava ? (Number.isInteger(m[r.ava]) && m[r.ava] >= 0 && m[r.ava] <= 5 ? m[r.ava] : 0) : null) });
+  }
+  return { names, generated: now.toISOString(), days, ...(errors.length ? { errors } : {}) };
+}
+
+export async function run(outPath, now = new Date(), get = fetchJson, resorts = [], sourceList = SOURCES, opts = {}) {
   let old = { sources: [], stations: [] };
   try { old = JSON.parse(await readFile(outPath, 'utf8')); } catch {}
   const sources = [], stations = [];
@@ -302,10 +357,15 @@ export async function run(outPath, now = new Date(), get = fetchJson, resorts = 
   }
   let om = null;
   if (resorts.length) {
-    om = await collectModel(now, get, resorts, old.om);
-    console.log(`${now.toISOString()} model: ${om.kind} (${om.source ?? 'none'}), ${om.v.length} resorts${om.errors ? ', ' + om.errors.join('; ') : ''}`);
+    om = await collectModel(now, get, resorts, old.om, !!opts.hires);
+    console.log(`${now.toISOString()} model: ${om.kind} (${om.source ?? 'none'}), ${om.v.length} resorts${om.hires != null ? ', ICON-CH1 for ' + om.hires : ''}${om.errors ? ', ' + om.errors.join('; ') : ''}`);
   }
-  return { generated: now.toISOString(), sources, stations, ...(om ? { om } : {}) };
+  let ava = null;
+  if (resorts.length) {
+    ava = await collectAvalanche(now, get, resorts, old.ava);
+    if (ava) console.log(`${now.toISOString()} avalanche: ${ava.days.map(d => d.date + ' ' + d.v.filter(x => x > 0).length + ' rated').join(', ') || 'none'}${ava.errors ? ', ' + ava.errors.join('; ') : ''}`);
+  }
+  return { generated: now.toISOString(), sources, stations, ...(om ? { om } : {}), ...(ava ? { ava } : {}) };
 }
 
 export async function write(path, data) {
@@ -318,7 +378,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const out = i >= 0 ? args[i + 1] : pcs ? 'data-pcs.json' : 'data.json', list = pcs ? 'resorts-pcs.json' : 'resorts.json';
   let resorts = [];
   try { resorts = JSON.parse(await readFile(join(dirname(fileURLToPath(import.meta.url)), list), 'utf8')); } catch (e) { console.log(list + ' not read: ' + e.message); }
-  const data = await run(out, new Date(), fetchJson, resorts, pcs ? SOURCES_PCS : SOURCES);
+  const data = await run(out, new Date(), fetchJson, resorts, pcs ? SOURCES_PCS : SOURCES, { hires: !pcs });
   if (args.includes('--check')) console.log([...data.stations.slice(0, 3), ...data.stations.slice(-3)]);
   else if (data.sources.some(s => s.ok) || data.om?.v.length) await write(out, data);
   process.exitCode = data.sources.every(s => s.ok) && (!data.om || data.om.kind === 'fresh') ? 0 : 1;
