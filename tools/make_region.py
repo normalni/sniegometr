@@ -86,7 +86,7 @@ def main(src, dst):
     swap_re(r'<div id="src">Dane: .*?</div>',
             '<div id="src">Dane: <a href="https://opendata.chmi.cz">ČHMÚ</a>, <a href="https://opendata.shmu.sk">SHMÚ</a> (CC BY 4.0), '
             '<a href="https://open-meteo.com/">Open-Meteo</a>, <a href="https://openskimap.org">OpenSkiMap</a></div>')
-    swap('<button data-z="0">Całe Alpy</button>', '<button data-z="0">Cały region</button>')
+    swap('<button data-z="0">całe Alpy</button>', '<button data-z="0">cały region</button>')
 
     # region switcher: this page is the active one
     swap('<a class="on" data-r="alps" href="immersive.html" aria-current="page">', '<a data-r="alps" href="immersive.html">')
