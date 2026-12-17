@@ -91,6 +91,8 @@ def main(src, dst):
     # region switcher: this page is the active one
     swap('<a class="on" data-r="alps" href="immersive.html" aria-current="page">', '<a data-r="alps" href="immersive.html">')
     swap('<a data-r="pcs" href="immersive-pcs.html">', '<a class="on" data-r="pcs" href="immersive-pcs.html" aria-current="page">')
+    swap('<a class="on" href="immersive.html" hreflang="pl" lang="pl" aria-current="page">PL</a><a href="immersive-en.html" hreflang="en" lang="en">EN</a>',
+         '<a class="on" href="immersive-pcs.html" hreflang="pl" lang="pl" aria-current="page">PL</a><a href="immersive-pcs-en.html" hreflang="en" lang="en">EN</a>')
     s = s.replace('Alpine ski resorts', 'ski resorts in Poland, Czechia and Slovakia')
 
     Path(dst).write_text(s, encoding='utf-8')

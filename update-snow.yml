@@ -33,6 +33,8 @@ jobs:
           cp sniegometr-live.html site/index.html
           cp sniegometr-immersive.html site/immersive.html
           python3 tools/make_region.py sniegometr-immersive.html site/immersive-pcs.html
+          python3 tools/make_lang.py site/immersive.html site/immersive-en.html
+          python3 tools/make_lang.py site/immersive-pcs.html site/immersive-pcs-en.html
           curl -fsS "${{ steps.pages.outputs.base_url }}/data.json" -o site/data.json || echo "No previous data"
           curl -fsS "${{ steps.pages.outputs.base_url }}/data-pcs.json" -o site/data-pcs.json || echo "No previous PL/CZ/SK data"
 
