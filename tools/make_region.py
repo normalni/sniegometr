@@ -85,7 +85,7 @@ def main(src, dst):
     swap("estimated:'szacunek GeoSphere'", "estimated:'szacunek z pomiaru'")
     swap_re(r'<div id="src">Dane: .*?</div>',
             '<div id="src">Dane: <a href="https://opendata.chmi.cz">ČHMÚ</a>, <a href="https://opendata.shmu.sk">SHMÚ</a> (CC BY 4.0), '
-            '<a href="https://open-meteo.com/">Open-Meteo</a>, <a href="https://openskimap.org">OpenSkiMap</a>, lawiny: <a href="https://www.avalanches.org">EAWS</a></div>')
+            '<a href="https://open-meteo.com/">Open-Meteo</a>, <a href="https://openskimap.org">OpenSkiMap</a> (© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>), lawiny: <a href="https://www.avalanches.org">EAWS</a></div>')
     swap('<button data-z="0">całe Alpy</button>', '<button data-z="0">cały region</button>')
 
     # region switcher: this page is the active one

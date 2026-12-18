@@ -32,6 +32,7 @@ jobs:
           mkdir -p site
           cp sniegometr-live.html site/index.html
           cp sniegometr-immersive.html site/immersive.html
+          cp -r maps site/maps
           python3 tools/make_region.py sniegometr-immersive.html site/immersive-pcs.html
           python3 tools/make_lang.py site/immersive.html site/immersive-en.html
           python3 tools/make_lang.py site/immersive-pcs.html site/immersive-pcs-en.html
