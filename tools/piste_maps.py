@@ -6,7 +6,7 @@
 
 maps/areas.json maps a resort name (as in resorts.json / regions/pcs/resorts.txt) to one
 or more OpenSkiData ski area ids. For each resort the script writes maps/<slug>.json:
-  {"w":width_m,"h":height_m,"lo":min elevation,"hi":max elevation,"lifts":{type:count},
+  {"o":[lon,lat of the north-west corner],"w":width_m,"h":height_m,"lo":min elevation,"hi":max elevation,"lifts":{type:count},
    "r":[[difficulty,name,length_m,[x,y,x,y...]]...], "a":[[difficulty,name,[ring]]...],
    "l":[[lift type,name,[x,y,...]]...]}
 coordinates are metres from the north-west corner (x east, y south), simplified to ~6 m.
@@ -69,7 +69,7 @@ def main(src, areas_path, out):
                 els += [c[2] for c in cs if len(c) > 2]
         xs = [v for k in ('r', 'a', 'l') for e in o[k] for v in e[-1][0::2]]
         ys = [v for k in ('r', 'a', 'l') for e in o[k] for v in e[-1][1::2]]
-        o.update(w=max(xs), h=max(ys), lifts=lt, lo=round(min(els)) if els else None, hi=round(max(els)) if els else None)
+        o.update(o=[round(lon0, 6), round(lat0, 6)], w=max(xs), h=max(ys), lifts=lt, lo=round(min(els)) if els else None, hi=round(max(els)) if els else None)
         o['r'].sort(key=lambda e: 'urbkf'.index(e[0]) if e[0] in 'urbkf' else 0)
         s = json.dumps(o, ensure_ascii=False, separators=(',', ':'))
         open(f'{out}/{slug(name)}.json', 'w', encoding='utf-8').write(s)

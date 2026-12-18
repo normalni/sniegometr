@@ -478,7 +478,8 @@ body.nor .p3:not(.st),body.nor #lab,body.nor circle.dot,body.nost .p3.st{display
 .pm svg .lf path,#pmo svg .lf path{fill:none;stroke:#0b8c84;stroke-width:1.1;vector-effect:non-scaling-stroke}
 .pm svg .lf circle,#pmo svg .lf circle{fill:#0b8c84}
 .pm svg .lf.m,#pmo svg .lf.m{display:none}
-.pms dl{margin-top:12px!important}.pms dt,.pms dd{white-space:normal}.pms dd i{font-style:normal;font-weight:400;color:rgba(255,255,255,.62)}
+.pmc2{display:flex;flex-wrap:wrap;gap:2px 10px;margin-top:12px}.pmc2 b{font-weight:700}.pmc2 i{font-style:normal;color:rgba(255,255,255,.45)}
+.pm svg .hl path,#pmo svg .hl path{fill:none;stroke:#fff;stroke-opacity:.75;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}#pmo svg .hl path{stroke-width:4.6}
 .pml{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px;font-size:13px;line-height:18px;color:rgba(255,255,255,.8)}
 .pml i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}.pml i.lfi{height:2px;background:#3fd6c9;position:relative}
 .pml i.lfi::before,.pml i.lfi::after{content:"";position:absolute;top:-2px;width:5px;height:5px;border-radius:50%;background:#3fd6c9}.pml i.lfi::before{left:-2px}.pml i.lfi::after{right:-2px}
@@ -780,21 +781,21 @@ const PD={b:['#1d6fe0','niebieska'],r:['#e3262c','czerwona'],k:['#15151a','czarn
  LT={gondola:'g',cable_car:'g',funicular:'g',mixed_lift:'g',chair_lift:'c',drag_lift:'d','t-bar':'d','j-bar':'d',platter:'d',rope_tow:'d',magic_carpet:'m'},
  LN={g:'kolej gondolowa / linowa',c:'kolej krzesełkowa',d:'wyciąg orczykowy',m:'taśma',x:'wyciąg'};
 function pmapHtml(r){const k=slug(r.name);return MAPS.has(k)?`<div class="pm" data-m="${k}"><div class="pmh"><b>Mapa tras</b><button type="button" class="pmz">powiększ ⤢</button></div><div class="pmv"></div><div class="pms"></div></div>`:''}
-function pmSvg(m,big){const p=Math.max(m.w,m.h)*.03,R=Math.max(m.w,m.h)/(big?520:300),P=c=>'M'+c.join(' ');let a='',r='',l='',t='';
+function pmSvg(m,big){const p=Math.max(m.w,m.h)*.03,R=Math.max(m.w,m.h)/(big?520:300),P=c=>'M'+c.join(' ');let a='',r='',h='',l='',t='';
  const lab=new Map(),seg=(nm,c,len,cls)=>{if(!nm||nm[0]==='#'||cls==='r'&&(nm.length>28||nm.includes(',')))return;const o=lab.get(nm);if(!o||o.len<len)lab.set(nm,{c,len,cls})};
  for(const[d,nm,c]of m.a)a+=`<path d="${P(c)}Z" fill="${PD[d]?PD[d][0]:PD.u[0]}"><title>${esc(nm)}</title></path>`;
- for(const[d,nm,len,c]of m.r){const q=PD[d]||PD.u;r+=`<path class="d-${d}" d="${P(c)}" stroke="${q[0]}"${d==='f'?' stroke-dasharray="4 3"':''}><title>${nm?esc(nm)+' – ':''}${q[1]}, ${fmt(len/1000)} km</title></path>`;seg(nm,c,len,'r')}
+ for(const[d,nm,len,c]of m.r){const q=PD[d]||PD.u;h+=`<path d="${P(c)}"/>`;r+=`<path class="d-${d}" d="${P(c)}" stroke="${q[0]}"${d==='f'?' stroke-dasharray="4 3"':''}><title>${nm?esc(nm)+' – ':''}${q[1]}, ${fmt(len/1000)} km</title></path>`;seg(nm,c,len,'r')}
  for(const[ty,nm,c]of m.l){const k=LT[ty]||'x',n=c.length;l+=`<g class="lf ${k}"><path d="${P(c)}"/><circle cx="${c[0]}" cy="${c[1]}" r="${R}"/><circle cx="${c[n-2]}" cy="${c[n-1]}" r="${R}"/><title>${nm?esc(nm)+' – ':''}${LN[k]}</title></g>`;if(k!=='m')seg(nm,c,Math.hypot(c[n-2]-c[0],c[n-1]-c[1]),'l')}
  if(big)for(const[nm,o]of[...lab].sort((a,b)=>(a[1].cls>b[1].cls?-1:a[1].cls<b[1].cls?1:b[1].len-a[1].len))){const c=o.c,i=2*Math.floor(c.length/4);t+=`<text class="${o.cls}" x="${c[i]}" y="${c[i+1]}">${esc(nm)}</text>`}
- return `<svg viewBox="${-p} ${-p} ${m.w+2*p} ${m.h+2*p}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Mapa tras"><g class="pmg"><g class="ar">${a}</g><g class="rn">${r}</g><g class="lfs">${l}</g><g class="tx">${t}</g></g></svg>`}
+ return `<svg viewBox="${-p} ${-p} ${m.w+2*p} ${m.h+2*p}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Mapa tras"><g class="pmg">${m.img?`<image href="maps/${m.k}.webp" x="${m.img[0]}" y="${m.img[1]}" width="${m.img[2]}" height="${m.img[3]}" preserveAspectRatio="none"/>`:''}<g class="ar">${a}</g><g class="hl">${h}</g><g class="rn">${r}</g><g class="lfs">${l}</g><g class="tx">${t}</g></g></svg>`}
+const PLF=(n,f)=>n===1?f[0]:n%10>=2&&n%10<=4&&(n%100<12||n%100>14)?f[1]:f[2],LF={g:['gondola','gondole','gondoli'],c:['krzesło','krzesła','krzeseł'],d:['orczyk','orczyki','orczyków']};
 function pmStats(m){const seen=new Set(),n={g:0,c:0,d:0};for(const[ty,nm]of m.l){const k=LT[ty]||'x';if(k==='m'||k==='x'&&!nm)continue;const id=k+'|'+(nm||Math.random());if(seen.has(id))continue;seen.add(id);n[k==='x'?'d':k]++}
- const tot=n.g+n.c+n.d;return `<dl><dt>Wyciągi</dt><dd>${tot} <i>(gondole ${n.g}, krzesła ${n.c}, orczyki ${n.d})</i></dd>${m.lo!=null?`<dt>Wysokość tras</dt><dd>${m.lo}–${m.hi} m <i>(różnica ${m.hi-m.lo} m)</i></dd>`:''}</dl>
-<div class="pml"><span><i style="background:${PD.b[0]}"></i>niebieskie</span><span><i style="background:${PD.r[0]}"></i>czerwone</span><span><i style="background:${PD.k[0]}"></i>czarne</span><span><i class="lfi"></i>wyciągi</span></div>`}
+ return `<div class="pmc2">${['g','c','d'].filter(k=>n[k]).map(k=>`<span><b>${n[k]}</b> ${PLF(n[k],LF[k])}</span>`).join('<i>·</i>')}</div>`}
 function pmLoad(el){const k=el.dataset.m,pr=MC[k]||(MC[k]=fetch('maps/'+k+'.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}));
- pr.then(m=>{if(!el.isConnected)return;el.querySelector('.pmv').innerHTML=pmSvg(m);el.querySelector('.pms').innerHTML=pmStats(m);el.classList.add('ok');
+ pr.then(m=>{m.k=k;if(!el.isConnected)return;el.querySelector('.pmv').innerHTML=pmSvg(m);el.querySelector('.pms').innerHTML=pmStats(m);el.classList.add('ok');
   const go=e=>{e.stopPropagation();pmOpen(m,el.dataset.n)};el.querySelector('.pmz').onclick=go;el.querySelector('.pmv').onclick=go}).catch(()=>{delete MC[k];el.remove()})}
 function pmOpen(m,name){let o=document.getElementById('pmo');if(o)o.remove();o=document.createElement('div');o.id='pmo';o.setAttribute('role','dialog');o.setAttribute('aria-label','Mapa tras: '+name);
- o.innerHTML=`<div class="pmb"><div class="pmt"><b>${esc(name)}</b><span class="pmn">przybliż kółkiem lub gestem, przeciągnij, by przesunąć</span><button type="button" class="pmc" aria-label="zamknij">×</button></div><div class="pmw">${pmSvg(m,true)}</div><div class="pmf">${pmStats(m)}<span class="pmcr">© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, <a href="https://openskimap.org">OpenSkiMap</a></span></div></div>`;
+ o.innerHTML=`<div class="pmb"><div class="pmt"><b>${esc(name)}</b><span class="pmn">przybliż kółkiem lub gestem, przeciągnij, by przesunąć</span><button type="button" class="pmc" aria-label="zamknij">×</button></div><div class="pmw">${pmSvg(m,true)}</div><div class="pmf">${pmStats(m)}<span class="pmcr">© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, <a href="https://openskimap.org">OpenSkiMap</a>; teren: <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Mapzen Terrain Tiles</a></span></div></div>`;
  document.body.append(o);const sv=d3.select(o).select('svg'),g=sv.select('.pmg'),tx=o.querySelectorAll('text'),fs=Math.max(m.w,m.h)/70;
  const cs=o.querySelectorAll('circle'),r0=+(cs[0]?.getAttribute('r')||0);
  const zt=k=>{const f=fs/k,placed=[];cs.forEach(c=>c.setAttribute('r',(r0*Math.pow(k,-.6)).toFixed(2)));tx.forEach(e=>{e.setAttribute('font-size',(e.classList.contains('r')?f*.9:f).toFixed(2));
