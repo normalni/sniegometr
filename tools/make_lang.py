@@ -106,6 +106,8 @@ PHRASES = [
     ('Polska, Czechy,<br>Słowacja', 'Poland, Czechia,<br>Slovakia', REQ),
     ("b.textContent='zmień region'", "b.textContent='change region'", REQ),
     ("p.setAttribute('aria-label','Zmień region')", "p.setAttribute('aria-label','Change region')", REQ),
+    # lift counts on the resort card
+    ("LF=[['gondola','gondole','gondoli'],['krzesło','krzesła','krzeseł'],['orczyk','orczyki','orczyków']]", "LF=[['gondola','gondolas','gondolas'],['chairlift','chairlifts','chairlifts'],['drag lift','drag lifts','drag lifts']]", REQ),
     ('Dane: <a', 'Data: <a', REQ),
     (', lawiny: <a', ', avalanches: <a', REQ),
     # countries: card / list names and map labels
