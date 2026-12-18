@@ -9,7 +9,8 @@ made to the Alpine page reaches this page on the next deploy. Each swap must mat
 if the Alpine page changes in a way that breaks a swap, the script stops and names the swap.
 
 Region assets in regions/pcs/:
-  resorts.txt    name|country|region|lat|lon|summit m|blue|red|black piste km (from OpenSkiMap / OpenStreetMap, ODbL)
+  resorts.txt    name|country|region|lat|lon|summit m|blue|red|black piste km|gondolas.chairlifts.drag lifts
+                 (piste km and lifts from OpenSkiMap / OpenStreetMap, ODbL; lifts via tools/lift_counts.py)
   heightmap.png  terrain, lon 12–23 E, lat 51.2–48.3 N (Web Mercator), 8-bit, sqrt-encoded up to 2700 m
                  (AWS Terrain Tiles / Mapzen terrarium, zoom 8)
   world.svg      country outlines (Natural Earth 1:10m) projected like the map, plus country names
@@ -85,7 +86,7 @@ def main(src, dst):
     swap("estimated:'szacunek GeoSphere'", "estimated:'szacunek z pomiaru'")
     swap_re(r'<div id="src">Dane: .*?</div>',
             '<div id="src">Dane: <a href="https://opendata.chmi.cz">ČHMÚ</a>, <a href="https://opendata.shmu.sk">SHMÚ</a> (CC BY 4.0), '
-            '<a href="https://open-meteo.com/">Open-Meteo</a>, <a href="https://openskimap.org">OpenSkiMap</a>, lawiny: <a href="https://www.avalanches.org">EAWS</a></div>')
+            '<a href="https://open-meteo.com/">Open-Meteo</a>, <a href="https://openskimap.org">OpenSkiMap</a> (© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>), lawiny: <a href="https://www.avalanches.org">EAWS</a></div>')
     swap('<button data-z="0">całe Alpy</button>', '<button data-z="0">cały region</button>')
 
     # region switcher: this page is the active one

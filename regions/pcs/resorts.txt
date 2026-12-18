@@ -1,153 +1,153 @@
-Jasná – Chopok|SK|Bańska Bystrzyca|48.95|19.59|2003|27.9|14.4|5.0
-Klínovec|CZ|Karlowe Wary|50.4|12.95|1240|13.5|9.0|1.1
-Špindlerův Mlýn|CZ|Hradec Králové|50.73|15.58|1233|9.3|7.9|1.1
-Zieleniec|PL|Dolny Śląsk|50.33|16.39|1015|14.3|6.5|0.3
-Szczyrk SMR|PL|Śląsk|49.69|19.0|1207|12.5|4.5|1.4
-Janské Lázně|CZ|Hradec Králové|50.64|15.76|1264|8.0|8.4|0.7
-Białka Tatrzańska – Kotelnica|PL|Małopolska|49.38|20.09|942|14.2|3.4|0.0
-Tatranská Lomnica|SK|Preszów|49.18|20.25|2182|6.1|5.6|1.2
-Pec pod Sněžkou|CZ|Hradec Králové|50.68|15.73|1210|6.0|6.3|0.5
-Vrátna|SK|Żylina|49.21|19.04|1529|2.3|4.9|5.0
-Veľká Rača|SK|Żylina|49.41|18.94|1044|6.5|5.0|1.1
-Pilsko – Korbielów|PL|Śląsk|49.55|19.33|1433|4.1|6.8|0.0
-Lysá (Ski Lysá)|SK|Preszów|49.16|21.13|1068|1.7|6.1|2.9
-Plešivec|CZ|Karlowe Wary|50.35|12.83|1012|9.0|1.0|0.9
-Svatý Petr|CZ|Hradec Králové|50.72|15.61|1196|2.8|7.3|1.0
-Czarna Góra|PL|Dolny Śląsk|50.25|16.82|1160|3.6|5.8|0.5
-Herlíkovice|CZ|Hradec Králové|50.66|15.6|1005|5.4|2.8|1.7
-Kasprowy Wierch|PL|Małopolska|49.24|19.98|1958|3.6|0.0|6.4
-Szrenica|PL|Dolny Śląsk|50.81|15.51|1306|1.7|6.3|1.4
-Szczyrk COS|PL|Śląsk|49.7|19.02|1244|4.8|2.9|2.9
-Jizerky|CZ|Liberec|50.76|15.27|807|7.1|3.0|0.4
-Dwie Doliny Wierchomla|PL|Małopolska|49.42|20.84|987|6.7|2.9|0.0
-Malinô Brdo|SK|Żylina|49.05|19.26|1206|2.0|6.7|1.1
-Kubínská hola|SK|Żylina|49.26|19.26|1390|3.8|4.6|1.0
-Rokytnice nad Jizerou|CZ|Liberec|50.75|15.49|1308|4.6|3.7|1.0
-Ještěd|CZ|Liberec|50.73|15.0|924|2.3|6.3|0.6
-Donovaly|SK|Bańska Bystrzyca|48.88|19.23|1356|4.2|4.1|0.3
-Dolní Morava|CZ|Pardubice|50.14|16.82|1232|5.6|3.0|0.6
-Martinské hole|SK|Żylina|49.09|18.83|1452|3.1|4.6|0.0
-Jaworzyna Krynicka|PL|Małopolska|49.42|20.91|1108|2.9|4.8|0.9
-Šachtičky|SK|Bańska Bystrzyca|48.8|19.15|1102|4.2|2.2|1.4
-Králičák|CZ|Ołomuniec|50.17|16.9|863|4.4|3.4|0.7
-Buková hora|CZ|Ołomuniec|50.01|16.71|955|4.9|2.7|0.0
-Orava Snow|SK|Żylina|49.38|19.18|945|4.2|2.0|0.4
-Zadní Telnice|CZ|Ujście|50.73|13.92|795|5.1|1.5|0.5
-Słotwiny Arena|PL|Małopolska|49.43|20.93|861|3.8|1.7|0.0
-Štrbské Pleso|SK|Preszów|49.13|20.05|1822|2.9|4.4|0.0
-Karpacz|PL|Dolny Śląsk|50.76|15.72|1350|4.7|1.4|0.9
-Telgárt|SK|Bańska Bystrzyca|48.85|20.21|1308|1.8|1.2|1.6
-Bachledova dolina|SK|Preszów|49.28|20.31|1151|2.6|3.4|0.7
-Paseky nad Jizerou|CZ|Liberec|50.72|15.39|859|4.4|3.1|0.0
-Špičák|CZ|Pilzno|49.17|13.22|1200|3.8|2.9|0.8
-Lipno|CZ|Czechy Płd.|48.65|14.24|899|4.4|1.8|0.0
-Bouřňák|CZ|Ujście|50.69|13.72|870|2.9|3.1|0.8
-Ramzová|CZ|Ołomuniec|50.18|17.08|1328|1.4|4.4|1.0
-Deštné v Orlických horách|CZ|Hradec Králové|50.3|16.36|872|4.0|0.8|1.1
-Kohútka|CZ|Zlin|49.3|18.23|939|1.9|4.0|0.6
-Tanvaldský Špičák|CZ|Liberec|50.76|15.28|807|4.0|2.1|0.4
-Karlov|CZ|Morawy|50.02|17.29|849|3.6|2.8|0.0
-Kouty|CZ|Ołomuniec|50.08|17.14|1093|2.5|3.6|0.0
-Harrachov|CZ|Liberec|50.76|15.44|1021|3.4|2.1|1.0
-Zuberec|SK|Żylina|49.26|19.6|976|2.9|2.0|0.0
-Malá Úpa|CZ|Hradec Králové|50.74|15.82|1241|3.3|2.2|0.0
-Valčianska dolina|SK|Żylina|49.01|18.8|825|1.1|3.6|0.0
-Makov|SK|Żylina|49.34|18.48|945|0.4|4.3|0.0
+Jasná – Chopok|SK|Bańska Bystrzyca|48.95|19.59|2003|27.9|14.4|5.0|6.8.6
+Klínovec|CZ|Karlowe Wary|50.4|12.95|1240|13.5|9.0|1.1|0.5.7
+Špindlerův Mlýn|CZ|Hradec Králové|50.73|15.58|1233|9.3|7.9|1.1|0.3.6
+Zieleniec|PL|Dolny Śląsk|50.33|16.39|1015|14.3|6.5|0.3|1.6.19
+Szczyrk SMR|PL|Śląsk|49.69|19.0|1207|12.5|4.5|1.4|1.3.5
+Janské Lázně|CZ|Hradec Králové|50.64|15.76|1264|8.0|8.4|0.7|1.2.11
+Białka Tatrzańska – Kotelnica|PL|Małopolska|49.38|20.09|942|14.2|3.4|0.0|0.9.9
+Tatranská Lomnica|SK|Preszów|49.18|20.25|2182|6.1|5.6|1.2|3.4.2
+Pec pod Sněžkou|CZ|Hradec Králové|50.68|15.73|1210|6.0|6.3|0.5|0.2.11
+Vrátna|SK|Żylina|49.21|19.04|1529|2.3|4.9|5.0|1.1.10
+Veľká Rača|SK|Żylina|49.41|18.94|1044|6.5|5.0|1.1|1.2.3
+Pilsko – Korbielów|PL|Śląsk|49.55|19.33|1433|4.1|6.8|0.0|0.3.3
+Lysá (Ski Lysá)|SK|Preszów|49.16|21.13|1068|1.7|6.1|2.9|0.1.4
+Plešivec|CZ|Karlowe Wary|50.35|12.83|1012|9.0|1.0|0.9|0.3.1
+Svatý Petr|CZ|Hradec Králové|50.72|15.61|1196|2.8|7.3|1.0|0.3.2
+Czarna Góra|PL|Dolny Śląsk|50.25|16.82|1160|3.6|5.8|0.5|0.3.6
+Herlíkovice|CZ|Hradec Králové|50.66|15.6|1005|5.4|2.8|1.7|1.2.5
+Kasprowy Wierch|PL|Małopolska|49.24|19.98|1958|3.6|0.0|6.4|2.2.1
+Szrenica|PL|Dolny Śląsk|50.81|15.51|1306|1.7|6.3|1.4|0.3.4
+Szczyrk COS|PL|Śląsk|49.7|19.02|1244|4.8|2.9|2.9|0.3.4
+Jizerky|CZ|Liberec|50.76|15.27|807|7.1|3.0|0.4|0.2.15
+Dwie Doliny Wierchomla|PL|Małopolska|49.42|20.84|987|6.7|2.9|0.0|0.2.8
+Malinô Brdo|SK|Żylina|49.05|19.26|1206|2.0|6.7|1.1|1.1.4
+Kubínská hola|SK|Żylina|49.26|19.26|1390|3.8|4.6|1.0|0.2.3
+Rokytnice nad Jizerou|CZ|Liberec|50.75|15.49|1308|4.6|3.7|1.0|0.2.6
+Ještěd|CZ|Liberec|50.73|15.0|924|2.3|6.3|0.6|0.4.3
+Donovaly|SK|Bańska Bystrzyca|48.88|19.23|1356|4.2|4.1|0.3|1.1.12
+Dolní Morava|CZ|Pardubice|50.14|16.82|1232|5.6|3.0|0.6|0.2.4
+Martinské hole|SK|Żylina|49.09|18.83|1452|3.1|4.6|0.0|0.1.5
+Jaworzyna Krynicka|PL|Małopolska|49.42|20.91|1108|2.9|4.8|0.9|1.4.4
+Šachtičky|SK|Bańska Bystrzyca|48.8|19.15|1102|4.2|2.2|1.4|0.0.3
+Králičák|CZ|Ołomuniec|50.17|16.9|863|4.4|3.4|0.7|0.2.2
+Buková hora|CZ|Ołomuniec|50.01|16.71|955|4.9|2.7|0.0|0.2.2
+Orava Snow|SK|Żylina|49.38|19.18|945|4.2|2.0|0.4|0.2.2
+Zadní Telnice|CZ|Ujście|50.73|13.92|795|5.1|1.5|0.5|0.1.5
+Słotwiny Arena|PL|Małopolska|49.43|20.93|861|3.8|1.7|0.0|0.2.0
+Štrbské Pleso|SK|Preszów|49.13|20.05|1822|2.9|4.4|0.0|0.4.2
+Karpacz|PL|Dolny Śląsk|50.76|15.72|1350|4.7|1.4|0.9|1.1.4
+Telgárt|SK|Bańska Bystrzyca|48.85|20.21|1308|1.8|1.2|1.6|0.0.7
+Bachledova dolina|SK|Preszów|49.28|20.31|1151|2.6|3.4|0.7|1.1.4
+Paseky nad Jizerou|CZ|Liberec|50.72|15.39|859|4.4|3.1|0.0|0.2.3
+Špičák|CZ|Pilzno|49.17|13.22|1200|3.8|2.9|0.8|0.1.6
+Lipno|CZ|Czechy Płd.|48.65|14.24|899|4.4|1.8|0.0|0.4.0
+Bouřňák|CZ|Ujście|50.69|13.72|870|2.9|3.1|0.8|0.0.5
+Ramzová|CZ|Ołomuniec|50.18|17.08|1328|1.4|4.4|1.0|0.2.1
+Deštné v Orlických horách|CZ|Hradec Králové|50.3|16.36|872|4.0|0.8|1.1|0.2.3
+Kohútka|CZ|Zlin|49.3|18.23|939|1.9|4.0|0.6|0.1.7
+Tanvaldský Špičák|CZ|Liberec|50.76|15.28|807|4.0|2.1|0.4|0.2.4
+Karlov|CZ|Morawy|50.02|17.29|849|3.6|2.8|0.0|0.3.2
+Kouty|CZ|Ołomuniec|50.08|17.14|1093|2.5|3.6|0.0|0.1.4
+Harrachov|CZ|Liberec|50.76|15.44|1021|3.4|2.1|1.0|0.2.5
+Zuberec|SK|Żylina|49.26|19.6|976|2.9|2.0|0.0|0.0.3
+Malá Úpa|CZ|Hradec Králové|50.74|15.82|1241|3.3|2.2|0.0|0.0.8
+Valčianska dolina|SK|Żylina|49.01|18.8|825|1.1|3.6|0.0|0.1.5
+Makov|SK|Żylina|49.34|18.48|945|0.4|4.3|0.0|0.0.2
 Erika|SK|Koszyce|48.78|20.98|1204
-Černý Důl|CZ|Hradec Králové|50.64|15.7|892|1.7|3.2|0.0
-Zwardoń|PL|Śląsk|49.51|19.0|953|2.7|2.0|0.0
-Liptovská Teplička|SK|Preszów|48.96|20.07|1255|1.6|3.3|0.0
-Bílá|CZ|Morawy|49.44|18.46|767|2.1|2.3|0.0
-Czantoria|PL|Śląsk|49.69|18.83|851|2.9|2.1|0.0
-Kozinec|SK|Żylina|49.29|19.19|995|1.8|2.7|0.7
-Říčky|CZ|Hradec Králové|50.23|16.46|986|2.4|1.3|0.9
-Cieńków|PL|Śląsk|49.63|18.93|720|3.3|2.1|0.0
-Tylicz|PL|Małopolska|49.38|21.0|711|4.4|0.3|0.0
-Podkonice|SK|Bańska Bystrzyca|48.81|19.24|976|2.4|2.4|0.0
-Tylicz – Master-Ski|PL|Małopolska|49.39|21.03|680|3.7|1.6|0.0
-Čierny Balog|SK|Bańska Bystrzyca|48.74|19.63|808|0.0|5.0|0.0
-Šachty|CZ|Liberec|50.7|15.4|707|2.5|2.1|0.0
-Žacléř|CZ|Hradec Králové|50.65|15.9|810|3.1|0.4|0.4
-Jurgów|PL|Małopolska|49.31|20.16|1023|2.1|0.8|1.0
-Oravice|SK|Żylina|49.3|19.75|1014|3.3|1.0|0.0
-Benecko|CZ|Liberec|50.66|15.55|853|2.0|1.2|0.8
-Severní svahy|CZ|Ołomuniec|50.12|17.16|1159|2.8|1.3|0.0
-Boží Dar|CZ|Karlowe Wary|50.4|12.94|1100|2.5|1.1|0.0
-Jasenská dolina|SK|Żylina|49.01|19.01|746|2.0|2.1|0.0
-Praděd – Figura|CZ|Morawy|50.07|17.24|1441|1.5|2.0|0.7
-Javorinka|SK|Żylina|48.95|18.53|968|2.5|1.3|0.8
-Skalanka|PL|Śląsk|49.49|18.97|854|3.0|0.6|0.0
-Roháče – Spálená|SK|Żylina|49.23|19.71|1496|0.3|3.7|0.3
-Vranča|CZ|Zlin|49.33|18.19|634|1.9|1.8|0.6
-Kamenec|CZ|Liberec|50.7|15.42|680|0.9|2.3|0.4
-Novako (Boží Dar)|CZ|Karlowe Wary|50.36|12.91|932|1.5|1.6|0.8
-Małe Ciche|PL|Małopolska|49.3|20.09|1090|3.9|0.0|0.0
-Grůň|CZ|Morawy|49.49|18.47|845|1.6|1.8|0.0
-Strednica|SK|Preszów|49.27|20.23|1080|3.2|1.1|0.0
-Soszów|PL|Śląsk|49.64|18.81|877|3.1|0.8|0.2
-Čertov|SK|Trenczyn|49.28|18.23|858|0.5|3.4|0.2
-Fačkovské sedlo|SK|Trenczyn|48.96|18.61|1071|1.4|1.7|1.3
-Dubovica|SK|Preszów|49.11|20.94|782|0.4|3.7|0.0
-Kunčice|CZ|Ołomuniec|50.19|16.94|750|2.5|1.3|0.0
-Laskowa-Kamionna|PL|Małopolska|49.78|20.41|761|2.1|1.4|0.4
-Železná Ruda – Belveder|CZ|Pilzno|49.14|13.24|906|1.6|2.1|0.0
-Mojtín|SK|Trenczyn|48.98|18.42|748|2.0|2.3|0.0
-Javorový Vrch|CZ|Morawy|49.63|18.64|945|0.9|2.1|0.0
-Bublava|CZ|Karlowe Wary|50.37|12.51|802|1.4|1.4|0.4
-Kyčerka|CZ|Zlin|49.35|18.29|710|1.7|1.3|0.0
-Stożek|PL|Śląsk|49.6|18.83|934|1.7|0.8|0.8
-Świeradów-Zdrój|PL|Dolny Śląsk|50.91|15.32|1053|0.2|2.4|0.0
-Kluszkowce|PL|Małopolska|49.46|20.32|760|0.0|2.6|0.0
-Jugów|PL|Dolny Śląsk|50.65|16.52|893|1.9|0.7|0.6
-Severka|CZ|Morawy|49.52|18.71|955|0.8|1.1|0.0
-Vítkovice – Aldrov|CZ|Liberec|50.68|15.52|768|0.8|1.3|0.5
-Ždiar|SK|Preszów|49.27|20.32|1134|2.2|0.2|0.8
-U Čápa|CZ|Liberec|50.74|15.35|795|2.9|0.0|0.0
-Oravská Polhora|SK|Żylina|49.52|19.43|840|0.2|1.9|0.2
-Polomka|SK|Bańska Bystrzyca|48.84|19.87|907|0.0|3.0|0.0
-Mladé Buky|CZ|Hradec Králové|50.6|15.85|586|2.2|0.5|0.0
-Stok|PL|Śląsk|49.66|18.82|670|1.3|1.2|0.0
-Kiczera|PL|Podkarpacie|49.5|21.93|631|2.3|1.2|0.0
-Kněžický|CZ|Hradec Králové|50.64|15.6|709|0.9|2.4|0.0
-Szczyrk – Beskid Sport Arena|PL|Śląsk|49.72|19.0|835|1.2|0.9|0.8
-Wańkowa|PL|Podkarpacie|49.5|22.47|617|2.8|0.0|0.0
-Mýto pod Ďumbierom|SK|Bańska Bystrzyca|48.84|19.62|888|0.4|3.0|0.0
-Nowa Osada|PL|Śląsk|49.64|18.89|680|2.6|0.9|0.0
-Gugeľ|SK|Koszyce|48.85|20.4|991|1.4|1.2|0.7
-Opalisko|SK|Żylina|49.04|19.64|957|1.0|2.3|0.0
-Koziniec|PL|Małopolska|49.37|20.13|896|2.1|0.6|0.0
-Harenda|PL|Małopolska|49.32|19.98|963|1.3|0.6|0.6
-Soláň|CZ|Zlin|49.4|18.25|856|1.5|1.1|0.7
-Vitanová|SK|Żylina|49.34|19.73|952|1.8|1.2|0.0
-Racibor|SK|Żylina|49.25|19.33|747|0.5|2.3|0.0
-Větrný vrch|CZ|Pardubice|50.13|16.79|806|1.5|0.0|0.0
-Rusiń-Ski|PL|Małopolska|49.36|20.1|944|2.5|0.0|0.0
-Čertovica|SK|Bańska Bystrzyca|48.9|19.74|1419|0.6|1.8|0.6
-Słotwiny Ski|PL|Małopolska|49.43|20.93|876|0.4|2.4|0.0
-Nové Hutě|CZ|Czechy Płd.|49.03|13.64|1146|2.4|0.5|0.0
-Krahule|SK|Bańska Bystrzyca|48.73|18.95|1056|1.0|0.9|0.0
-Kasina Wielka|PL|Małopolska|49.72|20.16|863|1.2|0.8|0.5
-Krynica – Henryk|PL|Małopolska|49.42|20.95|811|2.1|0.0|0.0
-Polana Szymoszkowa|PL|Małopolska|49.3|19.92|1128|1.0|0.9|0.0
-Chopok juh – Bačova roveň|SK|Żylina|48.93|19.75|1353|0.1|1.2|1.2
-Litmanová|SK|Preszów|49.38|20.62|912|0.4|2.0|0.0
-Kalnica|PL|Podkarpacie|49.2|22.41|703|1.7|0.0|0.0
-Lopušná Dolina|SK|Preszów|49.04|20.16|924|0.3|1.5|0.0
-Ski Tále|SK|Bańska Bystrzyca|48.87|19.59|863|0.2|1.5|0.4
-Dvoračky|CZ|Liberec|50.75|15.51|1124|1.8|0.0|0.0
-Přemyslov|CZ|Ołomuniec|50.1|17.06|939|1.8|0.4|0.3
-Czarny Groń|PL|Małopolska|49.77|19.39|800|0.7|0.9|0.0
-Špindlerův Mlýn – Labská|CZ|Hradec Králové|50.72|15.58|1035|0.0|1.5|0.0
-Strachan|SK|Preszów|49.28|20.23|1128|2.0|0.0|0.0
-Hruštín|SK|Żylina|49.29|19.25|1141|0.3|1.7|0.0
-Góra Żar|PL|Śląsk|49.78|19.22|757|0.3|1.7|0.0
-Skalka|SK|Bańska Bystrzyca|48.74|18.99|1228|0.2|2.3|0.0
-Velká Úpa|CZ|Hradec Králové|50.7|15.77|1071|0.3|2.1|0.0
-Pancíř|CZ|Pilzno|49.17|13.24|1095|1.9|0.0|0.0
-Studničky|SK|Preszów|48.92|20.26|1001|0.2|0.5|1.0
-Orlické Záhoří|CZ|Hradec Králové|50.28|16.44|1022|0.0|1.6|0.0
-Kobyla|CZ|Czechy Płd.|49.06|13.63|1104|0.8|1.2|0.0
-Makov – Kasárne|SK|Żylina|49.33|18.38|1062|0.4|1.0|0.3
-Czarna Góra (Grapa)|PL|Małopolska|49.39|20.12|893|1.6|0.9|0.0
-Suche|PL|Małopolska|49.33|19.98|924|0.0|2.0|0.0
-Tobołów|PL|Małopolska|49.58|20.08|965|0.0|1.4|0.0
+Černý Důl|CZ|Hradec Králové|50.64|15.7|892|1.7|3.2|0.0|0.2.1
+Zwardoń|PL|Śląsk|49.51|19.0|953|2.7|2.0|0.0|0.1.2
+Liptovská Teplička|SK|Preszów|48.96|20.07|1255|1.6|3.3|0.0|0.0.4
+Bílá|CZ|Morawy|49.44|18.46|767|2.1|2.3|0.0|0.1.3
+Czantoria|PL|Śląsk|49.69|18.83|851|2.9|2.1|0.0|0.1.4
+Kozinec|SK|Żylina|49.29|19.19|995|1.8|2.7|0.7|0.0.3
+Říčky|CZ|Hradec Králové|50.23|16.46|986|2.4|1.3|0.9|0.1.2
+Cieńków|PL|Śląsk|49.63|18.93|720|3.3|2.1|0.0|0.1.4
+Tylicz|PL|Małopolska|49.38|21.0|711|4.4|0.3|0.0|0.2.2
+Podkonice|SK|Bańska Bystrzyca|48.81|19.24|976|2.4|2.4|0.0|0.0.1
+Tylicz – Master-Ski|PL|Małopolska|49.39|21.03|680|3.7|1.6|0.0|0.1.3
+Čierny Balog|SK|Bańska Bystrzyca|48.74|19.63|808|0.0|5.0|0.0|0.0.3
+Šachty|CZ|Liberec|50.7|15.4|707|2.5|2.1|0.0|0.0.5
+Žacléř|CZ|Hradec Králové|50.65|15.9|810|3.1|0.4|0.4|0.0.3
+Jurgów|PL|Małopolska|49.31|20.16|1023|2.1|0.8|1.0|0.2.4
+Oravice|SK|Żylina|49.3|19.75|1014|3.3|1.0|0.0|0.1.1
+Benecko|CZ|Liberec|50.66|15.55|853|2.0|1.2|0.8|0.1.8
+Severní svahy|CZ|Ołomuniec|50.12|17.16|1159|2.8|1.3|0.0|0.1.4
+Boží Dar|CZ|Karlowe Wary|50.4|12.94|1100|2.5|1.1|0.0|0.0.2
+Jasenská dolina|SK|Żylina|49.01|19.01|746|2.0|2.1|0.0|0.1.5
+Praděd – Figura|CZ|Morawy|50.07|17.24|1441|1.5|2.0|0.7|0.0.5
+Javorinka|SK|Żylina|48.95|18.53|968|2.5|1.3|0.8|0.0.5
+Skalanka|PL|Śląsk|49.49|18.97|854|3.0|0.6|0.0|0.0.7
+Roháče – Spálená|SK|Żylina|49.23|19.71|1496|0.3|3.7|0.3|0.2.3
+Vranča|CZ|Zlin|49.33|18.19|634|1.9|1.8|0.6|0.0.2
+Kamenec|CZ|Liberec|50.7|15.42|680|0.9|2.3|0.4|0.0.2
+Novako (Boží Dar)|CZ|Karlowe Wary|50.36|12.91|932|1.5|1.6|0.8|0.0.4
+Małe Ciche|PL|Małopolska|49.3|20.09|1090|3.9|0.0|0.0|0.2.3
+Grůň|CZ|Morawy|49.49|18.47|845|1.6|1.8|0.0|0.1.3
+Strednica|SK|Preszów|49.27|20.23|1080|3.2|1.1|0.0|0.1.6
+Soszów|PL|Śląsk|49.64|18.81|877|3.1|0.8|0.2|0.1.4
+Čertov|SK|Trenczyn|49.28|18.23|858|0.5|3.4|0.2|0.0.6
+Fačkovské sedlo|SK|Trenczyn|48.96|18.61|1071|1.4|1.7|1.3|0.0.4
+Dubovica|SK|Preszów|49.11|20.94|782|0.4|3.7|0.0|0.0.2
+Kunčice|CZ|Ołomuniec|50.19|16.94|750|2.5|1.3|0.0|0.1.2
+Laskowa-Kamionna|PL|Małopolska|49.78|20.41|761|2.1|1.4|0.4|0.1.3
+Železná Ruda – Belveder|CZ|Pilzno|49.14|13.24|906|1.6|2.1|0.0|0.0.5
+Mojtín|SK|Trenczyn|48.98|18.42|748|2.0|2.3|0.0|0.0.2
+Javorový Vrch|CZ|Morawy|49.63|18.64|945|0.9|2.1|0.0|0.1.2
+Bublava|CZ|Karlowe Wary|50.37|12.51|802|1.4|1.4|0.4|0.1.5
+Kyčerka|CZ|Zlin|49.35|18.29|710|1.7|1.3|0.0|0.0.7
+Stożek|PL|Śląsk|49.6|18.83|934|1.7|0.8|0.8|0.1.1
+Świeradów-Zdrój|PL|Dolny Śląsk|50.91|15.32|1053|0.2|2.4|0.0|1.0.2
+Kluszkowce|PL|Małopolska|49.46|20.32|760|0.0|2.6|0.0|0.3.4
+Jugów|PL|Dolny Śląsk|50.65|16.52|893|1.9|0.7|0.6|0.0.2
+Severka|CZ|Morawy|49.52|18.71|955|0.8|1.1|0.0|0.1.3
+Vítkovice – Aldrov|CZ|Liberec|50.68|15.52|768|0.8|1.3|0.5|0.1.1
+Ždiar|SK|Preszów|49.27|20.32|1134|2.2|0.2|0.8|0.1.5
+U Čápa|CZ|Liberec|50.74|15.35|795|2.9|0.0|0.0|0.0.3
+Oravská Polhora|SK|Żylina|49.52|19.43|840|0.2|1.9|0.2|0.0.2
+Polomka|SK|Bańska Bystrzyca|48.84|19.87|907|0.0|3.0|0.0|0.0.2
+Mladé Buky|CZ|Hradec Králové|50.6|15.85|586|2.2|0.5|0.0|0.2.3
+Stok|PL|Śląsk|49.66|18.82|670|1.3|1.2|0.0|0.1.1
+Kiczera|PL|Podkarpacie|49.5|21.93|631|2.3|1.2|0.0|0.1.2
+Kněžický|CZ|Hradec Králové|50.64|15.6|709|0.9|2.4|0.0|0.2.2
+Szczyrk – Beskid Sport Arena|PL|Śląsk|49.72|19.0|835|1.2|0.9|0.8|0.1.2
+Wańkowa|PL|Podkarpacie|49.5|22.47|617|2.8|0.0|0.0|0.1.1
+Mýto pod Ďumbierom|SK|Bańska Bystrzyca|48.84|19.62|888|0.4|3.0|0.0|0.1.3
+Nowa Osada|PL|Śląsk|49.64|18.89|680|2.6|0.9|0.0|0.1.2
+Gugeľ|SK|Koszyce|48.85|20.4|991|1.4|1.2|0.7|0.0.3
+Opalisko|SK|Żylina|49.04|19.64|957|1.0|2.3|0.0|0.1.4
+Koziniec|PL|Małopolska|49.37|20.13|896|2.1|0.6|0.0|0.1.3
+Harenda|PL|Małopolska|49.32|19.98|963|1.3|0.6|0.6|0.1.3
+Soláň|CZ|Zlin|49.4|18.25|856|1.5|1.1|0.7|0.0.4
+Vitanová|SK|Żylina|49.34|19.73|952|1.8|1.2|0.0|0.1.1
+Racibor|SK|Żylina|49.25|19.33|747|0.5|2.3|0.0|0.1.0
+Větrný vrch|CZ|Pardubice|50.13|16.79|806|1.5|0.0|0.0|0.0.2
+Rusiń-Ski|PL|Małopolska|49.36|20.1|944|2.5|0.0|0.0|0.2.3
+Čertovica|SK|Bańska Bystrzyca|48.9|19.74|1419|0.6|1.8|0.6|0.0.3
+Słotwiny Ski|PL|Małopolska|49.43|20.93|876|0.4|2.4|0.0|0.1.3
+Nové Hutě|CZ|Czechy Płd.|49.03|13.64|1146|2.4|0.5|0.0|0.0.5
+Krahule|SK|Bańska Bystrzyca|48.73|18.95|1056|1.0|0.9|0.0|0.1.3
+Kasina Wielka|PL|Małopolska|49.72|20.16|863|1.2|0.8|0.5|0.1.1
+Krynica – Henryk|PL|Małopolska|49.42|20.95|811|2.1|0.0|0.0|0.2.1
+Polana Szymoszkowa|PL|Małopolska|49.3|19.92|1128|1.0|0.9|0.0|0.2.1
+Chopok juh – Bačova roveň|SK|Żylina|48.93|19.75|1353|0.1|1.2|1.2|0.0.3
+Litmanová|SK|Preszów|49.38|20.62|912|0.4|2.0|0.0|0.0.4
+Kalnica|PL|Podkarpacie|49.2|22.41|703|1.7|0.0|0.0|0.0.1
+Lopušná Dolina|SK|Preszów|49.04|20.16|924|0.3|1.5|0.0|0.0.3
+Ski Tále|SK|Bańska Bystrzyca|48.87|19.59|863|0.2|1.5|0.4|0.0.6
+Dvoračky|CZ|Liberec|50.75|15.51|1124|1.8|0.0|0.0|0.0.1
+Přemyslov|CZ|Ołomuniec|50.1|17.06|939|1.8|0.4|0.3|0.1.2
+Czarny Groń|PL|Małopolska|49.77|19.39|800|0.7|0.9|0.0|0.2.1
+Špindlerův Mlýn – Labská|CZ|Hradec Králové|50.72|15.58|1035|0.0|1.5|0.0|0.1.0
+Strachan|SK|Preszów|49.28|20.23|1128|2.0|0.0|0.0|0.1.1
+Hruštín|SK|Żylina|49.29|19.25|1141|0.3|1.7|0.0|0.0.3
+Góra Żar|PL|Śląsk|49.78|19.22|757|0.3|1.7|0.0|1.0.2
+Skalka|SK|Bańska Bystrzyca|48.74|18.99|1228|0.2|2.3|0.0|0.1.1
+Velká Úpa|CZ|Hradec Králové|50.7|15.77|1071|0.3|2.1|0.0|0.1.3
+Pancíř|CZ|Pilzno|49.17|13.24|1095|1.9|0.0|0.0|0.2.0
+Studničky|SK|Preszów|48.92|20.26|1001|0.2|0.5|1.0|0.0.3
+Orlické Záhoří|CZ|Hradec Králové|50.28|16.44|1022|0.0|1.6|0.0|0.1.0
+Kobyla|CZ|Czechy Płd.|49.06|13.63|1104|0.8|1.2|0.0|0.1.2
+Makov – Kasárne|SK|Żylina|49.33|18.38|1062|0.4|1.0|0.3|0.0.5
+Czarna Góra (Grapa)|PL|Małopolska|49.39|20.12|893|1.6|0.9|0.0|0.1.2
+Suche|PL|Małopolska|49.33|19.98|924|0.0|2.0|0.0|0.1.1
+Tobołów|PL|Małopolska|49.58|20.08|965|0.0|1.4|0.0|0.1.2
