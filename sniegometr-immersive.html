@@ -467,7 +467,7 @@ body.nor .p3:not(.st),body.nor #lab,body.nor circle.dot,body.nost .p3.st{display
  .hero+div{margin-top:calc(var(--s)*128)}
  h2.b{margin-top:calc(var(--s)*40)}
 }
-.lfc{display:flex;flex-wrap:wrap;gap:2px 10px;margin-top:14px}.lfc b{font-weight:700}.lfc i{font-style:normal;color:rgba(255,255,255,.45)}
+.card .hn{min-width:0}.card .hn h3:has(+.lfc){margin-bottom:6px}.card .hn .lfc{margin:0 0 26px}.card .hd{align-items:flex-start}@media(max-width:900px){.card .lfc{font-size:14px;line-height:20px;gap:2px 8px}}.lfc{display:flex;flex-wrap:wrap;gap:2px 10px;margin-top:14px}.lfc b{font-weight:700}.lfc i{font-style:normal;color:rgba(255,255,255,.45)}
 .cn,.lab .nm{font-weight:400}h2{font-weight:500}
 </style></head><body class="loading">
 <div class="page">
@@ -749,8 +749,8 @@ function avaRow(r){const a=(r.av||[]).filter(x=>x.v!=null);if(!a.length)return''
  const t=a[0],n=a[1];return `<dt>Zagrożenie lawinowe <i>(${t.lab})</i></dt><dd>${b(t)}${t.v>0?AVL[t.v]:'brak komunikatu'}</dd>${n&&n.v!==t.v&&n.v>0?`<dt>Zagrożenie lawinowe <i>(${n.lab})</i></dt><dd>${b(n)}${AVL[n.v]}</dd>`:''}`}
 const PLF=(n,f)=>n===1?f[0]:n%10>=2&&n%10<=4&&(n%100<12||n%100>14)?f[1]:f[2],LF=[['gondola','gondole','gondoli'],['krzesło','krzesła','krzeseł'],['orczyk','orczyki','orczyków']];
 function liftsHtml(r){const n=r.lifts;if(!n||!(n[0]+n[1]+n[2]))return'';return `<div class="lfc">${n.map((v,i)=>v?`<span><b>${v}</b> ${PLF(v,LF[i])}</span>`:'').filter(Boolean).join('<i>·</i>')}</div>`}
-function resortHtml(r){return `${X_}<div class="cl"><div class="k2">${flag(r.cc)}${C[r.cc][0]}${r.region?' / '+esc(r.region):''}</div><div class="hd"><h3>${esc(r.name)}</h3>${pistes(r.pist)}</div><div class="big"><b>${fmt(r.s)} cm</b><span><em>świeżego śniegu w 24 h</em><small>${r.kind==='om'&&r.hr==='ch1'?'model MeteoSwiss ICON-CH1 (1 km)':KIND[r.kind]}</small></span></div>
-<dl>${avaRow(r)}<dt>${r.st?'Pokrywa na stacji <i>(pomiar)</i>':'Pokrywa na szczycie <i>(model)</i>'}</dt><dd>${r.depth==null?'–':Math.round(r.depth)+' cm'}</dd><dt>Temperatura <i>(model)</i></dt><dd>${r.temp==null?'–':fmt(r.temp)+' °C'}</dd><dt>Wysokość szczytu</dt><dd>${r.top} m</dd>${r.st?`<dt>Stacja ${Math.round(r.st.km)} km stąd</dt><dd>${Math.round(r.st.elevation)} m</dd>`:''}</dl>${liftsHtml(r)}</div>${forecast(r.fc)}`}
+function resortHtml(r){return `${X_}<div class="cl"><div class="k2">${flag(r.cc)}${C[r.cc][0]}${r.region?' / '+esc(r.region):''}</div><div class="hd"><div class="hn"><h3>${esc(r.name)}</h3>${liftsHtml(r)}</div>${pistes(r.pist)}</div><div class="big"><b>${fmt(r.s)} cm</b><span><em>świeżego śniegu w 24 h</em><small>${r.kind==='om'&&r.hr==='ch1'?'model MeteoSwiss ICON-CH1 (1 km)':KIND[r.kind]}</small></span></div>
+<dl>${avaRow(r)}<dt>${r.st?'Pokrywa na stacji <i>(pomiar)</i>':'Pokrywa na szczycie <i>(model)</i>'}</dt><dd>${r.depth==null?'–':Math.round(r.depth)+' cm'}</dd><dt>Temperatura <i>(model)</i></dt><dd>${r.temp==null?'–':fmt(r.temp)+' °C'}</dd><dt>Wysokość szczytu</dt><dd>${r.top} m</dd>${r.st?`<dt>Stacja ${Math.round(r.st.km)} km stąd</dt><dd>${Math.round(r.st.elevation)} m</dd>`:''}</dl></div>${forecast(r.fc)}`}
 function stationHtml(t){return `${X_}<div class="cl"><div class="k2">${flag(t.country)}${C[t.country]?C[t.country][0]:''}<span class="stb">stacja pomiarowa</span></div><h3>${esc(t.name)}</h3><div class="big"><b>${fmt(t.s)} cm</b><span><em>świeżego śniegu w 24 h</em><small>${KIND[t.new24_kind]}</small></span></div>
 <dl><dt>Pokrywa <i>(pomiar)</i></dt><dd>${t.depth_cm==null?'–':Math.round(t.depth_cm)+' cm'}</dd><dt>Wysokość</dt><dd>${t.elevation==null?'–':Math.round(t.elevation)+' m'}</dd><dt>Źródło</dt><dd>Stacja ${({slf:'SLF',geosphere:'GeoSphere',chmi:'ČHMÚ',shmu:'SHMÚ'})[t.source]||t.source}</dd></dl></div>`}
 function place(){const tg=$('#nm');if(!cur||pinned){tg.hidden=true;return}
