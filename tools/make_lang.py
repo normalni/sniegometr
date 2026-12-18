@@ -121,7 +121,7 @@ PHRASES = [
 
 # Polish exonyms of resort regions (third field of the resort table)
 REGIONS = {
-    'Bawaria': 'Bavaria', 'Berno': 'Bern', 'Górna Kraina': 'Upper Carniola', 'Karyntia': 'Carinthia', 'Lombardia': 'Lombardy',
+    'Bawaria': 'Bavaria', 'Górna Austria': 'Upper Austria', 'Berno': 'Bern', 'Górna Kraina': 'Upper Carniola', 'Karyntia': 'Carinthia', 'Lombardia': 'Lombardy',
     'Piemont': 'Piedmont', 'Styria': 'Styria', 'Trydent': 'Trentino', 'Tyrol Płd.': 'South Tyrol', 'Wenecja Euganejska': 'Veneto',
     'Bańska Bystrzyca': 'Banská Bystrica', 'Czechy Płd.': 'South Bohemia', 'Dolny Śląsk': 'Lower Silesia', 'Karlowe Wary': 'Karlovy Vary',
     'Koszyce': 'Košice', 'Małopolska': 'Lesser Poland', 'Morawy': 'Moravia', 'Ołomuniec': 'Olomouc', 'Pilzno': 'Plzeň',
