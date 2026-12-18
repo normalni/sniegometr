@@ -50,7 +50,8 @@ PHRASES = [
     # resort and station card
     ('aria-label="Zamknij"', 'aria-label="Close"', REQ),
     ("L=['niebieskie','czerwone','czarne']", "L=['blue','red','black']", REQ),
-    ('title="Trasy zjazdowe: ', 'title="Ski runs: ', REQ),
+    ('data-t="Trasy zjazdowe: ', 'data-t="Ski runs: ', REQ),
+    ("PTH=['Najwięcej tras niebieskich','Najwięcej tras czerwonych','Najwięcej tras czarnych']", "PTH=['Most blue runs','Most red runs','Most black runs']", REQ),
     ('aria-label="Trasy zjazdowe ', 'aria-label="Ski runs ', REQ),
     ("AVL=['','niskie','umiarkowane','znaczne','duże','bardzo duże']", "AVL=['','low','moderate','considerable','high','very high']", REQ),
     ('title="Stopień ${x.v}: ', 'title="Level ${x.v}: ', REQ),
