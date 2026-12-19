@@ -76,6 +76,7 @@ def main(src, dst):
             f'const c=toW((18.2-{LON0})*130,(MX({LAT0})-MX(49.3))*130);')
     swap(',tilt=1.0,az=2.28;', ',tilt=1.0,az=0.25;')
     swap('const OFS=.12,OFSY=.09,SPAN=8;', 'const OFS=.12,OFSY=.09,SPAN=12;')
+    swap('const MSPAN=6.2,MLON=8.9,MLAT=46.55,ML0=4.5,MA0=48.5;', f'const MSPAN=7,MLON=17.8,MLAT=50.1,ML0={LON0},MA0={LAT0};')
 
     # data: own file and browser cache; station sources and credits
     swap("fetch('data.json?t='", "fetch('data-pcs.json?t='")
