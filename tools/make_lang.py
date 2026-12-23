@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Build the English page from a Polish one (Alps or PL/CZ/SK, after make_region.py).
 
-    python3 tools/make_lang.py site/immersive.html site/immersive-en.html
-    python3 tools/make_lang.py site/immersive-pcs.html site/immersive-pcs-en.html
+    python3 tools/make_lang.py site/index.html site/en/index.html
+    python3 tools/make_lang.py site/pl-cz-sk/index.html site/en/pl-cz-sk/index.html
 
 Every phrase is replaced as an exact string. A phrase marked REQUIRED must be found, so a
 change to the Polish page that breaks the translation stops the deploy instead of shipping
@@ -161,15 +161,15 @@ def main(src, dst):
     s = s[:i] + '\n'.join(rows) + s[j:]
 
     # links: region switcher points to the English pages; language menu marks EN as current
-    s = re.sub(r'(<a (?:class="on" )?data-r="alps" href=")immersive\.html"', r'\1immersive-en.html"', s)
-    s = re.sub(r'(<a (?:class="on" )?data-r="pcs" href=")immersive-pcs\.html"', r'\1immersive-pcs-en.html"', s)
+    s = re.sub(r'(<a (?:class="on" )?data-r="alps" href=")/"', r'\1/en/"', s)
+    s = re.sub(r'(<a (?:class="on" )?data-r="pcs" href=")/pl-cz-sk/"', r'\1/en/pl-cz-sk/"', s)
     s, n = re.subn(r'<nav id="lang" aria-label="Język / Language"><a class="on" href="([^"]+)" hreflang="pl" lang="pl" aria-current="page">PL</a><a href="([^"]+)" hreflang="en" lang="en">EN</a></nav>',
                    r'<nav id="lang" aria-label="Język / Language"><a href="\1" hreflang="pl" lang="pl">PL</a><a class="on" href="\2" hreflang="en" lang="en" aria-current="page">EN</a></nav>', s)
     if n != 1:
         sys.exit('make_lang: language menu not found')
 
     # page head: this page's own address (the PL/EN alternates stay as they are)
-    to_en = lambda m: m.group(1) + ('immersive-en.html' if m.group(2) == '' else m.group(2).replace('.html', '-en.html')) + '">'
+    to_en = lambda m: m.group(1) + 'en/' + m.group(2) + '">'
     for tag in (r'(<link rel="canonical" href="https://snowbuddy\.eu/)([^"]*)">', r'(<meta property="og:url" content="https://snowbuddy\.eu/)([^"]*)">'):
         s, n = re.subn(tag, to_en, s)
         if n != 1:
@@ -178,6 +178,7 @@ def main(src, dst):
         sys.exit('make_lang: page title not translated')
 
     left = sorted(set(re.findall(r'[^\x00-\x7f]*[ąćęłńśźżĄĆĘŁŃŚŹŻ][^\s<>"\'`]*', s)))
+    Path(dst).parent.mkdir(parents=True, exist_ok=True)
     Path(dst).write_text(s, encoding='utf-8')
     print(f'make_lang: wrote {dst} ({len(s)} bytes); Polish letters left: {len(left)}')
 
