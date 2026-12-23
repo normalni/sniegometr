@@ -41,10 +41,12 @@ jobs:
           curl -fsS "${{ steps.pages.outputs.base_url }}/data-pcs.json" -o site/data-pcs.json || echo "No previous PL/CZ/SK data"
 
       - name: Collect station data
+        if: github.event_name != 'push'      # a merge only redeploys the page with the last data: no API calls
         run: node collect_snow.mjs --out site/data.json
         continue-on-error: true
 
       - name: Collect station data (Poland, Czechia, Slovakia)
+        if: github.event_name != 'push'      # a merge only redeploys the page with the last data: no API calls
         run: node collect_snow.mjs --region pcs --out site/data-pcs.json
         continue-on-error: true
 
