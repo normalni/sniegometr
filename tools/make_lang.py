@@ -19,7 +19,14 @@ PHRASES = [
     ('aria-label="Legenda mapy"><span><i></i>ośrodek narciarski</span><span><i class="s"></i>stacja pomiarowa</span>', 'aria-label="Map legend"><span><i></i>ski resort</span><span><i class="s"></i>weather station</span>', REQ),
     # document
     ('<html lang="pl">', '<html lang="en">', REQ),
-    ('<title>SNOWBUDDY – raport śniegowy</title>', '<title>SNOWBUDDY – snow report</title>', REQ),
+    ('SNOWBUDDY – raport śniegowy: Alpy', 'SNOWBUDDY – snow report: the Alps', OPT),
+    ('SNOWBUDDY – raport śniegowy: Polska, Czechy, Słowacja', 'SNOWBUDDY – snow report: Poland, Czechia, Slovakia', OPT),
+    ('Gdzie spadł śnieg w Alpach? Świeży śnieg z ostatnich 24 h, prognoza na 7 dni i zagrożenie lawinowe w ośrodkach narciarskich na mapie 3D.',
+     'Where did it snow in the Alps? Fresh snow in the last 24 h, the 7-day forecast and avalanche danger for ski resorts on a 3D map.', OPT),
+    ('Gdzie spadł śnieg w Polsce, Czechach i na Słowacji? Świeży śnieg z ostatnich 24 h i prognoza na 7 dni w ośrodkach narciarskich na mapie 3D.',
+     'Where did it snow in Poland, Czechia and Slovakia? Fresh snow in the last 24 h and the 7-day forecast for ski resorts on a 3D map.', OPT),
+    ('<meta property="og:locale" content="pl_PL">', '<meta property="og:locale" content="en_GB">', REQ),
+    ('-pl.jpg"', '-en.jpg"', REQ),
     ('Śniegometr is a Polish-language snow report for', 'SNOWBUDDY is a snow report for', REQ),
     ("toLocaleDateString('pl-PL'", "toLocaleDateString('en-GB'", REQ),
     ("toLocaleString('pl-PL'", "toLocaleString('en-GB'", REQ),
@@ -160,6 +167,15 @@ def main(src, dst):
                    r'<nav id="lang" aria-label="Język / Language"><a href="\1" hreflang="pl" lang="pl">PL</a><a class="on" href="\2" hreflang="en" lang="en" aria-current="page">EN</a></nav>', s)
     if n != 1:
         sys.exit('make_lang: language menu not found')
+
+    # page head: this page's own address (the PL/EN alternates stay as they are)
+    to_en = lambda m: m.group(1) + ('immersive-en.html' if m.group(2) == '' else m.group(2).replace('.html', '-en.html')) + '">'
+    for tag in (r'(<link rel="canonical" href="https://snowbuddy\.eu/)([^"]*)">', r'(<meta property="og:url" content="https://snowbuddy\.eu/)([^"]*)">'):
+        s, n = re.subn(tag, to_en, s)
+        if n != 1:
+            sys.exit('make_lang: page address not found: ' + tag)
+    if not re.search(r'<title>SNOWBUDDY – snow report: ', s):
+        sys.exit('make_lang: page title not translated')
 
     left = sorted(set(re.findall(r'[^\x00-\x7f]*[ąćęłńśźżĄĆĘŁŃŚŹŻ][^\s<>"\'`]*', s)))
     Path(dst).write_text(s, encoding='utf-8')

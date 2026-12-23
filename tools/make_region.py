@@ -65,6 +65,13 @@ def main(src, dst):
     # map outline and country names
     world = (REG / 'world.svg').read_text(encoding='utf-8').strip()
     swap_re(r'<g id="world">.*?<g id="dots">', '<g id="world">' + world + '<g id="dots">')
+    # page head: title, description, address and preview image of this region
+    swap('Gdzie spadł śnieg w Alpach? Świeży śnieg z ostatnich 24 h, prognoza na 7 dni i zagrożenie lawinowe w ośrodkach narciarskich na mapie 3D.',
+         'Gdzie spadł śnieg w Polsce, Czechach i na Słowacji? Świeży śnieg z ostatnich 24 h i prognoza na 7 dni w ośrodkach narciarskich na mapie 3D.', 2)
+    swap('SNOWBUDDY – raport śniegowy: Alpy', 'SNOWBUDDY – raport śniegowy: Polska, Czechy, Słowacja', 2)
+    swap('"https://snowbuddy.eu/"', '"https://snowbuddy.eu/immersive-pcs.html"', 4)
+    swap('"https://snowbuddy.eu/immersive-en.html"', '"https://snowbuddy.eu/immersive-pcs-en.html"')
+    swap('og-alps-pl.jpg', 'og-pcs-pl.jpg')
     swap('aria-label="Mapa opadów w Alpach"', 'aria-label="Mapa opadów w Polsce, Czechach i na Słowacji"')
 
     # terrain: new height map, lower mountains get a little more exaggeration
