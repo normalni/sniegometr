@@ -31,12 +31,13 @@ jobs:
         run: |
           mkdir -p site
           cp sniegometr-live.html site/live.html
-          cp sniegometr-immersive.html site/immersive.html
           cp sniegometr-immersive.html site/index.html
           cp public/* site/
-          python3 tools/make_region.py sniegometr-immersive.html site/immersive-pcs.html
-          python3 tools/make_lang.py site/immersive.html site/immersive-en.html
-          python3 tools/make_lang.py site/immersive-pcs.html site/immersive-pcs-en.html
+          cp regions/pcs/heightmap.png site/hm-pcs.png
+          python3 tools/make_region.py sniegometr-immersive.html site/pl-cz-sk/index.html
+          python3 tools/make_lang.py site/index.html site/en/index.html
+          python3 tools/make_lang.py site/pl-cz-sk/index.html site/en/pl-cz-sk/index.html
+          python3 tools/make_redirects.py site
           curl -fsS "${{ steps.pages.outputs.base_url }}/data.json" -o site/data.json || echo "No previous data"
           curl -fsS "${{ steps.pages.outputs.base_url }}/data-pcs.json" -o site/data-pcs.json || echo "No previous PL/CZ/SK data"
           # the history lives only on the site: if it can't be read, stop rather than publish without it
