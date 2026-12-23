@@ -39,6 +39,15 @@ jobs:
           python3 tools/make_lang.py site/immersive-pcs.html site/immersive-pcs-en.html
           curl -fsS "${{ steps.pages.outputs.base_url }}/data.json" -o site/data.json || echo "No previous data"
           curl -fsS "${{ steps.pages.outputs.base_url }}/data-pcs.json" -o site/data-pcs.json || echo "No previous PL/CZ/SK data"
+          # the history lives only on the site: if it can't be read, stop rather than publish without it
+          for h in history.json history-pcs.json; do
+            code=$(curl -sS -w '%{http_code}' -o "site/$h" "${{ steps.pages.outputs.base_url }}/$h") || code=000
+            case $code in
+              200) ;;
+              404) rm -f "site/$h"; echo "No $h yet: starting one" ;;
+              *) echo "::error::$h: HTTP $code, not deploying"; exit 1 ;;
+            esac
+          done
 
       - name: Collect station data
         if: github.event_name != 'push'      # a merge only redeploys the page with the last data: no API calls
@@ -49,6 +58,13 @@ jobs:
         if: github.event_name != 'push'      # a merge only redeploys the page with the last data: no API calls
         run: node collect_snow.mjs --region pcs --out site/data-pcs.json
         continue-on-error: true
+
+      - name: Update snow history
+        if: github.event_name != 'push'
+        run: |
+          node tools/history.mjs --data site/data.json --out site/history.json --resorts resorts.json
+          node tools/history.mjs --data site/data-pcs.json --out site/history-pcs.json --resorts resorts-pcs.json
+        continue-on-error: true    # a failure leaves the downloaded history in place
 
       - uses: actions/upload-pages-artifact@v5
         with:
