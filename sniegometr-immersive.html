@@ -1220,7 +1220,7 @@ const nm=document.getElementById('nm');
 // draw only when something changed (camera move, data, hover, resize)
 function inval(){if(!raf)raf=requestAnimationFrame(frame)}
 let onScreen=true;new IntersectionObserver(e=>{onScreen=e[e.length-1].isIntersecting;if(onScreen){orbT=0;inval()}}).observe(canvas);
-let orb=!reduce,orbV=0,orbT=0,lastR=0;const ORB=2*Math.PI/420000,UP=new THREE.Vector3(0,1,0); // one turn in 7 minutes
+let orb0=!reduce,orb=orb0,orbV=0,orbT=0,lastR=0;const ORB=2*Math.PI/420000,UP=new THREE.Vector3(0,1,0); // one turn in 7 minutes
 function stopOrbit(){orb=false}
 ['pointerdown','wheel','touchstart'].forEach(ev=>canvas.addEventListener(ev,stopOrbit,{passive:true,capture:true}));addEventListener('keydown',stopOrbit);
 function frame(now){raf=0;let o=false;if(!onScreen)return; // scrolled away: no drawing until it is back
@@ -1230,13 +1230,15 @@ function frame(now){raf=0;let o=false;if(!onScreen)return; // scrolled away: no 
   const off=camera.position.clone().sub(controls.target).applyAxisAngle(UP,ORB*dt*orbV);camera.position.copy(controls.target).add(off);o=true}else{orbT=0;if(!anim)orbV=0}
  const t0=performance.now(),a=!!anim||zoomStep()||o;if(anim)anim();const moved=controls.update();renderer.render(scene,camera);place3();const go=a||moved||(orb&&!cur);perf(now,go,performance.now()-t0);lastR=now;if(go)inval()}
 // adaptive quality: rendered-frame intervals while the map is moving; median above 50 ms (under 20 fps) -> one step lighter
-const QS=new URLSearchParams(location.search);let FX=0,fq=[],fpsEl=null,fpsN=0,fpsT=0,lastGo=false;
-function fxLevel(n){FX=n;if(fq===null)return;if(n>=1){renderer.setPixelRatio(1);resize()}document.body.classList.toggle('lowfx',n>=2);if(n>=3)orb=false;fq=[];inval()}
-let fc=[],cpuS=0;
+const QS=new URLSearchParams(location.search);let FX=0,fq=[],fc=[],fpsEl=null,fpsN=0,fpsT=0,lastGo=false;
+function fxLevel(n){FX=n;if(fq===null)return;renderer.setPixelRatio(n>=1?1:Math.min(devicePixelRatio,1.5));resize();document.body.classList.toggle('lowfx',n>=2);orb=n>=3?false:orb0;fq=[];fc=[];inval()}
+let fxPrev=null,fxLock=false;
+let cpuS=0;
 function perf(now,go,cpu){if(fpsEl){fpsN++;cpuS+=cpu;if(now-fpsT>1000){fpsEl.textContent=`${Math.round(fpsN*1000/(now-fpsT))} fps · ${(cpuS/Math.max(1,fpsN)).toFixed(1)} ms · level ${FX}`;fpsN=0;cpuS=0;fpsT=now}}
  if(lastGo&&lastR&&fq&&document.visibilityState==='visible'){const d=now-lastR;if(d<500){fq.push(d);fc.push(cpu)}}lastGo=go;
- if(fq&&fq.length>=60&&FX<3){const md=a=>a.slice().sort((x,y)=>x-y)[a.length>>1],mi=md(fq),mc=md(fc);fq=[];fc=[];
-  if(FX===0?(mc>14||mi>80):(mc>25||mi>110))fxLevel(FX+1)}}
+ if(fq&&fq.length>=60&&(FX<3||fxPrev)){const md=a=>a.slice().sort((x,y)=>x-y)[a.length>>1],mi=md(fq),mc=md(fc);fq=[];fc=[];
+  if(fxPrev){const p=fxPrev;fxPrev=null;if(!(mi<p.mi*.8||mc<p.mc*.8)){fxLock=true;fxLevel(p.lvl);return}}
+  if(!fxLock&&(FX===0?(mc>14||mi>80):(mc>25||mi>110))){fxPrev={lvl:FX,mi,mc};fxLevel(FX+1)}}}
 if(QS.get('fx')==='low')fxLevel(2);if(QS.get('fx')==='off')fq=null;if(QS.get('pr')==='1')fxLevel(1);if(QS.get('dots')==='0')document.body.classList.add('nodots');if(QS.get('orbit')==='0')orb=false;
 if(QS.has('fps')){fpsEl=document.createElement('div');fpsEl.style.cssText='position:fixed;right:8px;bottom:8px;z-index:99999;padding:4px 8px;border-radius:4px;background:#000a;color:#56ffe3;font:600 12px/1.2 monospace;pointer-events:none';document.body.append(fpsEl)}
 controls.addEventListener('change',inval);inval();
