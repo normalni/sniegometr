@@ -198,6 +198,7 @@ const sum = a => a.reduce((x, y) => x + y, 0);
 
 async function modelOpenMeteo(now, get, resorts) {
   const v = [];
+  let ptime = null;                                       // dates of the past days in ps
   for (let i = 0; i < resorts.length; i += 100) {
     const part = resorts.slice(i, i + 100), j = k => part.map(r => r[k]).join(',');
     const url = `${OM_URL}?latitude=${j('lat')}&longitude=${j('lon')}&elevation=${j('top')}&hourly=snowfall&past_hours=24&forecast_hours=1&daily=snowfall_sum,weather_code,temperature_2m_max,temperature_2m_min&forecast_days=7&past_days=7&current=temperature_2m,snow_depth&timezone=GMT`;
@@ -208,18 +209,21 @@ async function modelOpenMeteo(now, get, resorts) {
       // past_days=7: the first days of the daily arrays are the last week, then today and 6 days ahead
       const P = Math.max(0, d.daily.time.length - 7), cut = a => a.slice(P);
       const daily = cut(d.daily.snowfall_sum);
+      ptime ??= d.daily.time.slice(0, P);
       v.push({
         s: num(Math.round(sum(hourly.map(x => x ?? 0)) * 10) / 10, 300),
         depth: d.current.snow_depth == null ? null : num(Math.round(d.current.snow_depth * 1000) / 10, 1000),
         temp: typeof d.current.temperature_2m === 'number' ? d.current.temperature_2m : null,
         next: round(sum(daily.slice(1, 4).map(x => x ?? 0))),
         week: P ? round(sum(d.daily.snowfall_sum.slice(0, P).map(x => x ?? 0))) : null,
+        ps: d.daily.snowfall_sum.slice(0, P).map(x => (typeof x === 'number' ? round(x) : null)),   // past days, for history.json
         fc: { time: cut(d.daily.time), code: cut(d.daily.weather_code), tmax: cut(d.daily.temperature_2m_max), tmin: cut(d.daily.temperature_2m_min), snow: daily },
       });
     }
     await sleep(1000);
   }
   if (!v.some(x => x.s != null)) throw new Error('Open-Meteo: no usable values');
+  v.ptime = ptime;
   return v;
 }
 
@@ -288,7 +292,7 @@ async function collectModel(now, get, resorts, old, hires = false) {
   const same = old?.names?.length === names.length && old.names.every((n, i) => n === names[i]);
   const errors = [];
   try {
-    const v = await modelOpenMeteo(now, get, resorts), out = { ...entry, generated: now.toISOString(), source: 'open-meteo', kind: 'fresh', v };
+    const v = await modelOpenMeteo(now, get, resorts), out = { ...entry, generated: now.toISOString(), source: 'open-meteo', kind: 'fresh', ptime: v.ptime, v };
     if (hires) {
       try { out.hires = await hiResOpenMeteo(now, get, resorts, v); }
       catch (e) { out.hires = 0; out.errors = ['ICON-CH1: ' + String(e.message ?? e)]; }       // the blend alone is still fine
@@ -297,7 +301,7 @@ async function collectModel(now, get, resorts, old, hires = false) {
   }
   catch (e) { errors.push(String(e.message ?? e)); }
   if (same && old.v && now - when(old.generated) <= MODEL_STALE_HOURS * HOUR && old.kind !== 'forecast-only')
-    return { ...entry, generated: old.generated, source: old.source, kind: 'stale', v: old.v, errors };   // last good snow readings, still recent
+    return { ...entry, generated: old.generated, source: old.source, kind: 'stale', ptime: old.ptime, v: old.v, errors };   // last good snow readings, still recent
   try { return { ...entry, generated: now.toISOString(), source: 'met-no', kind: 'forecast-only', v: await modelMet(now, get, resorts), errors }; }
   catch (e) { errors.push(String(e.message ?? e)); }
   return { ...entry, generated: null, source: null, kind: 'failed', v: [], errors };
