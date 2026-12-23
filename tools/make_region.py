@@ -15,7 +15,7 @@ Region assets in regions/pcs/:
                  (AWS Terrain Tiles / Mapzen terrarium, zoom 8)
   world.svg      country outlines (Natural Earth 1:10m) projected like the map, plus country names
 """
-import base64
+import shutil
 import re
 import sys
 from pathlib import Path
@@ -75,8 +75,9 @@ def main(src, dst):
     swap('aria-label="Mapa opadów w Alpach"', 'aria-label="Mapa opadów w Polsce, Czechach i na Słowacji"')
 
     # terrain: new height map, lower mountains get a little more exaggeration
-    png = base64.b64encode((REG / 'heightmap.png').read_bytes()).decode()
-    swap_re(r"const HB='data:image/png;base64,[^']*'", f"const HB='data:image/png;base64,{png}'")
+    # terrain: a separate, cacheable file next to the page
+    shutil.copyfile(REG / 'heightmap.png', Path(dst).parent / 'hm-pcs.png')
+    swap('hm-alps.png', 'hm-pcs.png', 2)
     swap('const HMAX=4600,VS=0.62/HMAX;', 'const HMAX=2700,VS=0.62/2400;')
     # camera: from the south, looking north over the Tatras towards the Sudetes
     swap_re(r'const c=toW\(\([\d.]+-[\d.]+\)\*130,\(MX\([\d.]+\)-MX\([\d.]+\)\)\*130\);',
