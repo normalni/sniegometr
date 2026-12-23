@@ -1,9 +1,9 @@
 name: Update snow data
 
 on:
-  schedule:
-    - cron: '23 */2 * * *'   # every 2 hours, UTC (changed minute re-registers the schedule)
-  workflow_dispatch:       # "Run workflow" button
+  # every 2 hours at :23 UTC by cron-job.org (calls workflow_dispatch); GitHub's own schedule
+  # fired only 4-5 times a day, hours late, and just added runs against the Open-Meteo quota
+  workflow_dispatch:       # "Run workflow" button, and cron-job.org
   push:
     branches: [main]
 
