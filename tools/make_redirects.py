@@ -7,10 +7,13 @@ import sys
 from pathlib import Path
 
 OLD = {
-    'immersive.html': '/',
-    'immersive-en.html': '/en/',
-    'immersive-pcs.html': '/pl-cz-sk/',
-    'immersive-pcs-en.html': '/en/pl-cz-sk/',
+    'immersive.html': '/pl/',
+    'immersive-en.html': '/',
+    'immersive-pcs.html': '/pl/pl-cz-sk/',
+    'immersive-pcs-en.html': '/pl-cz-sk/',
+    # English lived under /en/ until the end of December 2026
+    'en/index.html': '/',
+    'en/pl-cz-sk/index.html': '/pl-cz-sk/',
 }
 
 PAGE = '''<!DOCTYPE html>
@@ -24,5 +27,6 @@ PAGE = '''<!DOCTYPE html>
 if __name__ == '__main__':
     site = Path(sys.argv[1])
     for old, to in OLD.items():
+        (site / old).parent.mkdir(parents=True, exist_ok=True)
         (site / old).write_text(PAGE.format(to=to), encoding='utf-8')
     print(f'make_redirects: {len(OLD)} old addresses forward to the clean ones')

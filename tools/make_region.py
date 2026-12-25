@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the Poland / Czechia / Slovakia page from the Alpine page.
 
-    python3 tools/make_region.py sniegometr-immersive.html site/pl-cz-sk/index.html
+    python3 tools/make_region.py sniegometr-immersive.html site/pl/pl-cz-sk/index.html
 
 The Alpine page (sniegometr-immersive.html) is the only hand-edited page. This script swaps in
 the region's resort list, countries, map outline, terrain and data file, so every design change
@@ -68,8 +68,8 @@ def main(src, dst):
     swap('Gdzie spadł śnieg w Alpach? Świeży śnieg z ostatnich 24 h, prognoza na 7 dni i zagrożenie lawinowe w ośrodkach narciarskich na mapie 3D.',
          'Gdzie spadł śnieg w Polsce, Czechach i na Słowacji? Świeży śnieg z ostatnich 24 h i prognoza na 7 dni w ośrodkach narciarskich na mapie 3D.', 2)
     swap('SNOWBUDDY – raport śniegowy: Alpy', 'SNOWBUDDY – raport śniegowy: Polska, Czechy, Słowacja', 2)
-    swap('"https://snowbuddy.eu/"', '"https://snowbuddy.eu/pl-cz-sk/"', 4)
-    swap('"https://snowbuddy.eu/en/"', '"https://snowbuddy.eu/en/pl-cz-sk/"')
+    swap('"https://snowbuddy.eu/pl/"', '"https://snowbuddy.eu/pl/pl-cz-sk/"', 3)
+    swap('"https://snowbuddy.eu/"', '"https://snowbuddy.eu/pl-cz-sk/"', 2)
     swap('og-alps-pl.jpg', 'og-pcs-pl.jpg')
     swap('aria-label="Mapa opadów w Alpach"', 'aria-label="Mapa opadów w Polsce, Czechach i na Słowacji"')
 
@@ -97,10 +97,10 @@ def main(src, dst):
     swap('<button data-z="0">całe Alpy</button>', '<button data-z="0">cały region</button>')
 
     # region switcher: this page is the active one
-    swap('<a class="on" data-r="alps" href="/" aria-current="page">', '<a data-r="alps" href="/">')
-    swap('<a data-r="pcs" href="/pl-cz-sk/">', '<a class="on" data-r="pcs" href="/pl-cz-sk/" aria-current="page">')
-    swap('<a class="on" href="/" hreflang="pl" lang="pl" aria-current="page">PL</a><a href="/en/" hreflang="en" lang="en">EN</a>',
-         '<a class="on" href="/pl-cz-sk/" hreflang="pl" lang="pl" aria-current="page">PL</a><a href="/en/pl-cz-sk/" hreflang="en" lang="en">EN</a>')
+    swap('<a class="on" data-r="alps" href="/pl/" aria-current="page">', '<a data-r="alps" href="/pl/">')
+    swap('<a data-r="pcs" href="/pl/pl-cz-sk/">', '<a class="on" data-r="pcs" href="/pl/pl-cz-sk/" aria-current="page">')
+    swap('<a class="on" href="/pl/" hreflang="pl" lang="pl" aria-current="page">PL</a><a href="/" hreflang="en" lang="en">EN</a>',
+         '<a class="on" href="/pl/pl-cz-sk/" hreflang="pl" lang="pl" aria-current="page">PL</a><a href="/pl-cz-sk/" hreflang="en" lang="en">EN</a>')
     s = s.replace('Alpine ski resorts', 'ski resorts in Poland, Czechia and Slovakia')
 
     Path(dst).parent.mkdir(parents=True, exist_ok=True)

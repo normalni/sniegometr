@@ -31,12 +31,12 @@ jobs:
         run: |
           mkdir -p site
           cp sniegometr-live.html site/live.html
-          cp sniegometr-immersive.html site/index.html
+          mkdir -p site/pl && cp sniegometr-immersive.html site/pl/index.html
           cp public/* site/
           cp regions/pcs/heightmap.png site/hm-pcs.png
-          python3 tools/make_region.py sniegometr-immersive.html site/pl-cz-sk/index.html
-          python3 tools/make_lang.py site/index.html site/en/index.html
-          python3 tools/make_lang.py site/pl-cz-sk/index.html site/en/pl-cz-sk/index.html
+          python3 tools/make_region.py sniegometr-immersive.html site/pl/pl-cz-sk/index.html
+          python3 tools/make_lang.py site/pl/index.html site/index.html
+          python3 tools/make_lang.py site/pl/pl-cz-sk/index.html site/pl-cz-sk/index.html
           python3 tools/make_redirects.py site
           curl -fsS "${{ steps.pages.outputs.base_url }}/data.json" -o site/data.json || echo "No previous data"
           curl -fsS "${{ steps.pages.outputs.base_url }}/data-pcs.json" -o site/data-pcs.json || echo "No previous PL/CZ/SK data"
